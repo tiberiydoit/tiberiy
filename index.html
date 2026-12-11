@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Sculpt Club — наставничество Тиберия 1:1</title>
 <meta name="description" content="Персональное фитнес-наставничество 1:1. Индивидуальная программа тренировок и питания, еженедельные созвоны и личный чат.">
 <meta name="theme-color" content="#ffffff">
@@ -391,7 +391,7 @@ footer{padding:48px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px so
 .cal-box .calendly-inline-widget{position:relative;z-index:1;min-width:280px;height:660px;transition:height .25s}
 .cal-box .calendly-inline-widget iframe{width:100%;height:100%;border:0}
 .cal-box .calendly-spinner{display:none!important}
-@media (min-width:641px){.press{display:none!important}}
+
 .cal-wait{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:140px;gap:12px;background:#fff;text-align:center;transition:opacity .45s,visibility .45s}
 .cal-wait b{font-family:var(--h);font-size:20px;letter-spacing:-.02em}
 .cal-wait [data-i18n="cal.w2"]{color:var(--muted);font-size:14px}
@@ -763,6 +763,25 @@ body.end{background:#0a0a0a}
 .nav .burger{width:34px;height:34px}
 .nav .lang{font-size:12px}
 .nav .btn.sm{--bh:36px;font-size:13px;padding:0 16px}
+
+/* results on phones: one client, centered, light arrows */
+.cases-nav{display:none}
+#results .wrap{position:relative}
+@media (max-width:640px){
+  .cases{gap:var(--pad)!important}
+  .cases .case{flex:0 0 100%!important;scroll-snap-align:center!important}
+  .cases-nav{display:block;position:absolute;left:0;right:0;top:0;height:0;pointer-events:none}
+  .cn{position:absolute;top:-20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);pointer-events:auto;transition:opacity .3s}
+  .cn.off{opacity:0;pointer-events:none}
+  .cn.p{left:calc(var(--pad) - 14px)}
+  .cn.n{right:calc(var(--pad) - 14px);animation:cnHint 2.4s ease-in-out infinite}
+  @keyframes cnHint{0%,70%,100%{transform:none}80%{transform:translateX(4px)}90%{transform:translateX(-1px)}}
+}
+/* no zoom, no text selection/copy (form fields stay usable) */
+html{touch-action:pan-x pan-y}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -903,6 +922,7 @@ body.end{background:#0a0a0a}
         </div>
       </article>
     </div>
+    <div class="cases-nav"><button type="button" class="cn p" aria-label="Предыдущий результат"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cn n" aria-label="Следующий результат"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="cases-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <div class="cta-row">
       <button type="button" class="btn" data-book><span data-i18n="cta.same">Хочу такой же результат</span><span class="arr" aria-hidden="true">→</span></button>
@@ -1723,9 +1743,19 @@ document.querySelectorAll('.app-panel').forEach(function(panel){
   var c=document.querySelector('.cases'), d=[].slice.call(document.querySelectorAll('.cases-dots i')); if(!c||!d.length) return;
   var t=false;
   c.addEventListener('scroll',function(){ if(t) return; t=true; requestAnimationFrame(function(){ t=false;
-    var w=c.firstElementChild.offsetWidth+12, i=Math.round(c.scrollLeft/w);
-    d.forEach(function(x,k){ x.classList.toggle('on',k===Math.min(i,d.length-1)); });
+    upd();
   }); },{passive:true});
+  var P=document.querySelector('.cases-nav .p'), N=document.querySelector('.cases-nav .n');
+  function step(){ return c.children.length>1 ? c.children[1].offsetLeft-c.children[0].offsetLeft : c.clientWidth; }
+  function idx(){ return Math.round(c.scrollLeft/step()); }
+  function upd(){ var i=Math.min(idx(),d.length-1); d.forEach(function(x,k){ x.classList.toggle('on',k===i); });
+    if(P){ P.classList.toggle('off',i<=0); N.classList.toggle('off',i>=d.length-1); } }
+  if(P){ P.addEventListener('click',function(){ c.scrollTo({left:(idx()-1)*step(),behavior:'smooth'}); });
+         N.addEventListener('click',function(){ c.scrollTo({left:(idx()+1)*step(),behavior:'smooth'}); }); }
+  var nav=document.querySelector('.cases-nav');
+  function posNav(){ if(!nav) return; var ba=c.querySelector('.ba'); nav.style.top=(c.offsetTop+(ba?ba.offsetHeight/2:120))+'px'; }
+  posNav(); window.addEventListener('resize',posNav); window.addEventListener('load',posNav);
+  upd();
 })();
 
 /* apps tabs */
@@ -1867,6 +1897,17 @@ function calUrl(){
   return u.toString().replace(/\+/g,'%20') + (pre.length ? '&' + pre.join('&') : '');
 }
 var pendingInit = null, awaitForm = false, formH = 0;
+/* Calendly's booking form: where «Schedule Event» sits, measured per layout */
+function placePress(){
+  var p=document.getElementById('press'), box=document.getElementById('calBox'); if(!p||!box) return;
+  var W=box.clientWidth, ring=p.querySelector('.ring'), lab=p.querySelector('span');
+  if (W < 440){ ring.style.cssText=''; lab.style.cssText=''; p.style.height=''; return; }
+  var wide=W>=900, bw=wide?131:400, bh=wide?40:44, gap=(wide?88:57)+4, L=Math.round(W/2-200);
+  p.style.height=(gap+bh+20)+'px';
+  ring.style.cssText='left:'+(L-5)+'px;right:auto;width:'+(bw+10)+'px;bottom:'+(gap-5)+'px;height:'+(bh+10)+'px';
+  lab.style.cssText='left:'+L+'px;transform:none;bottom:'+Math.max(6,gap-40)+'px';
+}
+window.addEventListener('resize',function(){ var p=document.getElementById('press'); if(p&&p.classList.contains('on')) placePress(); });
 // after booking: confirmation (with the date) + Instagram card must fit one screen without scrolling
 function fitBooked(h){
   var body = modal.querySelector('.sheet-body'), w = document.querySelector('#calBox .calendly-inline-widget');
@@ -1917,7 +1958,7 @@ window.addEventListener('message', function(e){
     if (press.classList.contains('on') && Math.abs(h - formH) > 3) press.classList.remove('on');
     if (awaitForm){
       awaitForm = false; formH = h;
-      setTimeout(function(){ press.classList.add('on'); }, 700);
+      setTimeout(function(){ placePress(); press.classList.add('on'); }, 700);
       // the booking form is open: bring its bottom (with the «Schedule Event» button) into view
       setTimeout(function(){
         var r = box.getBoundingClientRect(), br = body.getBoundingClientRect();
@@ -1994,6 +2035,12 @@ window.addEventListener('message', function(e){
   sc.addEventListener('click',open);
   sc.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
 })();
+
+
+/* no pinch / double-tap zoom, no copying */
+['gesturestart','gesturechange'].forEach(function(t){ document.addEventListener(t,function(e){ e.preventDefault(); },{passive:false}); });
+var lastTouch=0; document.addEventListener('touchend',function(e){ var n=Date.now(); if(n-lastTouch<300 && !e.target.closest('input,textarea,button,a,select,label')) e.preventDefault(); lastTouch=n; },{passive:false});
+document.addEventListener('copy',function(e){ if(!e.target.closest || !e.target.closest('input,textarea')) e.preventDefault(); });
 
 /* analytics hook: connects automatically to GA4 / GTM / Meta Pixel if you add them later */
 function track(name, params){
