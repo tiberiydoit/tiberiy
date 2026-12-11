@@ -854,6 +854,12 @@ img{-webkit-user-drag:none}
 .vm-fill i{position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff}
 .vm-time{font-size:12px;font-variant-numeric:tabular-nums;opacity:.85;min-width:34px;text-align:right}
 @media (max-width:640px){.vm{background:#000}.vm-box{height:100%;width:100%;aspect-ratio:auto;border-radius:0}.vm-box video{object-fit:contain}.vm-x{top:max(12px,env(safe-area-inset-top))}.vm-bar{bottom:max(10px,env(safe-area-inset-bottom))}}
+
+.vm-spd{position:absolute;top:12px;left:12px;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .3s}
+.vm-spd button{height:32px;min-width:42px;padding:0 9px;border-radius:999px;color:rgba(255,255,255,.8);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.vm-spd button.on{background:#fff;color:#0a0a0a}
+.vm.idle .vm-spd{opacity:0;pointer-events:none}
+@media (max-width:640px){.vm-spd{top:max(12px,env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
@@ -1075,10 +1081,10 @@ img{-webkit-user-drag:none}
       <p class="roll-hint" id="scrollHint" data-i18n="story.hint">Нажми, чтобы развернуть</p>
       <button type="button" class="vbtn" id="vOpen">
         <span class="vbtn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
-        <span class="vbtn-tx"><b data-i18n="story.vtitle">Смотреть мою историю</b><small data-i18n="story.vlen">Видео · около 6 минут</small></span>
+        <span class="vbtn-tx"><b data-i18n="story.vtitle">Смотреть мою историю</b><small data-i18n="story.vlen">Видео 6 мин · на 1.5× — 4 мин</small></span>
       </button>
       <div class="cta-row" style="margin-top:8px">
-        <button type="button" class="btn" data-book><span data-i18n="cta.talk">Обсудить мою ситуацию</span><span class="arr" aria-hidden="true">→</span></button>
+        <button type="button" class="btn" data-book><span data-i18n="cta.talk">Записаться на бесплатный созвон</span><span class="arr" aria-hidden="true">→</span></button>
       </div>
     </div>
   </div>
@@ -1281,6 +1287,9 @@ img{-webkit-user-drag:none}
     <div class="vm-shield" id="vmShield"></div>
     <div class="vm-big" id="vmBig" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></div>
     <div class="vm-load" id="vmLoad" aria-hidden="true"></div>
+    <div class="vm-spd" id="vmSpd" role="group" aria-label="Скорость">
+      <button type="button" data-r="1" class="on">1×</button><button type="button" data-r="1.25">1.25×</button><button type="button" data-r="1.5">1.5×</button><button type="button" data-r="2">2×</button>
+    </div>
     <button type="button" class="vm-x" id="vmX" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="vm-bar" id="vmBar">
       <button type="button" class="vm-b" id="vmPP" aria-label="Пауза"><svg class="i-play" viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="20" height="20"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
@@ -1449,7 +1458,7 @@ var UK = {
  
  
  'nav.results':'Результати','nav.story':'Історія','nav.included':'Програма','nav.how':'Як працює','nav.faq':'Питання','nav.cta':'Записатися',
- 'cta.main':'Записатися на безкоштовний дзвінок','cta.note':'Безкоштовно · 30 хвилин · ні до чого не зобовʼязує','cta.same':'Хочу такий самий результат','cta.talk':'Обговорити мою ситуацію','cta.short':'Записатися на дзвінок','cta.note2':'Безкоштовно і ні до чого не зобовʼязує',
+ 'cta.main':'Записатися на безкоштовний дзвінок','cta.note':'Безкоштовно · 30 хвилин · ні до чого не зобовʼязує','cta.same':'Хочу такий самий результат','cta.talk':'Записатися на безкоштовний дзвінок','cta.short':'Записатися на дзвінок','cta.note2':'Безкоштовно і ні до чого не зобовʼязує',
  'hero.eyebrow':'Наставництво 1:1','hero.title':'Спали жир<em>&amp; набери мʼязи</em><em class="out">за 90 днів</em>',
  'hero.sub':'Досить збирати поради з інтернету й робити 30 різних речей одночасно. <b>Погана форма — це не генетика. Це відсутність системи.</b>',
  'trust.1':'Індивідуальна програма','trust.2':'Дзвінки 1:1 щотижня','trust.3':'Особистий чат зі мною',
@@ -1466,7 +1475,7 @@ var UK = {
  'fit.yes.t':'Підійде, якщо ти','fit.yes.1':'Хочеш скинути жир, набрати мʼязи або і те, і інше','fit.yes.2':'Готовий тренуватися за планом і надсилати звіти','fit.yes.3':'Втомився від хаосу й хочеш зрозуміти, як працює твоє тіло','fit.yes.4':'Готовий вкластися в персональний супровід',
  'fit.no.t':'Не підійде, якщо ти','fit.no.1':'Шукаєш чарівну пігулку або результат за тиждень','fit.no.2':'Хочеш просто завантажити програму й робити без зворотного звʼязку','fit.no.3':'Не готовий змінювати звички в харчуванні','fit.no.4':'Шукаєш лише безкоштовні поради',
  'story.paper':'Лист від Тиберія','story.hint':'Натисни, щоб розгорнути',
- 'story.vtitle':'Дивитися мою історію','story.vlen':'Відео · близько 6 хвилин',
+ 'story.vtitle':'Дивитися мою історію','story.vlen':'Відео 6 хв · на 1.5× — 4 хв',
  'story.sign':'Тиберій',
  'story.then':'Початок','story.now':'Зараз','story.eyebrow':'Моя історія','story.title':'Я сам через це пройшов',
  'story.p1':'На фото — я на початку шляху. Худий, без розуміння, що їсти й як тренуватися. Робив усе підряд: програми з інтернету, поради із зали, ролики з YouTube.',
@@ -2193,7 +2202,7 @@ function track(name, params){
   ['play','pause','volumechange'].forEach(function(t){ v.addEventListener(t,function(){ ui(); wake(); }); });
   v.addEventListener('waiting',function(){ vm.classList.add('wait'); });
   ['playing','canplay','pause'].forEach(function(t){ v.addEventListener(t,function(){ vm.classList.remove('wait'); }); });
-  v.addEventListener('timeupdate',function(){ var d=v.duration||1; fill.style.width=(v.currentTime/d*100)+'%'; tm.textContent=fmt(v.duration?v.duration-v.currentTime:0); });
+  v.addEventListener('timeupdate',function(){ var d=v.duration||1; fill.style.width=(v.currentTime/d*100)+'%'; tm.textContent=fmt(v.duration?(v.duration-v.currentTime)/(v.playbackRate||1):0); });
   v.addEventListener('progress',function(){ try{ buf.style.width=(v.buffered.end(v.buffered.length-1)/(v.duration||1)*100)+'%'; }catch(e){} });
   v.addEventListener('ended',function(){ v.currentTime=0; vm.classList.remove('idle'); ui(); track('story_video_end'); });
   function seek(e){ var r=tr.getBoundingClientRect(), x=(e.touches?e.touches[0].clientX:e.clientX); if(v.duration) v.currentTime=Math.min(1,Math.max(0,(x-r.left)/r.width))*v.duration; wake(); }
@@ -2201,6 +2210,12 @@ function track(name, params){
   tr.addEventListener('pointerdown',function(e){ drag=true; e.stopPropagation(); tr.setPointerCapture(e.pointerId); seek(e); });
   tr.addEventListener('pointermove',function(e){ if(drag) seek(e); });
   tr.addEventListener('pointerup',function(){ drag=false; });
+  /* playback speed */
+  var spd=document.getElementById('vmSpd');
+  spd.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; e.stopPropagation();
+    var r=parseFloat(b.dataset.r); v.playbackRate=r; v.defaultPlaybackRate=r;
+    spd.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
+    v.dispatchEvent(new Event('timeupdate')); wake(); track('story_video_speed',{rate:r}); });
   /* no right-click menu / long-press save on the video */
   vm.addEventListener('contextmenu',function(e){ e.preventDefault(); });
   v.addEventListener('dragstart',function(e){ e.preventDefault(); });
