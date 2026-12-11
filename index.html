@@ -817,12 +817,43 @@ img{-webkit-user-drag:none}
   .eyebrow{font-size:10.5px}
 }
 
-.ig-link{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 18px;border-radius:999px;border:1px solid #333;color:#fff;font-size:14px;font-weight:600;transition:background .25s,border-color .25s}
-.ig-link:hover{background:#1a1a1a;border-color:#555}
-.ig-link i{font-style:normal;opacity:.6;transition:transform .25s}
-.ig-link:hover i{transform:translateX(3px)}
-#results .ig-link{display:flex;width:max-content;margin-left:auto;margin-right:auto}
-#story .ig-link{display:flex;width:max-content;margin:14px auto 0}
+
+
+/* story video: button + custom player */
+.vbtn{display:flex;align-items:center;gap:14px;margin:18px auto 0;padding:10px 22px 10px 10px;border-radius:999px;border:1px solid #333;background:#121212;color:#fff;text-align:left;transition:border-color .25s,background .25s}
+.vbtn:hover{border-color:#555;background:#181818}
+.vbtn-ic{width:44px;height:44px;border-radius:50%;background:#fff;color:#0a0a0a;display:grid;place-items:center;flex:none;position:relative}
+.vbtn-ic svg{margin-left:2px}
+.vbtn-ic::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(255,255,255,.35);animation:vPulse 2.4s ease-out infinite}
+@keyframes vPulse{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.vbtn-tx b{display:block;font-weight:600;font-size:15px}
+.vbtn-tx small{display:block;font-size:12.5px;color:#8a8a8a;margin-top:2px}
+.vm{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.92);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.vm.open{opacity:1;visibility:visible;transition:opacity .35s}
+.vm-box{position:relative;height:min(88vh,calc(92vw * 16 / 9));aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;transform:scale(.96);transition:transform .45s var(--ease);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vm.open .vm-box{transform:none}
+.vm-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-touch-callout:none}
+.vm-shield{position:absolute;inset:0;cursor:pointer}
+.vm-big{position:absolute;top:50%;left:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.vm-big svg{margin-left:4px}
+.vm.playing .vm-big{opacity:0;transform:scale(.85)}
+.vm-load{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;animation:vSpin .8s linear infinite;opacity:0;pointer-events:none}
+.vm.wait .vm-load{opacity:1}.vm.wait .vm-big{opacity:0}
+@keyframes vSpin{to{transform:rotate(360deg)}}
+.vm-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .3s}
+.vm-bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:16px;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;transition:opacity .3s,transform .3s}
+.vm.idle .vm-bar{opacity:0;transform:translateY(8px);pointer-events:none}.vm.idle .vm-x{opacity:0;pointer-events:none}
+.vm-b{width:36px;height:36px;display:grid;place-items:center;color:#fff;flex:none}
+.vm-b .i-pause,.vm.playing .vm-b .i-play{display:none}.vm.playing .vm-b .i-pause{display:block}
+.vm-b .i-off,.vm.muted .vm-b .i-on{display:none}.vm.muted .vm-b .i-off{display:block}
+.vm-track{position:relative;flex:1;height:24px;cursor:pointer;touch-action:none}
+.vm-track::before,.vm-buf,.vm-fill{content:"";position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px;border-radius:3px}
+.vm-track::before{right:0;background:rgba(255,255,255,.22)}
+.vm-buf{background:rgba(255,255,255,.35);width:0}
+.vm-fill{background:#fff;width:0}
+.vm-fill i{position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff}
+.vm-time{font-size:12px;font-variant-numeric:tabular-nums;opacity:.85;min-width:34px;text-align:right}
+@media (max-width:640px){.vm{background:#000}.vm-box{height:100%;width:100%;aspect-ratio:auto;border-radius:0}.vm-box video{object-fit:contain}.vm-x{top:max(12px,env(safe-area-inset-top))}.vm-bar{bottom:max(10px,env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -965,7 +996,6 @@ img{-webkit-user-drag:none}
     </div>
     <div class="cases-nav"><button type="button" class="cn p" aria-label="Предыдущий результат"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cn n" aria-label="Следующий результат"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="cases-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <a class="ig-link" href="https://www.instagram.com/stories/highlights/18090391121262957/" target="_blank" rel="noopener" onclick="track('ig_cases')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="res.ig">Больше результатов в Instagram</span><i aria-hidden="true">→</i></a>
     <div class="cta-row">
       <button type="button" class="btn" data-book><span data-i18n="cta.same">Хочу такой же результат</span><span class="arr" aria-hidden="true">→</span></button>
     </div>
@@ -1031,8 +1061,6 @@ img{-webkit-user-drag:none}
       <figure><img src="img/before-me.webp" width="636" height="1100" loading="lazy" alt="Тиберий в начале пути"><figcaption data-i18n="story.then">Начало</figcaption></figure>
     </div>
     <div class="story-txt rv">
-      <!-- VIDEO SLOT: когда будет видео, вставить сюда
-      <div class="story-video"><video src="img/story.mp4" playsinline controls preload="metadata" poster="img/story-poster.webp"></video></div> -->
       <h2 class="story-h" data-i18n="story.eyebrow">Моя история</h2>
       <div class="scroll" id="scroll" role="button" tabindex="0" aria-expanded="false" aria-label="Развернуть письмо">
         <span class="rod top"></span>
@@ -1045,7 +1073,10 @@ img{-webkit-user-drag:none}
         <span class="rod bot"><i aria-hidden="true">↓</i></span>
       </div>
       <p class="roll-hint" id="scrollHint" data-i18n="story.hint">Нажми, чтобы развернуть</p>
-      <a class="ig-link" href="https://www.instagram.com/stories/highlights/18119301745731063/" target="_blank" rel="noopener" onclick="track('ig_story')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="story.ig">Полная история в Instagram</span><i aria-hidden="true">→</i></a>
+      <button type="button" class="vbtn" id="vOpen">
+        <span class="vbtn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+        <span class="vbtn-tx"><b data-i18n="story.vtitle">Смотреть мою историю</b><small data-i18n="story.vlen">Видео · около 6 минут</small></span>
+      </button>
       <div class="cta-row" style="margin-top:8px">
         <button type="button" class="btn" data-book><span data-i18n="cta.talk">Обсудить мою ситуацию</span><span class="arr" aria-hidden="true">→</span></button>
       </div>
@@ -1244,6 +1275,21 @@ img{-webkit-user-drag:none}
     </div>
   </div>
 </div>
+<div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Моя история — видео" aria-hidden="true">
+  <div class="vm-box" id="vmBox">
+    <video id="vmV" poster="img/story-poster.webp" playsinline webkit-playsinline preload="none" controlslist="nodownload noplaybackrate noremoteplayback nofullscreen" disablepictureinpicture disableremoteplayback></video>
+    <div class="vm-shield" id="vmShield"></div>
+    <div class="vm-big" id="vmBig" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></div>
+    <div class="vm-load" id="vmLoad" aria-hidden="true"></div>
+    <button type="button" class="vm-x" id="vmX" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="vm-bar" id="vmBar">
+      <button type="button" class="vm-b" id="vmPP" aria-label="Пауза"><svg class="i-play" viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="20" height="20"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+      <div class="vm-track" id="vmTrack"><div class="vm-buf" id="vmBuf"></div><div class="vm-fill" id="vmFill"><i></i></div></div>
+      <span class="vm-time" id="vmTime">0:00</span>
+      <button type="button" class="vm-b" id="vmSnd" aria-label="Звук"><svg class="i-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="i-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    </div>
+  </div>
+</div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="lb-top"><div><b id="lbStat"></b><span id="lbMeta"></span></div><button type="button" class="lb-x" id="lbX" aria-label="Закрыть">✕</button></div>
   <div class="lb-in" id="lbIn"><figure><img id="lbA" alt=""><figcaption data-i18n="ba.before">До</figcaption></figure><figure><img id="lbB" alt=""><figcaption data-i18n="ba.after">После</figcaption></figure></div>
@@ -1420,7 +1466,7 @@ var UK = {
  'fit.yes.t':'Підійде, якщо ти','fit.yes.1':'Хочеш скинути жир, набрати мʼязи або і те, і інше','fit.yes.2':'Готовий тренуватися за планом і надсилати звіти','fit.yes.3':'Втомився від хаосу й хочеш зрозуміти, як працює твоє тіло','fit.yes.4':'Готовий вкластися в персональний супровід',
  'fit.no.t':'Не підійде, якщо ти','fit.no.1':'Шукаєш чарівну пігулку або результат за тиждень','fit.no.2':'Хочеш просто завантажити програму й робити без зворотного звʼязку','fit.no.3':'Не готовий змінювати звички в харчуванні','fit.no.4':'Шукаєш лише безкоштовні поради',
  'story.paper':'Лист від Тиберія','story.hint':'Натисни, щоб розгорнути',
- 'res.ig':'Більше результатів в Instagram','story.ig':'Повна історія в Instagram',
+ 'story.vtitle':'Дивитися мою історію','story.vlen':'Відео · близько 6 хвилин',
  'story.sign':'Тиберій',
  'story.then':'Початок','story.now':'Зараз','story.eyebrow':'Моя історія','story.title':'Я сам через це пройшов',
  'story.p1':'На фото — я на початку шляху. Худий, без розуміння, що їсти й як тренуватися. Робив усе підряд: програми з інтернету, поради із зали, ролики з YouTube.',
@@ -2114,6 +2160,50 @@ function track(name, params){
     if (window.fbq && name === 'booking_scheduled') window.fbq('track','Schedule');
   }catch(e){}
 }
+})();
+
+/* ---------- story video: opens on demand in a custom player ---------- */
+(function(){
+  var vm=document.getElementById('vm'), v=document.getElementById('vmV'), open=document.getElementById('vOpen');
+  if(!vm||!v||!open) return;
+  var pp=document.getElementById('vmPP'), snd=document.getElementById('vmSnd'), tr=document.getElementById('vmTrack'),
+      fill=document.getElementById('vmFill'), buf=document.getElementById('vmBuf'), tm=document.getElementById('vmTime'),
+      shield=document.getElementById('vmShield'), idleT=null, loaded=false, lastFocus=null;
+  function fmt(t){ t=Math.max(0,Math.floor(t||0)); return Math.floor(t/60)+':'+('0'+t%60).slice(-2); }
+  function ui(){ vm.classList.toggle('playing',!v.paused); vm.classList.toggle('muted',v.muted);
+    pp.setAttribute('aria-label',v.paused?'Смотреть':'Пауза'); snd.setAttribute('aria-label',v.muted?'Включить звук':'Выключить звук'); }
+  function wake(){ vm.classList.remove('idle'); clearTimeout(idleT); if(!v.paused) idleT=setTimeout(function(){ vm.classList.add('idle'); },2600); }
+  function toggle(){ if(v.paused){ v.play(); } else { v.pause(); } wake(); }
+  function show(){
+    if(!loaded){ v.src='img/story.mp4'; loaded=true; }
+    lastFocus=document.activeElement; vm.classList.add('open'); vm.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+    v.muted=false; var p=v.play(); if(p&&p.catch) p.catch(function(){ v.muted=true; v.play(); ui(); });
+    wake(); track('story_video_open'); setTimeout(function(){ document.getElementById('vmX').focus({preventScroll:true}); },50);
+  }
+  function hide(){ v.pause(); vm.classList.remove('open'); vm.setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus({preventScroll:true}); }
+  open.addEventListener('click',show);
+  document.getElementById('vmX').addEventListener('click',function(e){ e.stopPropagation(); hide(); });
+  vm.addEventListener('click',function(e){ if(e.target===vm) hide(); });
+  document.addEventListener('keydown',function(e){ if(!vm.classList.contains('open')) return;
+    if(e.key==='Escape') hide(); else if(e.key===' '||e.key==='k'){ e.preventDefault(); toggle(); } else if(e.key==='m'){ v.muted=!v.muted; ui(); } });
+  shield.addEventListener('click',function(){ if(vm.classList.contains('idle')&&!v.paused){ wake(); return; } toggle(); });
+  pp.addEventListener('click',function(e){ e.stopPropagation(); toggle(); });
+  snd.addEventListener('click',function(e){ e.stopPropagation(); v.muted=!v.muted; ui(); wake(); });
+  vm.addEventListener('mousemove',wake); vm.addEventListener('touchstart',wake,{passive:true});
+  ['play','pause','volumechange'].forEach(function(t){ v.addEventListener(t,function(){ ui(); wake(); }); });
+  v.addEventListener('waiting',function(){ vm.classList.add('wait'); });
+  ['playing','canplay','pause'].forEach(function(t){ v.addEventListener(t,function(){ vm.classList.remove('wait'); }); });
+  v.addEventListener('timeupdate',function(){ var d=v.duration||1; fill.style.width=(v.currentTime/d*100)+'%'; tm.textContent=fmt(v.duration?v.duration-v.currentTime:0); });
+  v.addEventListener('progress',function(){ try{ buf.style.width=(v.buffered.end(v.buffered.length-1)/(v.duration||1)*100)+'%'; }catch(e){} });
+  v.addEventListener('ended',function(){ v.currentTime=0; vm.classList.remove('idle'); ui(); track('story_video_end'); });
+  function seek(e){ var r=tr.getBoundingClientRect(), x=(e.touches?e.touches[0].clientX:e.clientX); if(v.duration) v.currentTime=Math.min(1,Math.max(0,(x-r.left)/r.width))*v.duration; wake(); }
+  var drag=false;
+  tr.addEventListener('pointerdown',function(e){ drag=true; e.stopPropagation(); tr.setPointerCapture(e.pointerId); seek(e); });
+  tr.addEventListener('pointermove',function(e){ if(drag) seek(e); });
+  tr.addEventListener('pointerup',function(){ drag=false; });
+  /* no right-click menu / long-press save on the video */
+  vm.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+  v.addEventListener('dragstart',function(e){ e.preventDefault(); });
 })();
 </script>
 </body>
