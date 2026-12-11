@@ -816,6 +816,13 @@ img{-webkit-user-drag:none}
   .app-lead{font-size:15.5px}
   .eyebrow{font-size:10.5px}
 }
+
+.ig-link{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 18px;border-radius:999px;border:1px solid #333;color:#fff;font-size:14px;font-weight:600;transition:background .25s,border-color .25s}
+.ig-link:hover{background:#1a1a1a;border-color:#555}
+.ig-link i{font-style:normal;opacity:.6;transition:transform .25s}
+.ig-link:hover i{transform:translateX(3px)}
+#results .ig-link{display:flex;width:max-content;margin-left:auto;margin-right:auto}
+#story .ig-link{display:flex;width:max-content;margin:14px auto 0}
 </style>
 </head>
 <body>
@@ -958,6 +965,7 @@ img{-webkit-user-drag:none}
     </div>
     <div class="cases-nav"><button type="button" class="cn p" aria-label="Предыдущий результат"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cn n" aria-label="Следующий результат"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="cases-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <a class="ig-link" href="https://www.instagram.com/stories/highlights/18090391121262957/" target="_blank" rel="noopener" onclick="track('ig_cases')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="res.ig">Больше результатов в Instagram</span><i aria-hidden="true">→</i></a>
     <div class="cta-row">
       <button type="button" class="btn" data-book><span data-i18n="cta.same">Хочу такой же результат</span><span class="arr" aria-hidden="true">→</span></button>
     </div>
@@ -1037,6 +1045,7 @@ img{-webkit-user-drag:none}
         <span class="rod bot"><i aria-hidden="true">↓</i></span>
       </div>
       <p class="roll-hint" id="scrollHint" data-i18n="story.hint">Нажми, чтобы развернуть</p>
+      <a class="ig-link" href="https://www.instagram.com/stories/highlights/18119301745731063/" target="_blank" rel="noopener" onclick="track('ig_story')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="story.ig">Полная история в Instagram</span><i aria-hidden="true">→</i></a>
       <div class="cta-row" style="margin-top:8px">
         <button type="button" class="btn" data-book><span data-i18n="cta.talk">Обсудить мою ситуацию</span><span class="arr" aria-hidden="true">→</span></button>
       </div>
@@ -1411,6 +1420,7 @@ var UK = {
  'fit.yes.t':'Підійде, якщо ти','fit.yes.1':'Хочеш скинути жир, набрати мʼязи або і те, і інше','fit.yes.2':'Готовий тренуватися за планом і надсилати звіти','fit.yes.3':'Втомився від хаосу й хочеш зрозуміти, як працює твоє тіло','fit.yes.4':'Готовий вкластися в персональний супровід',
  'fit.no.t':'Не підійде, якщо ти','fit.no.1':'Шукаєш чарівну пігулку або результат за тиждень','fit.no.2':'Хочеш просто завантажити програму й робити без зворотного звʼязку','fit.no.3':'Не готовий змінювати звички в харчуванні','fit.no.4':'Шукаєш лише безкоштовні поради',
  'story.paper':'Лист від Тиберія','story.hint':'Натисни, щоб розгорнути',
+ 'res.ig':'Більше результатів в Instagram','story.ig':'Повна історія в Instagram',
  'story.sign':'Тиберій',
  'story.then':'Початок','story.now':'Зараз','story.eyebrow':'Моя історія','story.title':'Я сам через це пройшов',
  'story.p1':'На фото — я на початку шляху. Худий, без розуміння, що їсти й як тренуватися. Робив усе підряд: програми з інтернету, поради із зали, ролики з YouTube.',
