@@ -9,6 +9,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Google tag (Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVBGMLRN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
@@ -224,6 +227,7 @@ f.addEventListener('submit',e=>{
   if(miss.length){msg.className='msg err';msg.textContent='Заполни обязательные поля: '+miss.map(m=>m[0]).join(', ');const id=miss[0][1];const el=id?document.getElementById(id):f.querySelector(`[name="${miss[0][0]}"]`);el&&el.scrollIntoView({behavior:'smooth',block:'center'});return}
   const txt='АНКЕТА НАСТАВНИЧЕСТВА\n\n'+fields().filter(n=>val(n)).map(n=>`▪️ ${n}: ${val(n)}`).join('\n');
   document.getElementById('res').value=txt;
+  try{window.gtag&&gtag('event','anketa_done')}catch(_){}
   document.getElementById('tg').href='https://t.me/t1beriy?text='+encodeURIComponent(txt);
   const out=document.getElementById('out');out.style.display='block';
   msg.className='msg';msg.textContent='Анкета готова ✓ Отправь её кнопкой ниже.';

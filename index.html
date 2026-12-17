@@ -9,6 +9,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Google tag (Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVBGMLRN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<!-- Microsoft Clarity -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu7v4zmphs");</script>
 <meta property="og:title" content="Наставничество 1:1 — Сожги жир и набери мышцы за 90 дней">
 <meta property="og:description" content="Индивидуальная система тренировок и питания. Запишись на бесплатный созвон.">
 <meta property="og:image" content="img/hero.webp">
@@ -2164,11 +2169,12 @@ window.addEventListener('message', function(e){
 var lastTouch=0; document.addEventListener('touchend',function(e){ var n=Date.now(); if(n-lastTouch<300 && !e.target.closest('input,textarea,button,a,select,label')) e.preventDefault(); lastTouch=n; },{passive:false});
 document.addEventListener('copy',function(e){ if(!e.target.closest || !e.target.closest('input,textarea')) e.preventDefault(); });
 
-/* analytics hook: connects automatically to GA4 / GTM / Meta Pixel if you add them later */
+/* analytics hook: Google Analytics, Microsoft Clarity, Meta Pixel (if added) */
 function track(name, params){
   try{
     if (window.gtag) window.gtag('event', name, params || {});
-    if (window.dataLayer) window.dataLayer.push(Object.assign({event:name}, params || {}));
+    else if (window.dataLayer) window.dataLayer.push(Object.assign({event:name}, params || {}));
+    if (window.clarity) window.clarity('event', name);
     if (window.fbq && name === 'booking_scheduled') window.fbq('track','Schedule');
   }catch(e){}
 }
