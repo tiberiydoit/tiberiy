@@ -2,6 +2,7 @@
 <html lang="ru" data-img="../../img/" data-page="result" data-home="../../" data-call="../call/">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Персональный план тренировок и КБЖУ — Sculpt Club by Тиберий</title>
 <meta name="claude:search" content="Одностраничный лид-магнит фитнес-тренера: короткая анкета по одному вопросу на экран, после которой человек получает персональную программу тренировок на 3 месяца и норму калорий и БЖУ. Чёрно-белый минималистичный дизайн с переключателем RU/UA. Похоже на онбординг-квиз фитнес-приложения или калькулятор КБЖУ.">
@@ -1050,7 +1051,11 @@ function finish(){
     for(var i=0;i<li.length;i++)li[i].classList.toggle('on',p>=(i+1)/(li.length+.3));
     if(p<1)requestAnimationFrame(tick);else setTimeout(goResult,350)})(t0);
 }
-var DS=document.documentElement.dataset, RES_URL=DS.res||'#result', HOME_URL=DS.home||'', CALL_URL=DS.call||'#call';
+var BUILD='20261217120024';
+function vu(u){return u?u+(u.indexOf('?')>-1?'&':'?')+'v='+BUILD:u}
+var DS=document.documentElement.dataset, RES_URL=DS.res?vu(DS.res):'#result', HOME_URL=DS.home?vu(DS.home):'', CALL_URL=DS.call?vu(DS.call):'#call';
+// свіжа версія: браузери (особливо Instagram) показують збережену копію — перевіряємо й перезавантажуємо
+(function(){if(location.protocol!=='https:')return;try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}).catch(function(){})}catch(e){}})();
 function isCallPage(){return DS.page==='call'||location.hash==='#call'}
 function goCall(){if(document.body.classList.contains('callv')){var b=$('book');if(b)b.scrollIntoView({behavior:'smooth'});return}if(CALL_URL.charAt(0)==='#'){location.hash='call'}else location.href=CALL_URL}
 function openCall(){document.body.classList.add('callv');applyLang();var res=$('result');res.innerHTML=callHTML();document.body.classList.add('has-res');bindWarm();var tp=$('toPlan');if(tp&&RES_URL.charAt(0)==='#')tp.onclick=function(e){e.preventDefault();location.hash='result'};window.scrollTo(0,0);track('call_view')}
