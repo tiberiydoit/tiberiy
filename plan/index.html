@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-img="../img/">
+<html lang="ru" data-img="../img/" data-res="result/">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -251,6 +251,47 @@ body.has-res .res{display:block}
 .ph b{display:block;font-family:var(--h);font-weight:600;font-size:16px;margin:8px 0 6px}
 .ph p{font-size:14.5px;color:var(--muted)}
 .tips{list-style:none;display:grid;gap:10px}
+.resv .app .col,.resv .app .cap,.resv .app .strip,.resv .bgcoach{display:none}
+.resv .res{display:block;padding-top:18px}
+.hooks .h3{margin-bottom:16px}
+.hk{display:grid;gap:10px}
+.hki{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.hki .pr{font-weight:700;color:var(--ink);font-size:15.5px;padding-left:24px;position:relative}
+.hki .pr::before{content:"✕";position:absolute;left:0;color:#c0392b}
+.hki .so{font-size:14.5px;color:var(--ink-2);margin-top:6px;padding-left:24px;position:relative;line-height:1.45}
+.hki .so::before{content:"✓";position:absolute;left:0;color:#2e7d4f;font-weight:700}
+.trd{margin-top:14px;font-size:14.5px;color:var(--muted);line-height:1.5}
+.acd{padding:0;overflow:hidden}
+.acd-h{width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;padding:16px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.acd-h .dw{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 14px var(--h)}
+.acd-h b{flex:1;font-family:var(--h);font-weight:600;font-size:15.5px;line-height:1.25}
+.acd-h b small{display:block;font-family:var(--b,inherit);font-weight:500;font-size:13px;color:var(--muted);margin-top:4px}
+.acd-h .pl{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:20px;font-weight:600}
+.acd-b{display:none;padding:0 16px 12px}.acd.open .acd-b{display:block}.acd.open .pl{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stg{display:grid;gap:0}
+.sg{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.sg:first-child{border-top:0;padding-top:0}
+.sg>i{flex:none;font-style:normal;width:28px;height:28px;border-radius:50%;background:#e9f1f6;color:#3c6680;font:700 13px var(--h);display:grid;place-items:center}
+.sg small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sg b{display:block;font-family:var(--h);font-weight:600;font-size:16px;margin:3px 0 4px}
+.sg p{font-size:14.5px;color:var(--ink-2);line-height:1.45}
+.sg em{display:inline-block;margin-top:6px;font-style:normal;font:700 14px var(--h);background:var(--ink);color:#fff;border-radius:8px;padding:3px 9px}
+.nop{font-size:13.5px;color:var(--muted);margin-top:4px}
+.wkt{display:flex;gap:6px;background:#f1f1ef;border-radius:999px;padding:4px;margin-top:20px}
+.wkt button{flex:1;border:0;background:none;border-radius:999px;padding:10px 4px;font-family:inherit;font-weight:700;font-size:12.5px;white-space:nowrap;color:var(--muted);cursor:pointer}
+.wkt button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.wkl{list-style:none;display:grid;gap:8px;margin-top:14px}
+.wkl li{font-size:15px;color:var(--ink-2);padding-left:24px;position:relative;line-height:1.45}
+.wkl li::before{content:"→";position:absolute;left:0;font-weight:700}
+.fr{color:#0a0a0a;background:linear-gradient(90deg,#bfe3f7,#8fb3cb);padding:2px 10px;border-radius:999px;box-shadow:0 0 18px rgba(143,179,203,.7);font-weight:800}
+.price s{white-space:nowrap;text-decoration-thickness:2px;text-decoration-color:#c0392b}
+.price b.fr{display:inline-block;font-size:clamp(20px,3.2vw,26px);margin-top:6px;letter-spacing:-.02em;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 28px rgba(143,179,203,1)}}
+.sticky2 .btn s{opacity:.6;margin:0 2px}.sticky2 .btn .fr{font-size:.92em;padding:2px 8px;margin-left:2px}
+.my3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.my3 figure{position:relative;margin:0;border-radius:14px;overflow:hidden}.my3 img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.my3 span{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.myp{font-size:15.5px;color:#dcdcdc;margin:14px 0 18px;max-width:620px;line-height:1.5}
+@media print{.acd-b{display:block!important}.wkl[hidden]{display:grid!important}.hooks{display:none}}
 .tips.sm{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);gap:8px}.tips.sm li{font-size:14.5px;color:var(--muted)}
 .sno{display:block;font:700 12px var(--h);letter-spacing:.12em;text-transform:uppercase;color:#6f93ab;margin-bottom:10px}
 .blk{margin-bottom:22px}
@@ -430,7 +471,7 @@ body.has-res .res{display:block}
   .price s{font-size:15px}
 }
 @media print{.warm,.offer,.book,.sticky2{display:none!important}}
-@media (max-width:560px){.vsw,.vs2{grid-template-columns:1fr}.vc b{font-size:44px}}
+@media (max-width:560px){.of-top{flex-direction:column;gap:10px}.price{text-align:left;display:flex;align-items:center;gap:12px}.price b.fr{margin-top:0}.vsw,.vs2{grid-template-columns:1fr}.vc b{font-size:44px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sk .scrib,.sk .straight,.sk .ring{stroke-dashoffset:0}.strip{overflow-x:auto}}
 @media print{
   .app,.res-actions,.upsell .cta-row{display:none!important}
@@ -497,7 +538,7 @@ body.has-res .res{display:block}
       <div class="qsteps">
         <div class="qs on" id="qs1"><div class="n">1</div><b data-i="s1b">Пройди тест</b><small data-i="s1s">2 минуты</small></div>
         <div class="qs" id="qs2"><div class="n">2</div><b data-i="s2b">Получи план на 12 недель</b><small data-i="s2s">сразу после теста</small></div>
-        <div class="qs" id="qs3"><div class="n">3</div><b data-i="s3b">Путь со мной</b><small data-i="s3s">бесплатно, если подходишь</small></div>
+        <div class="qs" id="qs3"><div class="n">3</div><b data-i="s3b">Созвон со мной</b><small data-i="s3s">бесплатно · 20–30 мин</small></div>
       </div>
       <div class="qtop">
         <button class="qback" id="qback" type="button" aria-label="Назад" disabled>←</button>
@@ -546,7 +587,7 @@ ru:{
  tick2:'Калории, белки, жиры, углеводы — с раскладкой по приёмам пищи',
  tick3:'Прогноз: где ты будешь через 12 недель',
  chip1:'твоя норма', chip2:'жим лёжа · пн',
- s1b:'Пройди тест', s1s:'2 минуты', s2b:'Получи план на 12 недель', s2s:'сразу после теста', s3b:'Путь со мной', s3s:'если захочешь идти вместе', s3x:'бесплатно, если подходишь',
+ s1b:'Пройди тест', s1s:'2 минуты', s2b:'Получи план на 12 недель', s2s:'сразу после теста', s3b:'Созвон со мной', s3s:'бесплатно · 20–30 мин',
  qEyebrow:'Анкета', qH2:'Собери свой план',
  pEyebrow:'Результаты клиентов', pH2:'Система работает. Вот доказательства', before:'До', after:'После',
  r1b:'+7 кг мышц', r1s:'Себастиан · 8 месяцев · 76 → 83 кг', r2b:'Сушка без потери мышц', r2s:'Ваня · 2,5 месяца', r3b:'−14 кг и рельеф', r3s:'Виталик · 94 → 80 кг',
@@ -566,6 +607,9 @@ ru:{
  qJob:'Какая у тебя активность в течение дня?', qJobHint:'Без учёта тренировок', jSit:'Сидячая', jSitT:'Офис, IT, за рулём · до 5 000 шагов', jMix:'Смешанная', jMixT:'Иногда хожу пешком · 5–8 тыс. шагов', jAct:'Активная', jActT:'Много на ногах · 8–12 тыс. шагов', jPhys:'Физический труд', jPhysT:'Стройка, склад, курьер',
  qExp:'Какой у тебя опыт тренировок?', eNew:'Новичок', eNewT:'Не тренируюсь или меньше 6 месяцев', eMid:'Средний', eMidT:'6 месяцев – 2 года регулярно', eAdv:'Опытный', eAdvT:'Больше 2 лет, знаю технику',
  qPlace:'Где будешь тренироваться?', pGym:'В зале', pGymT:'Тренажёры, штанга, гантели', pDb:'Дома с гантелями', pDbT:'Гантели, резинки, скамья или стул', pBw:'Дома без инвентаря', pBwT:'Только вес тела',
+ qBusy:'Насколько ты занят по жизни?', qBusyHint:'Подстрою длительность тренировок под твой график', bV:'Очень занят', bVT:'Работа или бизнес с утра до ночи', bB:'Занят, но время найду', bBT:'Плотный график, но 3 часа в неделю есть', bF:'Время есть', bFT:'Гибкий график', bU:'Нестабильно', bUT:'Командировки, смены, разъезды',
+ qTried:'Что уже пробовал, чтобы это решить?', trDiet:'Диеты и ограничения в еде', trYt:'Программы с YouTube или из интернета', trGym:'Зал самостоятельно', trHome:'Тренировки дома', trCoach:'Тренер или онлайн-коуч', trNone:'Ничего серьёзного',
+ qStop:'Что мешало дойти до результата?', stFood:'Срываюсь в питании', stTime:'Нет времени', stSystem:'Не знаю, что делать — каша из советов', stQuit:'Бросаю через 2–3 недели', stStuck:'Вес стоит, результата нет', stAlone:'Некому отчитываться — пропадает мотивация',
  qDays:'Сколько тренировок в неделю реально потянешь?', qDaysHint:'Честно. Лучше 3 стабильно, чем 5 и слиться', d2:'2 раза', d2t:'Минимум для результата', d3:'3 раза', d3t:'Оптимально для большинства', d4:'4 раза', d4t:'Быстрее прогресс', d5:'5 раз', d5t:'Максимум, если есть время',
  qTime:'Сколько времени на одну тренировку?', t45:'До 45 минут', t60:'Около часа', t75:'75+ минут',
  qPain:'Есть боли или травмы?', qPainHint:'Уберу опасные упражнения и поставлю замены', pBack:'Спина / поясница', pKnee:'Колени', pShoulder:'Плечи', pNone:'Ничего не болит',
@@ -578,7 +622,15 @@ ru:{
  loadH:'Собираю твой план…', l1:'Считаю базовый обмен и расход энергии', l2:'Подбираю калории и БЖУ под цель', l3:'Собираю сплит под твой график', l4:'Убираю упражнения, опасные для травм', l5:'Строю прогноз на 12 недель',
  // result
  resEyebrow:'Твой персональный план', resH:'{n}, вот твой план', pdf:'Сохранить PDF', again:'Пройти заново',
- sec:['Питание','Тренировки','Через 12 недель'],
+ hooksH:'Что тебя тормозит — и как план это решает', triedL:'Ты уже пробовал: {l}. Это не сработало не потому, что ты слабый: там не было системы под тебя и контроля.', triedNone:'Ты стартуешь почти с нуля — это плюс: не придётся переучиваться.',
+ hk:{food:['Срываешься в питании','Никаких диет: ешь привычную еду в норме {kcal} ккал. Срыв — не провал, а просто следующий приём пищи по плану.'],time:['Нет времени','3 тренировки по ~{t} минут и отдельный вариант на заваленную неделю — он ниже.'],system:['Каша из советов','Всё расписано: что есть, какие упражнения, сколько подходов и что делать каждую неделю.'],quit:['Бросаешь через 2–3 недели','Первые 2 недели — без ломки жизни. Задача — втянуться, а не сгореть на старте.'],stuck:['Вес стоит','Чёткое правило: среднее за 2 недели не двигается → корректируем калории. Без гадания.'],alone:['Некому отчитываться','Это решается только контролем. Как — в конце плана.']},
+ trTap:'Нажми на день, чтобы открыть тренировку', exN:'{n} упражнений',
+ wkH:'Как ты будешь прогрессировать', wkTabs:['Обычная неделя','Заваленная неделя'],
+ st:[['Недели 1–2','Втягиваемся без ломки жизни','Норма из привычной еды, 3 тренировки, учим технику. Цель — не пропустить ни одной.'],['Недели 3–6','Система держится сама','Каждую неделю +1–2 повтора или +2,5–5% веса. Взвешивание каждое утро, корректировка по среднему.'],['Недели 7–12','Видимый результат','Работаем тяжелее, тело заметно меняется. 12-я неделя — разгрузка, потом новый цикл.']],
+ wkNorm:['3 тренировки: Пн, Ср, Пт · ~{t} мин','Норма {kcal} ккал и {p} г белка','{s} шагов в день'],
+ wkBusy:['2 тренировки по 40 минут: День 1 и День 2, только первые 4 упражнения','Калории те же, белок {p} г — главный приоритет','Минимум 6 000 шагов: лестница вместо лифта, звонки на ходу','Цель недели — не прогресс, а не выпасть из режима'],
+ noPlanL:'Без плана через 12 недель: ~{w} кг — ты там же.',
+ sec:['Питание','Тренировки','Прогресс'],
  rulesH:'Как питаться',
  rule:{food:'<b>Ешь свою привычную еду.</b> Просто укладывайся в норму — ничего не запрещаем.',prot:'<b>Белок {p} г в день</b> — главное. Мясо, рыба, яйца, творог, протеин.',weigh:'<b>Взвешивайся каждое утро</b> натощак. Смотри на среднее за неделю, а не на одну цифру.',fix:{lose:'<b>Вес стоит 2 недели?</b> Убери ~10% калорий, в основном из углеводов.',gain:'<b>Вес и сила стоят 2 недели?</b> Добавь 100–150 ккал.',recomp:'<b>Весам не верь.</b> Замеряй талию раз в неделю и делай фото раз в 2 недели.',tone:'<b>Держи коридор ±100 ккал</b> от нормы — этого достаточно.'},move:'<b>{s} шагов в день</b> и сон 7+ часов — половина результата.'},
  progTip:'Прогрессия: каждую неделю +1–2 повтора или +2,5–5% веса в базовых.',
@@ -591,7 +643,7 @@ ru:{
  fcH:'Что будет, если делать план', fcS:'', now:'Сейчас', in4:'Через 4 нед.', in12:'Через 12 нед.', fcNote:{lose:'Темп ~{r} кг в неделю — без потери мышц и срывов.', gain:'Темп ~{r} кг в неделю — в основном качественная масса.', recomp:'Вес почти не меняется, но талия уходит, а мышцы растут. Смотри на замеры и фото, а не на весы.', tone:'Вес стабилен, растут сила, тонус и энергия.'},
  trH:'Тренировки', trS:'{d} раза в неделю · {t}', wk:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], rest:'отдых',
  dayN:'День {i}', min:'мин', restS:'отдых {r}',
- splits:{FB:'Фулбоди', UL:'Верх / Низ', ULPPL:'Верх / Низ / Тяни / Толкай / Ноги'},
+ splits:{ULF:'Верх / Низ / Всё тело',FB:'Фулбоди', UL:'Верх / Низ', ULPPL:'Верх / Низ / Тяни / Толкай / Ноги'},
  dayT:{FB_A:'Всё тело A',FB_B:'Всё тело B',FB_C:'Всё тело C',UP_A:'Верх A',UP_B:'Верх B',LO_A:'Низ A',LO_B:'Низ B',PUSH:'Толкай: грудь, плечи, трицепс',PULL:'Тяни: спина, бицепс',LEGS:'Ноги и ягодицы'},
  phH:'Как прогрессировать 12 недель', ph:[['Недели 1–4','Адаптация','Учим технику, вес — такой, чтобы оставалось 2–3 повтора в запасе. Цель: не пропустить ни одной тренировки.'],['Недели 5–8','Прогрессия','Каждую неделю добавляй 1–2 повтора или 2,5–5% веса в базовых упражнениях. Последний подход — почти до отказа.'],['Недели 9–12','Интенсив','Работаем тяжелее в нижней границе повторов. Неделя 12 — разгрузка: −40% объёма, затем новый цикл.']],
  tipsH:'Ключевые правила твоего плана',
@@ -616,7 +668,7 @@ uk:{
  tick2:'Калорії, білки, жири, вуглеводи — з розкладкою по прийомах їжі',
  tick3:'Прогноз: де ти будеш через 12 тижнів',
  chip1:'твоя норма', chip2:'жим лежачи · пн',
- s1b:'Пройди тест', s1s:'2 хвилини', s2b:'Отримай план на 12 тижнів', s2s:'одразу після тесту', s3b:'Шлях зі мною', s3s:'якщо захочеш іти разом', s3x:'безкоштовно, якщо підходиш',
+ s1b:'Пройди тест', s1s:'2 хвилини', s2b:'Отримай план на 12 тижнів', s2s:'одразу після тесту', s3b:'Дзвінок зі мною', s3s:'безкоштовно · 20–30 хв',
  qEyebrow:'Анкета', qH2:'Збери свій план',
  pEyebrow:'Результати клієнтів', pH2:'Система працює. Ось докази', before:'До', after:'Після',
  r1b:'+7 кг м’язів', r1s:'Себастіан · 8 місяців · 76 → 83 кг', r2b:'Сушка без втрати м’язів', r2s:'Ваня · 2,5 місяця', r3b:'−14 кг і рельєф', r3s:'Віталік · 94 → 80 кг',
@@ -635,6 +687,9 @@ uk:{
  qJob:'Яка в тебе активність протягом дня?', qJobHint:'Без урахування тренувань', jSit:'Сидяча', jSitT:'Офіс, IT, за кермом · до 5 000 кроків', jMix:'Змішана', jMixT:'Іноді ходжу пішки · 5–8 тис. кроків', jAct:'Активна', jActT:'Багато на ногах · 8–12 тис. кроків', jPhys:'Фізична праця', jPhysT:'Будова, склад, кур’єр',
  qExp:'Який у тебе досвід тренувань?', eNew:'Новачок', eNewT:'Не тренуюся або менше 6 місяців', eMid:'Середній', eMidT:'6 місяців – 2 роки регулярно', eAdv:'Досвідчений', eAdvT:'Більше 2 років, знаю техніку',
  qPlace:'Де будеш тренуватися?', pGym:'У залі', pGymT:'Тренажери, штанга, гантелі', pDb:'Вдома з гантелями', pDbT:'Гантелі, гумки, лава або стілець', pBw:'Вдома без інвентарю', pBwT:'Лише вага тіла',
+ qBusy:'Наскільки ти зайнятий по життю?', qBusyHint:'Підлаштую тривалість тренувань під твій графік', bV:'Дуже зайнятий', bVT:'Робота чи бізнес з ранку до ночі', bB:'Зайнятий, але час знайду', bBT:'Щільний графік, але 3 години на тиждень є', bF:'Час є', bFT:'Гнучкий графік', bU:'Нестабільно', bUT:'Відрядження, зміни, роз’їзди',
+ qTried:'Що вже пробував, щоб це вирішити?', trDiet:'Дієти й обмеження в їжі', trYt:'Програми з YouTube або з інтернету', trGym:'Зал самостійно', trHome:'Тренування вдома', trCoach:'Тренер або онлайн-коуч', trNone:'Нічого серйозного',
+ qStop:'Що заважало дійти до результату?', stFood:'Зриваюся в харчуванні', stTime:'Немає часу', stSystem:'Не знаю, що робити — каша з порад', stQuit:'Кидаю через 2–3 тижні', stStuck:'Вага стоїть, результату немає', stAlone:'Нема перед ким звітувати — зникає мотивація',
  qDays:'Скільки тренувань на тиждень реально потягнеш?', qDaysHint:'Чесно. Краще 3 стабільно, ніж 5 і злитися', d2:'2 рази', d2t:'Мінімум для результату', d3:'3 рази', d3t:'Оптимально для більшості', d4:'4 рази', d4t:'Швидший прогрес', d5:'5 разів', d5t:'Максимум, якщо є час',
  qTime:'Скільки часу на одне тренування?', t45:'До 45 хвилин', t60:'Близько години', t75:'75+ хвилин',
  qPain:'Є болі чи травми?', qPainHint:'Приберу небезпечні вправи й поставлю заміни', pBack:'Спина / поперек', pKnee:'Коліна', pShoulder:'Плечі', pNone:'Нічого не болить',
@@ -646,7 +701,15 @@ uk:{
  fact2:'<b>Факт:</b> сон менше 6 годин підвищує апетит і сповільнює відновлення м’язів. Врахую це в плані.',
  loadH:'Збираю твій план…', l1:'Рахую базовий обмін і витрату енергії', l2:'Підбираю калорії та БЖВ під ціль', l3:'Збираю спліт під твій графік', l4:'Прибираю вправи, небезпечні для травм', l5:'Будую прогноз на 12 тижнів',
  resEyebrow:'Твій персональний план', resH:'{n}, ось твій план', pdf:'Зберегти PDF', again:'Пройти знову',
- sec:['Харчування','Тренування','Через 12 тижнів'],
+ hooksH:'Що тебе гальмує — і як план це вирішує', triedL:'Ти вже пробував: {l}. Це не спрацювало не тому, що ти слабкий: там не було системи під тебе й контролю.', triedNone:'Ти стартуєш майже з нуля — це плюс: не доведеться переучуватися.',
+ hk:{food:['Зриваєшся в харчуванні','Жодних дієт: їж звичну їжу в нормі {kcal} ккал. Зрив — не провал, а просто наступний прийом їжі за планом.'],time:['Немає часу','3 тренування по ~{t} хвилин і окремий варіант на завалений тиждень — він нижче.'],system:['Каша з порад','Усе розписано: що їсти, які вправи, скільки підходів і що робити щотижня.'],quit:['Кидаєш через 2–3 тижні','Перші 2 тижні — без ламання життя. Завдання — втягнутися, а не згоріти на старті.'],stuck:['Вага стоїть','Чітке правило: середнє за 2 тижні не рухається → коригуємо калорії. Без гадання.'],alone:['Нема перед ким звітувати','Це вирішується лише контролем. Як — наприкінці плану.']},
+ trTap:'Натисни на день, щоб відкрити тренування', exN:'{n} вправ',
+ wkH:'Як ти будеш прогресувати', wkTabs:['Звичайний тиждень','Завалений тиждень'],
+ st:[['Тижні 1–2','Втягуємося без ламання життя','Норма зі звичної їжі, 3 тренування, вчимо техніку. Ціль — не пропустити жодного.'],['Тижні 3–6','Система тримається сама','Щотижня +1–2 повтори або +2,5–5% ваги. Зважування щоранку, коригування за середнім.'],['Тижні 7–12','Видимий результат','Працюємо важче, тіло помітно змінюється. 12-й тиждень — розвантаження, потім новий цикл.']],
+ wkNorm:['3 тренування: Пн, Ср, Пт · ~{t} хв','Норма {kcal} ккал і {p} г білка','{s} кроків на день'],
+ wkBusy:['2 тренування по 40 хвилин: День 1 і День 2, лише перші 4 вправи','Калорії ті самі, білок {p} г — головний пріоритет','Мінімум 6 000 кроків: сходи замість ліфта, дзвінки на ходу','Ціль тижня — не прогрес, а не випасти з режиму'],
+ noPlanL:'Без плану через 12 тижнів: ~{w} кг — ти там само.',
+ sec:['Харчування','Тренування','Прогрес'],
  rulesH:'Як харчуватися',
  rule:{food:'<b>Їж свою звичну їжу.</b> Просто вкладайся в норму — нічого не забороняємо.',prot:'<b>Білок {p} г на день</b> — головне. М’ясо, риба, яйця, сир, протеїн.',weigh:'<b>Зважуйся щоранку</b> натщесерце. Дивись на середнє за тиждень, а не на одну цифру.',fix:{lose:'<b>Вага стоїть 2 тижні?</b> Прибери ~10% калорій, переважно з вуглеводів.',gain:'<b>Вага й сила стоять 2 тижні?</b> Додай 100–150 ккал.',recomp:'<b>Вагам не вір.</b> Заміряй талію раз на тиждень і роби фото раз на 2 тижні.',tone:'<b>Тримай коридор ±100 ккал</b> від норми — цього достатньо.'},move:'<b>{s} кроків на день</b> і сон 7+ годин — половина результату.'},
  progTip:'Прогресія: щотижня +1–2 повтори або +2,5–5% ваги в базових.',
@@ -659,7 +722,7 @@ uk:{
  fcH:'Що буде, якщо виконувати план', fcS:'', now:'Зараз', in4:'Через 4 тиж.', in12:'Через 12 тиж.', fcNote:{lose:'Темп ~{r} кг на тиждень — без втрати м’язів і зривів.', gain:'Темп ~{r} кг на тиждень — переважно якісна маса.', recomp:'Вага майже не змінюється, але талія йде, а м’язи ростуть. Дивись на заміри й фото, а не на ваги.', tone:'Вага стабільна, ростуть сила, тонус та енергія.'},
  trH:'Тренування', trS:'{d} рази на тиждень · {t}', wk:['Пн','Вт','Ср','Чт','Пт','Сб','Нд'], rest:'відпочинок',
  dayN:'День {i}', min:'хв', restS:'відпочинок {r}',
- splits:{FB:'Фулбаді', UL:'Верх / Низ', ULPPL:'Верх / Низ / Тягни / Штовхай / Ноги'},
+ splits:{ULF:'Верх / Низ / Все тіло',FB:'Фулбаді', UL:'Верх / Низ', ULPPL:'Верх / Низ / Тягни / Штовхай / Ноги'},
  dayT:{FB_A:'Все тіло A',FB_B:'Все тіло B',FB_C:'Все тіло C',UP_A:'Верх A',UP_B:'Верх B',LO_A:'Низ A',LO_B:'Низ B',PUSH:'Штовхай: груди, плечі, трицепс',PULL:'Тягни: спина, біцепс',LEGS:'Ноги та сідниці'},
  phH:'Як прогресувати 12 тижнів', ph:[['Тижні 1–4','Адаптація','Вчимо техніку, вага — така, щоб лишалося 2–3 повтори в запасі. Ціль: не пропустити жодного тренування.'],['Тижні 5–8','Прогресія','Щотижня додавай 1–2 повтори або 2,5–5% ваги в базових вправах. Останній підхід — майже до відмови.'],['Тижні 9–12','Інтенсив','Працюємо важче в нижній межі повторів. Тиждень 12 — розвантаження: −40% обсягу, далі новий цикл.']],
  tipsH:'Ключові правила твого плану',
@@ -764,14 +827,14 @@ var Q=[
  {k:'body',type:'body'},
  {k:'target',type:'target',show:function(){return A.goal==='lose'||A.goal==='gain'}},
  {k:'job',type:'one',opts:[['sit','jSit','jSitT','💻'],['mix','jMix','jMixT','🚶'],['act','jAct','jActT','🏃'],['phys','jPhys','jPhysT','🏗️']]},
+ {k:'busy',type:'one',fact:'fact1',opts:[['vbusy','bV','bVT','🔥'],['busy','bB','bBT','📅'],['free','bF','bFT','🙂'],['unst','bU','bUT','✈️']]},
  {k:'exp',type:'one',opts:[['new','eNew','eNewT','🌱'],['mid','eMid','eMidT','📈'],['adv','eAdv','eAdvT','🏆']]},
  {k:'place',type:'one',opts:[['gym','pGym','pGymT','🏋️'],['db','pDb','pDbT','🏠'],['bw','pBw','pBwT','🧘']]},
- {k:'days',type:'one',two:true,fact:'fact1',opts:[['2','d2','d2t','2'],['3','d3','d3t','3'],['4','d4','d4t','4'],['5','d5','d5t','5']]},
- {k:'time',type:'one',opts:[['45','t45','','⏱️'],['60','t60','','⏱️'],['75','t75','','⏱️']]},
+ {k:'tried',type:'multi',none:'nothing',opts:[['diet','trDiet','','🥗'],['yt','trYt','','📱'],['gymself','trGym','','🏋️'],['home','trHome','','🏠'],['coach','trCoach','','🧑‍🏫'],['nothing','trNone','','🌱']]},
+ {k:'stop',type:'multi',opts:[['food','stFood','','🍕'],['time','stTime','','⏰'],['system','stSystem','','🤯'],['quit','stQuit','','📉'],['stuck','stStuck','','⚖️'],['alone','stAlone','','🙈']]},
  {k:'pain',type:'multi',none:'none',opts:[['back','pBack','','🦴'],['knee','pKnee','','🦵'],['shoulder','pShoulder','','💢'],['none','pNone','','✅']]},
  {k:'focus',type:'multi',two:true,none:'none',opts:function(){var o=[['chest','fChest','','🫁'],['back','fBack','','🔙'],['shoulders','fShoulders','','🎯'],['arms','fArms','','💪'],['glutes','fGlutes','','🍑'],['legs','fLegs','','🦵'],['abs','fAbs','','🧱'],['none','fNone','','⚖️']];if(A.sex==='f'){o=[o[4],o[6],o[5],o[1],o[3],o[2],o[0],o[7]]}return o}},
  {k:'sleep',type:'one',opts:[['1','sl1','','😵'],['2','sl2','','😐'],['3','sl3','','😌'],['4','sl4','','😴']]},
- {k:'meals',type:'one',opts:[['3','m3','','🍽️'],['4','m4','','🍽️'],['5','m5','','🍽️']]},
  {k:'contact',type:'contact'}
 ];
 function visibleQ(){return Q.filter(function(q){return !q.show||q.show()})}
@@ -891,13 +954,14 @@ function calc(a){
 function buildProgram(a){
   var d=+a.days, exp=a.exp;
   var split,days;
-  if(d===2){split='FB';days=['FB_A','FB_B']}
+  d=3;
+  if(exp==='adv'||(exp==='mid'&&a.goal==='gain')){split='ULF';days=['UP_A','LO_A','FB_C']}
   else if(d===3){split='FB';days=['FB_A','FB_B','FB_C']}
   else if(d===4){split='UL';days=['UP_A','LO_A','UP_B','LO_B']}
   else {split='ULPPL';days=['UP_A','LO_A','PUSH','PULL','LEGS']}
   // для женщин с акцентом на низ при 4-5 днях — больше ног
   if(a.sex==='f'&&d===5&&(a.focus||[]).some(function(f){return f==='glutes'||f==='legs'})) days=['LO_B','UP_A','LO_A','UP_B','LEGS'];
-  var n={'45':5,'60':6,'75':7}[a.time]||6;
+  var n={'45':5,'60':6,'75':7}[a.time]||6; a.days='3';
   var pains=(a.pain||[]).filter(function(p){return p!=='none'});
   var focus=(a.focus||[]).filter(function(f){return f!=='none'});
   var sch={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,4,5]}[d];
@@ -944,6 +1008,7 @@ function buildProgram(a){
    ФИНАЛ: загрузка -> результат
    ========================================================= */
 function finish(){
+  A.days='3'; A.time={vbusy:'45',unst:'45',busy:'60',free:'75'}[A.busy]||'60';
   $('qbar').style.width='100%';$('qback').disabled=true;$('qcnt').textContent='';
   var C=2*Math.PI*52;
   $('qbody').innerHTML='<div class="scr load"><div class="ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#f4f4f2" stroke-width="8"/><circle id="rc" cx="60" cy="60" r="52" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg><b id="rp">0%</b></div><h3>'+esc(t('loadH'))+'</h3><ul class="lsteps">'+['l1','l2','l3','l4','l5'].map(function(k){return '<li><i>✓</i>'+esc(t(k))+'</li>'}).join('')+'</ul></div>';
@@ -952,13 +1017,18 @@ function finish(){
   var p=0, li=document.querySelectorAll('.lsteps li'), dur=4200, t0=performance.now();
   (function tick(now){p=Math.min(1,(now-t0)/dur);$('rc').style.strokeDashoffset=C*(1-p);$('rp').textContent=Math.round(p*100)+'%';
     for(var i=0;i<li.length;i++)li[i].classList.toggle('on',p>=(i+1)/(li.length+.3));
-    if(p<1)requestAnimationFrame(tick);else setTimeout(showResult,350)})(t0);
+    if(p<1)requestAnimationFrame(tick);else setTimeout(goResult,350)})(t0);
 }
+var DS=document.documentElement.dataset, RES_URL=DS.res||'#result', HOME_URL=DS.home||'';
+function isResPage(){return DS.page==='result'||location.hash==='#result'}
+function goResult(){try{localStorage.setItem('sc_answers',JSON.stringify(A));localStorage.setItem('sc_done','1')}catch(e){}
+  if(RES_URL.charAt(0)==='#'){location.hash='result';openResult()}else location.href=RES_URL}
+function openResult(){document.body.classList.add('resv');applyLang();if(!document.body.classList.contains('has-res'))showResult();window.scrollTo(0,0)}
 function sendLead(){
   try{localStorage.setItem('sc_answers',JSON.stringify(A))}catch(e){}
   if(!CFG.LEAD_URL)return;
   var r=calc(A);
-  var payload={ts:new Date().toISOString(),lang:LANG,name:A.name,contact:A.contact,sex:A.sex,age:A.age,height:A.height,weight:A.weight,target:A.target||'',goal:A.goal,job:A.job,exp:A.exp,place:A.place,days:A.days,time:A.time,pain:(A.pain||[]).join(', '),focus:(A.focus||[]).join(', '),sleep:A.sleep,meals:A.meals,kcal:r.kcal,protein:r.P,fat:r.F,carbs:r.C,page:location.href,ref:document.referrer};
+  var payload={ts:new Date().toISOString(),lang:LANG,name:A.name,contact:A.contact,sex:A.sex,age:A.age,height:A.height,weight:A.weight,target:A.target||'',goal:A.goal,job:A.job,busy:A.busy,tried:(A.tried||[]).join(', '),stop:(A.stop||[]).join(', '),exp:A.exp,place:A.place,days:'3',time:A.time,pain:(A.pain||[]).join(', '),focus:(A.focus||[]).join(', '),sleep:A.sleep,meals:A.meals,kcal:r.kcal,protein:r.P,fat:r.F,carbs:r.C,page:location.href,ref:document.referrer};
   try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true}).catch(function(){})}catch(e){}
 }
 
@@ -968,15 +1038,19 @@ function showResult(){
   var summary=[A.age+' '+S.yrs,A.height+' '+S.cm,A.weight+' '+S.kg,sum[A.sex==='f'?'f':'m'],sum[g],sum[A.exp],sum[A.place]];
   var kP=r.P*4,kF=r.F*9,kC=r.C*4,tot=kP+kF+kC;
   var pc=function(x){return Math.round(x/tot*100)};
-  var nm=+A.meals, dist={3:[.3,.4,.3],4:[.25,.35,.25,.15],5:[.25,.3,.25,.1,.1]}[nm];
-  var mealRows=dist.map(function(f,i){var lbl=S.mealNames[i];if(nm===4&&i===3)lbl=S.mealNames[3];return '<tr><td>'+esc(lbl)+'</td><td>'+Math.round(r.kcal*f/10)*10+'</td><td>'+Math.round(r.P*f)+'</td><td>'+Math.round(r.F*f)+'</td><td>'+Math.round(r.C*f)+'</td></tr>'}).join('');
   var d=+A.days;
   var weekHtml=S.wk.map(function(w,i){var on=pr.days.some(function(x){return x.day===i});return '<div class="wd'+(on?' on':'')+'"><b>'+w+'</b>'+(on?(pr.days.findIndex(function(x){return x.day===i})+1):'·')+'</div>'}).join('');
   var nm2=LANG;
   var daysHtml=pr.days.map(function(day,i){
-    return '<div class="day"><div class="day-h"><b>'+esc(fmt(S.dayN,{i:i+1}))+' · '+esc(S.dayT[day.key])+'</b><small>'+S.wk[day.day]+' · ~'+pr.time+' '+S.min+'</small></div>'+
-      day.ex.map(function(e,j){return '<div class="ex'+(e.focus?' focus':'')+'"><i>'+(j+1)+'</i><span>'+esc(e.name[nm2])+'<small>'+esc(fmt(S.restS,{r:e.rest.replace('мин',S.min).replace(' с',LANG==='uk'?' с':' с')}))+'</small></span><em>'+e.sets+'</em></div>'}).join('')+'</div>';
+    return '<div class="day acd"><button type="button" class="day-h acd-h" aria-expanded="false"><span class="dw">'+S.wk[day.day]+'</span><b>'+esc(fmt(S.dayN,{i:i+1}))+' · '+esc(S.dayT[day.key])+'<small>'+esc(fmt(S.exN,{n:day.ex.length}))+' · ~'+pr.time+' '+S.min+'</small></b><i class="pl">+</i></button><div class="acd-b">'+
+      day.ex.map(function(e,j){return '<div class="ex'+(e.focus?' focus':'')+'"><i>'+(j+1)+'</i><span>'+esc(e.name[nm2])+'<small>'+esc(fmt(S.restS,{r:e.rest.replace('мин',S.min).replace(' с',LANG==='uk'?' с':' с')}))+'</small></span><em>'+e.sets+'</em></div>'}).join('')+'</div></div>';
   }).join('');
+  var hk=(A.stop||[]).slice(); if((A.busy==='vbusy'||A.busy==='unst')&&hk.indexOf('time')<0)hk.unshift('time'); if(!hk.length)hk=['system','stuck'];
+  var hooks=hk.slice(0,3).map(function(k){return [S.hk[k][0],fmt(S.hk[k][1],{kcal:r.kcal.toLocaleString('ru-RU'),t:pr.time})]});
+  var tr=(A.tried||[]).filter(function(x){return x!=='nothing'}), trMap={diet:'trDiet',yt:'trYt',gymself:'trGym',home:'trHome',coach:'trCoach'};
+  var triedTxt=tr.length?fmt(S.triedL,{l:tr.map(function(x){var v=S[trMap[x]];return v.charAt(0).toLowerCase()+v.slice(1)}).join(', ')}):((A.tried||[]).length?S.triedNone:'');
+  var tp={t:pr.time,kcal:r.kcal.toLocaleString('ru-RU'),p:r.P,s:r.steps};
+  var stKg=[r.weeks[2],r.weeks[6],r.weeks[12]];
   var RL=S.rule, rules=[RL.food,fmt(RL.prot,{p:r.P}),RL.weigh,RL.fix[g],fmt(RL.move,{s:r.steps})];
   var trTips=[S.progTip,S.tip.warm];
   (A.pain||[]).forEach(function(p){if(S.tip[p])trTips.push(S.tip[p])});
@@ -991,6 +1065,9 @@ function showResult(){
    '<div class="res-actions"><button class="btn" type="button" id="bPdf"><span>'+esc(S.pdf)+'</span><span class="arr">↓</span></button><button class="btn ghost" type="button" id="bAgain">'+esc(S.again)+'</button><a class="btn inv2" href="#book" data-tobook><span>'+esc(W[LANG].ctaTop)+'</span><span class="arr">→</span></a></div></div>'+
    '<div class="summary" style="margin-bottom:16px">'+summary.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div>'+
 
+   // гачки
+   '<div class="blk hooks"><h3 class="h3">'+esc(S.hooksH)+'</h3><div class="hk">'+hooks.map(function(h){return '<div class="hki"><p class="pr">'+esc(h[0])+'</p><p class="so">'+esc(h[1])+'</p></div>'}).join('')+'</div>'+(triedTxt?'<p class="trd">'+esc(triedTxt)+'</p>':'')+'</div>'+
+
    // 01 питание
    '<div class="blk"><span class="sno">01 · '+esc(S.sec[0])+'</span><div class="blk-h"><h3 class="h3">'+esc(S.nutH)+'</h3><small>'+esc(vs)+'</small></div>'+
    '<div class="kpi"><div class="k main"><small>'+esc(S.kcal)+'</small><b>'+r.kcal.toLocaleString('ru-RU')+'</b><em>'+esc(S.kcalU)+'</em></div>'+
@@ -1000,15 +1077,17 @@ function showResult(){
    '<h4 class="rh">'+esc(S.rulesH)+'</h4><ol class="rules">'+rules.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div>'+
 
    // 02 тренировки
-   '<div class="blk"><span class="sno">02 · '+esc(S.sec[1])+'</span><div class="blk-h"><h3 class="h3">'+esc(S.splits[pr.split])+'</h3><small>'+esc(fmt(S.trS,{d:d,t:'~'+pr.time+' '+S.min}))+'</small></div>'+
-   '<div class="week">'+weekHtml+'</div><div class="days">'+daysHtml+'</div>'+
+   '<div class="blk"><span class="sno">02 · '+esc(S.sec[1])+'</span><div class="blk-h"><h3 class="h3">'+esc(S.splits[pr.split])+'</h3><small>'+esc(S.trTap)+'</small></div>'+
+   '<div class="days">'+daysHtml+'</div>'+
    '<ul class="tips sm">'+trTips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
 
-   // 03 прогноз: без плана / с планом
-   '<div class="blk"><span class="sno">03 · '+esc(S.sec[2])+'</span><div class="blk-h"><h3 class="h3">'+esc(S.fcH)+'</h3></div>'+chart(r.weeks,base)+
-   '<div class="lg2"><span><i class="ln"></i>'+esc(S.withPlan)+'</span><span><i class="ln dash"></i>'+esc(S.noPlan)+'</span></div>'+
-   '<div class="vs2"><div class="v no"><small>'+esc(S.in12no)+'</small><b>'+fmtKg(base[12])+'<em> '+S.kg+'</em></b><p>'+esc(S.noNote[g])+'</p></div>'+
-   '<div class="v yes"><small>'+esc(S.in12yes)+'</small><b>'+fmtKg(r.weeks[12])+'<em> '+S.kg+'</em></b><p>'+esc(fmt(S.fcNote[g],{r:String(r.wkRate).replace('.',',')}))+'</p></div></div></div>'+
+   // 03 прогресс по неделям + заваленная неделя
+   '<div class="blk"><span class="sno">03 · '+esc(S.sec[2])+'</span><div class="blk-h"><h3 class="h3">'+esc(S.wkH)+'</h3></div>'+
+   '<div class="stg">'+S.st.map(function(x,i){return '<div class="sg"><i>'+(i+1)+'</i><div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b><p>'+esc(x[2])+'</p>'+((g==='lose'||g==='gain')?'<em>≈ '+fmtKg(stKg[i])+' '+S.kg+'</em>':'')+'</div></div>'}).join('')+'</div>'+
+   ((g==='lose'||g==='gain')?'<p class="nop">'+esc(fmt(S.noPlanL,{w:fmtKg(base[12])}))+'</p>':'')+
+   '<div class="wkt" role="tablist"><button type="button" class="on" data-wk="0">'+esc(S.wkTabs[0])+'</button><button type="button" data-wk="1">'+esc(S.wkTabs[1])+'</button></div>'+
+   '<ul class="wkl" data-wkl="0">'+S.wkNorm.map(function(x){return '<li>'+esc(fmt(x,tp))+'</li>'}).join('')+'</ul>'+
+   '<ul class="wkl" data-wkl="1" hidden>'+S.wkBusy.map(function(x){return '<li>'+esc(fmt(x,tp))+'</li>'}).join('')+'</ul></div>'+
 
    warmHTML(r,pr)+
    '<p class="disc">'+esc(S.disc)+'</p></div>';
@@ -1017,6 +1096,9 @@ function showResult(){
   $('bPdf').onclick=function(){track('plan_pdf');window.print()};
   $('bAgain').onclick=function(){restart()};
   bindWarm();
+  [].forEach.call(res.querySelectorAll('.acd-h'),function(h){h.onclick=function(){var o=h.parentNode.classList.toggle('open');h.setAttribute('aria-expanded',o);h.querySelector('.pl').textContent=o?'−':'+'}});
+  [].forEach.call(res.querySelectorAll('[data-wk]'),function(b){b.onclick=function(){[].forEach.call(res.querySelectorAll('[data-wk]'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(res.querySelectorAll('[data-wkl]'),function(l){l.hidden=l.dataset.wkl!==b.dataset.wk})}});
+  if(document.body.classList.contains('resv')){try{localStorage.setItem('sc_done','1')}catch(e){};track('plan_view');return}
   // карточка анкеты: показать «готово»
   $('qbody').innerHTML='<div class="scr" style="text-align:center;padding:40px 0"><div style="font-size:44px">✅</div><h3 style="margin:10px 0 8px">'+esc(fmt(S.resH,{n:A.name}))+'</h3><a class="btn" href="#result" style="margin-top:14px"><span>↓</span></a></div>';
   try{localStorage.setItem('sc_done','1')}catch(e){}
@@ -1038,7 +1120,7 @@ function chart(ws,bs){
   s+='<circle cx="'+x(0)+'" cy="'+y(ws[0])+'" r="5" fill="#fff" stroke="#0a0a0a" stroke-width="2.5"/><circle cx="'+x(12)+'" cy="'+y(ws[12])+'" r="6" fill="#0a0a0a"/>';
   return s+'</svg>';
 }
-function restart(){setSteps(1);A={name:A.name};BK={step:'block',hist:[],ans:{}};step=0;hist=[];document.body.classList.remove('has-res');$('result').innerHTML='';try{localStorage.removeItem('sc_done')}catch(e){}render();location.hash='';document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
+function restart(){try{localStorage.removeItem('sc_done');localStorage.removeItem('sc_answers')}catch(e){}if(document.body.classList.contains('resv')){if(HOME_URL)location.href=HOME_URL;else{location.hash='';location.reload()}return}setSteps(1);A={name:A.name};BK={step:'block',hist:[],ans:{}};step=0;hist=[];document.body.classList.remove('has-res');$('result').innerHTML='';try{localStorage.removeItem('sc_done')}catch(e){}render();location.hash='';document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
 
 /* =========================================================
    ЯЗЫК / UI
@@ -1059,8 +1141,8 @@ function showResultSilent(){var y=scrollY;showResult();window.scrollTo(0,y)}
    ========================================================= */
 var W={
 ru:{
- ctaTop:'Пройти путь со мной', ctaSticky:'Пройти путь со мной',
- eyebrow:'Последний шаг', h:'{n}, план твой. Дальше — твой выбор',
+ ctaTop:'Записаться на бесплатный созвон', ctaSticky:'Созвон · <s>100 €</s> <b class="fr">Бесплатно</b>',
+ eyebrow:'Последний шаг', h:'{n}, план твой. Что дальше?',
  lead:'План бесплатный и остаётся с тобой. Можешь идти с ним сам. Но сначала честно посмотри, чем обычно заканчиваются оба пути.',
  vsSolo:'Сам, с планом', vsMe:'Со мной', soloN:'2 из 10', meN:'8 из 10', soloS:'доходят до 12-й недели', meS:'доходят до результата',
  soloLi:['Первые 2–3 недели на мотивации','Завал на работе → пропуск → «начну с понедельника»','Никто не заметит, что ты пропал'],
@@ -1078,8 +1160,8 @@ ru:{
     lose:['Срывы вечером и на выходных','Главная причина «стоящего» веса.'],
     alone:['Ты один на один с вопросами','Пропустил, заболел, уехал — и всё, план брошен.']},
  casesH:'Кейсы учеников', casesP:'Обычные ребята с работой, семьёй и плотным графиком. Отличие одно — каждую неделю они отчитывались мне. Листай →', before:'До', after:'После',
- offerL:'Бесплатный созвон · 20–30 минут', offerT:'Хочешь пройти этот путь со мной?', offerMeta:'',
- offerLi:['Подробно разберём твою ситуацию','Расскажу, как мы с тобой придём к результату, и все условия работы','Всё подходит — решение за тобой. Не подходит — откажешься, а план и понимание останутся с тобой'],
+ offerL:'Созвон 1:1 · 20–30 минут', offerT:'Предлагаю созвониться на 20–30 минут', freeW:'Бесплатно', casesH2:'Люди, похожие на тебя', myH:'Мой путь', myP:'Был худым, потом «залитым» на массе. Сейчас — сухая форма. Я прошёл это сам — и знаю, как провести тебя короче.', myLb:['Худой','Залитый','Сейчас'], myCta:'Записаться на созвон', offerMeta:'',
+ offerLi:['Подробно разберём твою ситуацию','Расскажу, как мы с тобой можем прийти к результату, и все условия','Всё подходит — решение за тобой. Не подходит — откажешься, а план и понимание останутся с тобой'],
  offerNote:'Беру ограниченное число учеников, поэтому сначала 4 коротких вопроса.',
  // booking
  bookL:'Запись на созвон', free:'Бесплатно · 20–30 минут', step:'Вопрос {i} из {n}', back:'← Назад',
@@ -1094,8 +1176,8 @@ ru:{
  doneT:'Готово, ты записан! 🎉', doneP:'Подтверждение и ссылка на созвон придут на почту. Сделай скриншот записи и напиши мне в Instagram — подготовлюсь лично под тебя.', doneB:'Написать @t1beriy'
 },
 uk:{
- ctaTop:'Пройти шлях зі мною', ctaSticky:'Пройти шлях зі мною',
- eyebrow:'Останній крок', h:'{n}, план твій. Далі — твій вибір',
+ ctaTop:'Записатися на безкоштовний дзвінок', ctaSticky:'Дзвінок · <s>100 €</s> <b class="fr">Безкоштовно</b>',
+ eyebrow:'Останній крок', h:'{n}, план твій. Що далі?',
  lead:'План безкоштовний і лишається з тобою. Можеш іти з ним сам. Але спершу чесно подивись, чим зазвичай закінчуються обидва шляхи.',
  vsSolo:'Сам, з планом', vsMe:'Зі мною', soloN:'2 з 10', meN:'8 з 10', soloS:'доходять до 12-го тижня', meS:'доходять до результату',
  soloLi:['Перші 2–3 тижні на мотивації','Завал на роботі → пропуск → «почну з понеділка»','Ніхто не помітить, що ти зник'],
@@ -1113,8 +1195,8 @@ uk:{
     lose:['Зриви ввечері й на вихідних','Головна причина «стоячої» ваги.'],
     alone:['Ти сам на сам із питаннями','Пропустив, захворів, поїхав — і все, план кинутий.']},
  casesH:'Кейси учнів', casesP:'Звичайні хлопці з роботою, сім’єю і щільним графіком. Різниця одна — щотижня вони звітували мені. Гортай →', before:'До', after:'Після',
- offerL:'Безкоштовний дзвінок · 20–30 хвилин', offerT:'Хочеш пройти цей шлях зі мною?', offerMeta:'',
- offerLi:['Детально розберемо твою ситуацію','Розповім, як ми з тобою прийдемо до результату, і всі умови роботи','Все підходить — рішення за тобою. Не підходить — відмовишся, а план і розуміння залишаться з тобою'],
+ offerL:'Дзвінок 1:1 · 20–30 хвилин', offerT:'Пропоную зідзвонитися на 20–30 хвилин', freeW:'Безкоштовно', casesH2:'Люди, схожі на тебе', myH:'Мій шлях', myP:'Був худим, потім «залитим» на масі. Зараз — суха форма. Я пройшов це сам — і знаю, як провести тебе коротше.', myLb:['Худий','Залитий','Зараз'], myCta:'Записатися на дзвінок', offerMeta:'',
+ offerLi:['Детально розберемо твою ситуацію','Розповім, як ми з тобою можемо прийти до результату, і всі умови','Все підходить — рішення за тобою. Не підходить — відмовишся, а план і розуміння залишаться з тобою'],
  offerNote:'Беру обмежену кількість учнів, тому спершу 4 коротких питання.',
  bookL:'Запис на дзвінок', free:'Безкоштовно · 20–30 хвилин', step:'Питання {i} з {n}', back:'← Назад',
  qBlock:'Що тебе найбільше зупиняє?', qExp:'Як довго ти вже тренуєшся?', qReady:'Готовий інвестувати у свою трансформацію?', qReadyH:'Наставництво — платний формат. Дзвінок — безкоштовний.',
@@ -1148,22 +1230,25 @@ function warmHTML(r,pr){
   risks.push(w.r.alone);
   risks=risks.slice(0,2);
   var solo=[risks[0][0]].concat(w.soloLi);
+  var GT={h:'gain',e:'lose',m:'lose',d:'recomp',i:'lose',j:'gain',l:'gain',n:'recomp',a:'recomp',b:'recomp',c:'lose',g:'lose',f:'lose'}, mg=A.goal==='tone'?'recomp':A.goal;
+  var cs=CASES.filter(function(c){return c.imgs[0]!=='k1'}); cs=cs.filter(function(c){return GT[c.imgs[0].charAt(0)]===mg}).concat(cs.filter(function(c){return GT[c.imgs[0].charAt(0)]!==mg}));
   return '<div class="warm dark" id="warm">'+
    '<span class="eyebrow">'+esc(w.eyebrow)+'</span><h2 class="h2">'+esc(fmt(w.h,{n:A.name}))+'</h2><p class="lead">'+esc(w.lead)+'</p>'+
    '<div class="vsw"><div class="vc vsolo"><small>'+esc(w.vsSolo)+'</small><b>'+esc(w.soloN)+'</b><span>'+esc(w.soloS)+'</span><ul>'+solo.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
    '<div class="vc vme"><small>'+esc(w.vsMe)+'</small><b>'+esc(w.meN)+'</b><span>'+esc(w.meS)+'</span><ul>'+w.meLi.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
    '<p class="vsn">'+esc(w.vsNote)+'</p>'+
    '<p class="accq solo-q">'+w.accQ+'</p>'+
-   '<div class="wsec"><h3>'+esc(w.casesH)+'</h3><p class="wsub">'+esc(w.casesP)+'</p><div class="ba">'+CASES.map(function(c){var x=c[LANG]||c.ru,n=c.imgs.length,lb=c.lb?c.lb[LANG]||c.lb.ru:[w.before,w.after];return '<div class="ba-c"><div class="ba-img n'+n+'" style="grid-template-columns:repeat('+n+',1fr)">'+c.imgs.map(function(f,i){return '<figure><img src="'+IMG+'c-'+f+'.webp" alt="" loading="lazy"><span>'+esc(n===2||c.lb?lb[i]:(i?w.after:w.before))+'</span></figure>'}).join('')+'</div><div class="ba-t"><b>'+esc(x.t)+'</b><small>'+esc(x.m)+'</small><p>'+esc(x.p)+'</p></div></div>'}).join('')+'</div></div>'+
-   '<div class="offer" id="offer"><div class="of-top"><div><small>'+esc(w.offerL)+'</small><h3>'+esc(w.offerT)+'</h3></div></div>'+
+   '<div class="offer" id="offer"><div class="of-top"><div><small>'+esc(w.offerL)+'</small><h3>'+esc(w.offerT)+'</h3></div><div class="price"><s>100 €</s><b class="fr">'+esc(w.freeW)+'</b></div></div>'+
    '<ul class="of-li">'+w.offerLi.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="of-note">'+esc(w.offerNote)+'</p></div>'+
    '<div class="book" id="book"></div>'+
+   '<div class="wsec"><h3>'+esc(w.casesH2)+'</h3><p class="wsub">'+esc(w.casesP)+'</p><div class="ba">'+cs.map(function(c){var x=c[LANG]||c.ru,n=c.imgs.length,lb=[w.before,w.after];return '<div class="ba-c"><div class="ba-img n'+n+'" style="grid-template-columns:repeat('+n+',1fr)">'+c.imgs.map(function(f,i){return '<figure><img src="'+IMG+'c-'+f+'.webp" alt="" loading="lazy"><span>'+esc(lb[i])+'</span></figure>'}).join('')+'</div><div class="ba-t"><b>'+esc(x.t)+'</b><small>'+esc(x.m)+'</small><p>'+esc(x.p)+'</p></div></div>'}).join('')+'</div></div>'+
+   '<div class="wsec my"><h3>'+esc(w.myH)+'</h3><div class="my3">'+['k1','k2','k3'].map(function(f,i){return '<figure><img src="'+IMG+'c-'+f+'.webp" alt="" loading="lazy"><span>'+esc(w.myLb[i])+'</span></figure>'}).join('')+'</div><p class="myp">'+esc(w.myP)+'</p><a class="btn inv2" href="#book" data-tobook><span>'+esc(w.myCta)+'</span><span class="arr">→</span></a></div>'+
   '</div>';
 }
 
 function bindWarm(){
   [].forEach.call(document.querySelectorAll('[data-tobook]'),function(a){a.onclick=function(e){e.preventDefault();track('plan_book_click');($('offer')||$('book')).scrollIntoView({behavior:'smooth',block:'start'})}});
-  [].forEach.call(document.querySelectorAll('[data-w]'),function(el){el.textContent=W[LANG][el.dataset.w]});
+  [].forEach.call(document.querySelectorAll('[data-w]'),function(el){el.innerHTML=W[LANG][el.dataset.w]});
   BK.ans.goal={lose:'fat',gain:'muscle',recomp:'recomp',tone:'both'}[A.goal];
   if(!BK.ans.name)BK.ans.name=A.name||'';
   if(!BK.ans.insta&&A.contact&&!/^\+?\d/.test(A.contact))BK.ans.insta=String(A.contact).replace(/^https?:\/\/(www\.)?(instagram\.com|t\.me)\//i,'').replace(/^@+/,'').replace(/[\/?#].*$/,'').trim();
@@ -1291,8 +1376,14 @@ function setSteps(n){[1,2,3].forEach(function(i){var e=$('qs'+i);if(e)e.classNam
 
 // восстановление готового плана при повторном визите
 (function(){
-  try{var s=localStorage.getItem('sc_answers');if(s&&localStorage.getItem('sc_done')){A=JSON.parse(s);applyLang();document.querySelectorAll('[data-i]');showResult();window.scrollTo(0,0);return}}catch(e){}
+  var saved=null;try{var s=localStorage.getItem('sc_answers');if(s&&localStorage.getItem('sc_done'))saved=JSON.parse(s)}catch(e){}
+  addEventListener('hashchange',function(){if(location.hash!=='#result'&&document.body.classList.contains('resv')&&!HOME_URL)location.reload()});
+  if(isResPage()){ if(saved){A=saved;if(!A.time)A.time='60';openResult();return} if(HOME_URL){location.replace(HOME_URL);return} location.hash=''; }
   applyLang();
+  if(saved){A=saved;setSteps(2);var qt=document.querySelector('.qtop');if(qt)qt.style.display='none';$('qbody').innerHTML='<div class="scr" style="text-align:center;padding:36px 0"><div style="font-size:44px">✅</div><h3 style="margin:10px 0 16px">'+esc(fmt(t('resH'),{n:A.name}))+'</h3><a class="btn" id="openPlan" href="'+esc(RES_URL.charAt(0)==='#'?'#result':RES_URL)+'"><span>'+(LANG==='uk'?'Відкрити мій план':'Открыть мой план')+'</span><span class="arr">→</span></a><p style="margin-top:14px"><button class="lnk" type="button" id="redo">'+esc(t('again'))+'</button></p></div>';
+    $('openPlan').onclick=function(e){if(RES_URL.charAt(0)==='#'){e.preventDefault();location.hash='result';openResult()}};
+    $('redo').onclick=function(){try{localStorage.removeItem('sc_done');localStorage.removeItem('sc_answers')}catch(e){}location.reload()};}
+
 })();
 </script>
 </body>
