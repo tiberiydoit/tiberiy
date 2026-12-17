@@ -44,8 +44,22 @@ def rows(resp):
     return out
 
 
-WEEK = {"startDate": "7daysAgo", "endDate": "yesterday"}
-PREV = {"startDate": "14daysAgo", "endDate": "8daysAgo"}
+# Periods: "week" = scheduled Monday report (last full 7 days),
+# "today" = today so far, "7d" = last 7 days including today.
+PERIODS = {
+    "week": ({"startDate": "7daysAgo", "endDate": "yesterday"},
+             {"startDate": "14daysAgo", "endDate": "8daysAgo"}, "мин. тижня", 3),
+    "today": ({"startDate": "today", "endDate": "today"},
+              {"startDate": "yesterday", "endDate": "yesterday"}, "вчора", 1),
+    "7d": ({"startDate": "6daysAgo", "endDate": "today"},
+           {"startDate": "13daysAgo", "endDate": "7daysAgo"}, "попер. 7 днів", 3),
+}
+WEEK, PREV, PREV_LABEL, CLARITY_DAYS = PERIODS["week"]
+
+
+def set_period(mode):
+    global WEEK, PREV, PREV_LABEL, CLARITY_DAYS
+    WEEK, PREV, PREV_LABEL, CLARITY_DAYS = PERIODS[mode]
 
 
 def ga_section():
@@ -71,7 +85,7 @@ def ga_section():
         if not b:
             return ""
         p = round((a - b) / b * 100)
-        return f" ({'+' if p >= 0 else ''}{p}% до мин. тижня)"
+        return f" ({'+' if p >= 0 else ''}{p}% до {PREV_LABEL})"
 
     mins, secs = divmod(int(cur["d"]), 60)
     lines.append(f"👥 Відвідувачів: <b>{cur['u']}</b>{delta(cur['u'], prev['u'])}")
@@ -142,7 +156,7 @@ def ga_section():
 
 # ---------- Clarity ----------
 def clarity_section():
-    url = "https://www.clarity.ms/export-data/api/v1/project-live-insights?numOfDays=3"
+    url = f"https://www.clarity.ms/export-data/api/v1/project-live-insights?numOfDays={CLARITY_DAYS}"
     import time
     import requests
     hdr = {"Authorization": "Bearer " + os.environ["CLARITY_TOKEN"].strip(),
@@ -166,7 +180,8 @@ def clarity_section():
         v = by.get(name) or [{}]
         return v[0] if v else {}
 
-    lines = ["", "<b>Поведінка за останні 3 дні (Clarity)</b>"]
+    span = "сьогодні" if CLARITY_DAYS == 1 else f"останні {CLARITY_DAYS} дні"
+    lines = ["", f"<b>Поведінка за {span} (Clarity)</b>"]
     tr = first("Traffic")
     lines.append(f"Візитів: {tr.get('totalSessionCount') or 0}, людей: {tr.get('distinctUserCount') or 0}")
     sd = first("ScrollDepth").get("averageScrollDepth")
@@ -182,8 +197,13 @@ def clarity_section():
         p = first(key).get("sessionsWithMetricPercentage")
         if p:
             lines.append(f"{label}: {round(float(p))}% візитів")
-    pages = by.get("PopularPages") or []
     return lines
+
+
+BTN_TODAY = "📊 Звіт за сьогодні"
+BTN_7D = "📅 Звіт за 7 днів"
+KEYBOARD = {"keyboard": [[{"text": BTN_TODAY}, {"text": BTN_7D}]], "resize_keyboard": True,
+            "is_persistent": True}
 
 
 def send(text):
@@ -191,16 +211,25 @@ def send(text):
     tok = os.environ["TG_TOKEN"].strip()
     chat = os.environ["TG_CHAT_ID"].strip()
     r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=30, data={
-        "chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"})
+        "chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true",
+        "reply_markup": json.dumps(KEYBOARD, ensure_ascii=False)})
     if r.status_code >= 400:
         raise RuntimeError(f"Telegram HTTP {r.status_code}: {r.text[:200]}")
 
 
-def main():
+def build_report(mode="week"):
+    """Return (text, errors) for the given period."""
+    set_period(mode)
     today = dt.date.today()
-    start = today - dt.timedelta(days=7)
-    end = today - dt.timedelta(days=1)
-    parts = [f"📊 <b>{SITE}</b> · тиждень {start:%d.%m}–{end:%d.%m}", ""]
+    if mode == "week":
+        start, end = today - dt.timedelta(days=7), today - dt.timedelta(days=1)
+        head = f"тиждень {start:%d.%m}–{end:%d.%m}"
+    elif mode == "today":
+        head = f"сьогодні, {today:%d.%m} (на цю хвилину)"
+    else:
+        start = today - dt.timedelta(days=6)
+        head = f"7 днів {start:%d.%m}–{today:%d.%m}"
+    parts = [f"📊 <b>{SITE}</b> · {head}", ""]
     errors = []
     try:
         parts += ga_section()
@@ -216,7 +245,12 @@ def main():
     parts += ["", "Записи візитів: clarity.microsoft.com · Деталі: analytics.google.com"]
     if errors:
         parts += ["", "⚠️ Не вдалося отримати:"] + [f"• {x}"[:300] for x in errors]
-    text = "\n".join(parts)
+    return "\n".join(parts), errors
+
+
+def main():
+    mode = os.environ.get("REPORT_MODE", "week")
+    text, errors = build_report(mode)
     if os.environ.get("DRY_RUN"):
         print(text)
     else:
