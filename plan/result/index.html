@@ -1064,7 +1064,7 @@ function finish(){
     for(var i=0;i<li.length;i++)li[i].classList.toggle('on',p>=(i+1)/(li.length+.3));
     if(p<1)requestAnimationFrame(tick);else setTimeout(goResult,350)})(t0);
 }
-var BUILD='20261217120932';
+var BUILD='20261217121214';
 function vu(u){return u?u+(u.indexOf('?')>-1?'&':'?')+'v='+BUILD:u}
 var DS=document.documentElement.dataset, RES_URL=DS.res?vu(DS.res):'#result', HOME_URL=DS.home?vu(DS.home):'', CALL_URL=DS.call?vu(DS.call):'#call';
 // свіжа версія: браузери (особливо Instagram) показують збережену копію — перевіряємо й перезавантажуємо
@@ -1157,7 +1157,7 @@ function showResult(){
   window.scrollTo({top:res.offsetTop-10,behavior:'smooth'});
   track('plan_view');
 }
-function planLink(){try{var o={};['name','sex','goal','age','height','weight','target','job','busy','exp','place','tried','stop','pain','sleep','days','time'].forEach(function(k){if(A[k]!=null&&A[k]!=='')o[k]=A[k]});var b=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'');return 'https://tiberiy.online/plan/result/#p='+b}catch(e){return 'https://tiberiy.online/'}}
+function planLink(){try{var o={};['name','sex','goal','age','height','weight','target','job','busy','exp','place','tried','stop','pain','sleep','days','time'].forEach(function(k){if(A[k]!=null&&A[k]!=='')o[k]=A[k]});var b=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'');return 'https://tiberiy.online/plan/result/?v='+BUILD+'#p='+b}catch(e){return 'https://tiberiy.online/'}}
 function planText(){
   var r=calc(A), pr=buildProgram(A), S=L(), W2=W[LANG], g=A.goal, strip=function(x){return String(x).replace(/<[^>]+>/g,'')};
   var tp={t:pr.time,kcal:r.kcal.toLocaleString('ru-RU'),p:r.P,s:r.steps}, RL=S.rule;
