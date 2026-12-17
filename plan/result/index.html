@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Персональный план тренировок и КБЖУ — Sculpt Club by Тиберий</title>
 <meta name="claude:search" content="Одностраничный лид-магнит фитнес-тренера: короткая анкета по одному вопросу на экран, после которой человек получает персональную программу тренировок на 3 месяца и норму калорий и БЖУ. Чёрно-белый минималистичный дизайн с переключателем RU/UA. Похоже на онбординг-квиз фитнес-приложения или калькулятор КБЖУ.">
 <meta name="description" content="Бесплатно за 2 минуты: персональная программа тренировок и норма КБЖУ под твоё тело, цель, график и инвентарь.">
@@ -33,7 +33,10 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none;user-drag:none}
 body{font-family:var(--b);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
@@ -1072,7 +1075,7 @@ function finish(){
     for(var i=0;i<li.length;i++)li[i].classList.toggle('on',p>=(i+1)/(li.length+.3));
     if(p<1)requestAnimationFrame(tick);else setTimeout(goResult,350)})(t0);
 }
-var BUILD='20261217122240';
+var BUILD='20261217131814';
 function vu(u){return u?u+(u.indexOf('?')>-1?'&':'?')+'v='+BUILD:u}
 var DS=document.documentElement.dataset, RES_URL=DS.res?vu(DS.res):'#result', HOME_URL=DS.home?vu(DS.home):'', CALL_URL=DS.call?vu(DS.call):'#call';
 // свіжа версія: браузери (особливо Instagram) показують збережену копію — перевіряємо й перезавантажуємо
@@ -1202,9 +1205,21 @@ function planText(){
   L2.push(W2.offerT+': tiberiy.online');
   return L2.join('\n');
 }
+// без зуму і без копіювання (поля вводу працюють як завжди)
+(function(){
+  var ed=function(t){return t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')};
+  ['gesturestart','gesturechange','gestureend'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()},{passive:false})});
+  document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+  addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+  addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','=','-','0'].indexOf(e.key)>-1)e.preventDefault()});
+  ['copy','cut'].forEach(function(ev){document.addEventListener(ev,function(e){if(!window.__allowCopy&&!ed(e.target))e.preventDefault()})});
+  document.addEventListener('contextmenu',function(e){if(!ed(e.target))e.preventDefault()});
+  document.addEventListener('selectstart',function(e){if(!ed(e.target))e.preventDefault()});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()});
+})();
 function inApp(){return /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat/i.test(navigator.userAgent)}
 function copyText(t){
-  var ok=false;try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');document.body.removeChild(ta)}catch(e){}
+  var ok=false;try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);window.__allowCopy=true;ok=document.execCommand('copy');window.__allowCopy=false;document.body.removeChild(ta)}catch(e){}
   if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t).then(function(){return true},function(){return ok})}
   return Promise.resolve(ok)}
 function openSave(){
