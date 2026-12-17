@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-img="../../img/" data-page="result" data-home="../">
+<html lang="ru" data-img="../../img/" data-page="result" data-home="../" data-call="../call/">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -293,6 +293,19 @@ body.has-res .res{display:block}
 .my3 span{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
 .myp{font-size:15.5px;color:#dcdcdc;margin:14px 0 18px;max-width:620px;line-height:1.5}
 @media print{.acd-b{display:block!important}.wkl[hidden]{display:grid!important}.hooks{display:none}}
+.resv .res{padding-bottom:0}
+.resv .warm{border-radius:0;margin-top:40px;padding:clamp(40px,6vw,72px) 0 clamp(60px,8vw,90px)}
+.resv .warm .wrap{max-width:var(--max)}
+.ctab{margin-top:clamp(32px,4vw,44px);text-align:center}
+.ctab .btn.big{width:100%;max-width:520px;justify-content:space-between;gap:10px;background:#fff;color:#0a0a0a;font-size:15px;padding:16px 16px 16px 20px}
+.ctab .btn.big .arr{background:#0a0a0a;color:#fff}
+.ctab p{margin-top:12px;font-size:14px;color:#b5b5b5}.ctab p s{opacity:.7}
+.callv .app .col,.callv .app .cap,.callv .app .strip,.callv .bgcoach{display:none}
+.callv .res{display:block;min-height:calc(100vh - 70px);padding:22px 0 60px;background:#fff}
+.callv .callw{max-width:720px}
+.callv .offer{margin-top:14px;padding-left:0;padding-right:0;border-radius:0}
+.callv .offer+.book{border-radius:0;padding-left:0;padding-right:0}
+.callv .back{display:inline-block;font-size:14.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
 .tips.sm{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);gap:8px}.tips.sm li{font-size:14.5px;color:var(--muted)}
 .sno{display:block;font:700 12px var(--h);letter-spacing:.12em;text-transform:uppercase;color:#6f93ab;margin-bottom:10px}
 .blk{margin-bottom:22px}
@@ -1032,7 +1045,10 @@ function finish(){
     for(var i=0;i<li.length;i++)li[i].classList.toggle('on',p>=(i+1)/(li.length+.3));
     if(p<1)requestAnimationFrame(tick);else setTimeout(goResult,350)})(t0);
 }
-var DS=document.documentElement.dataset, RES_URL=DS.res||'#result', HOME_URL=DS.home||'';
+var DS=document.documentElement.dataset, RES_URL=DS.res||'#result', HOME_URL=DS.home||'', CALL_URL=DS.call||'#call';
+function isCallPage(){return DS.page==='call'||location.hash==='#call'}
+function goCall(){if(document.body.classList.contains('callv')){var b=$('book');if(b)b.scrollIntoView({behavior:'smooth'});return}if(CALL_URL.charAt(0)==='#'){location.hash='call'}else location.href=CALL_URL}
+function openCall(){document.body.classList.add('callv');applyLang();var res=$('result');res.innerHTML=callHTML();document.body.classList.add('has-res');bindWarm();var tp=$('toPlan');if(tp&&RES_URL.charAt(0)==='#')tp.onclick=function(e){e.preventDefault();location.hash='result'};window.scrollTo(0,0);track('call_view')}
 function isResPage(){return DS.page==='result'||location.hash==='#result'}
 function goResult(){try{localStorage.setItem('sc_answers',JSON.stringify(A));localStorage.setItem('sc_done','1')}catch(e){}
   if(RES_URL.charAt(0)==='#'){location.hash='result';openResult()}else location.href=RES_URL}
@@ -1102,8 +1118,8 @@ function showResult(){
    '<ul class="wkl" data-wkl="0">'+S.wkNorm.map(function(x){return '<li>'+esc(fmt(x,tp))+'</li>'}).join('')+'</ul>'+
    '<ul class="wkl" data-wkl="1" hidden>'+S.wkBusy.map(function(x){return '<li>'+esc(fmt(x,tp))+'</li>'}).join('')+'</ul></div>'+
 
-   warmHTML(r,pr)+
-   '<p class="disc">'+esc(S.disc)+'</p></div>';
+   '<p class="disc">'+esc(S.disc)+'</p></div>'+
+   warmHTML(r,pr);
 
   var res=$('result'); res.innerHTML=html; document.body.classList.add('has-res'); setSteps(2);
   $('bPdf').onclick=function(){track('plan_pdf');window.print()};
@@ -1143,7 +1159,7 @@ function applyLang(){
   [].forEach.call(document.querySelectorAll('[data-i]'),function(el){var v=t(el.dataset.i);if(v!=null)el.innerHTML=v});
   [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG)});
   if(window.drawStrip)drawStrip();
-  if(document.body.classList.contains('has-res'))showResultSilent(); else render();
+  if(document.body.classList.contains('callv')){var res=$('result');if(res&&res.innerHTML){res.innerHTML=callHTML();bindWarm()}} else if(document.body.classList.contains('has-res'))showResultSilent(); else render();
 }
 function showResultSilent(){var y=scrollY;showResult();window.scrollTo(0,y)}
 [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.onclick=function(){LANG=b.dataset.lang;try{localStorage.setItem('sc_lang',LANG)}catch(e){}applyLang()}});
@@ -1173,7 +1189,7 @@ ru:{
     lose:['Срывы вечером и на выходных','Главная причина «стоящего» веса.'],
     alone:['Ты один на один с вопросами','Пропустил, заболел, уехал — и всё, план брошен.']},
  casesH:'Кейсы учеников', casesP:'Обычные ребята с работой, семьёй и плотным графиком. Отличие одно — каждую неделю они отчитывались мне. Листай →', before:'До', after:'После',
- offerL:'Созвон 1:1 · 20–30 минут', offerT:'Предлагаю созвониться на 20–30 минут', freeW:'Бесплатно', casesH2:'Люди, похожие на тебя', myH:'Мой путь', myP:'Был худым, потом «залитым» на массе. Сейчас — сухая форма. Я прошёл это сам — и знаю, как провести тебя короче.', myLb:['Худой','Залитый','Сейчас'], myCta:'Записаться на созвон', offerMeta:'',
+ offerL:'Созвон 1:1 · 20–30 минут', offerT:'Предлагаю созвониться на 20–30 минут', freeW:'Бесплатно', casesH2:'Люди, похожие на тебя', myH:'Мой путь', myP:'Был худым, потом «залитым» на массе. Сейчас — сухая форма. Я прошёл это сам — и знаю, как провести тебя короче.', myLb:['Худой','Залитый','Сейчас'], myCta:'Записаться на созвон', backPlan:'К моему плану', offerMeta:'',
  offerLi:['Подробно разберём твою ситуацию','Расскажу, как мы с тобой можем прийти к результату, и все условия','Всё подходит — решение за тобой. Не подходит — откажешься, а план и понимание останутся с тобой'],
  offerNote:'Оставь контакт и выбери время — это 1 минута.', helpQ:'Не подходит ни одно время или что-то не получается?', helpA:'Напиши мне — подберём время', calHint:'Последний шаг: нажми синюю кнопку «Schedule Event» над этим блоком',
  // booking
@@ -1208,7 +1224,7 @@ uk:{
     lose:['Зриви ввечері й на вихідних','Головна причина «стоячої» ваги.'],
     alone:['Ти сам на сам із питаннями','Пропустив, захворів, поїхав — і все, план кинутий.']},
  casesH:'Кейси учнів', casesP:'Звичайні хлопці з роботою, сім’єю і щільним графіком. Різниця одна — щотижня вони звітували мені. Гортай →', before:'До', after:'Після',
- offerL:'Дзвінок 1:1 · 20–30 хвилин', offerT:'Пропоную зідзвонитися на 20–30 хвилин', freeW:'Безкоштовно', casesH2:'Люди, схожі на тебе', myH:'Мій шлях', myP:'Був худим, потім «залитим» на масі. Зараз — суха форма. Я пройшов це сам — і знаю, як провести тебе коротше.', myLb:['Худий','Залитий','Зараз'], myCta:'Записатися на дзвінок', offerMeta:'',
+ offerL:'Дзвінок 1:1 · 20–30 хвилин', offerT:'Пропоную зідзвонитися на 20–30 хвилин', freeW:'Безкоштовно', casesH2:'Люди, схожі на тебе', myH:'Мій шлях', myP:'Був худим, потім «залитим» на масі. Зараз — суха форма. Я пройшов це сам — і знаю, як провести тебе коротше.', myLb:['Худий','Залитий','Зараз'], myCta:'Записатися на дзвінок', backPlan:'До мого плану', offerMeta:'',
  offerLi:['Детально розберемо твою ситуацію','Розповім, як ми з тобою можемо прийти до результату, і всі умови','Все підходить — рішення за тобою. Не підходить — відмовишся, а план і розуміння залишаться з тобою'],
  offerNote:'Залиш контакт і обери час — це 1 хвилина.', helpQ:'Не підходить жоден час або щось не виходить?', helpA:'Напиши мені — підберемо час', calHint:'Останній крок: натисни синю кнопку «Schedule Event» над цим блоком',
  bookL:'Запис на дзвінок', free:'Безкоштовно · 20–30 хвилин', step:'Питання {i} з {n}', back:'← Назад',
@@ -1245,22 +1261,27 @@ function warmHTML(r,pr){
   var solo=[risks[0][0]].concat(w.soloLi);
   var GT={h:'gain',e:'lose',m:'lose',d:'recomp',i:'lose',j:'gain',l:'gain',n:'recomp',a:'recomp',b:'recomp',c:'lose',g:'lose',f:'lose'}, mg=A.goal==='tone'?'recomp':A.goal;
   var cs=CASES.filter(function(c){return c.imgs[0]!=='k1'}); cs=cs.filter(function(c){return GT[c.imgs[0].charAt(0)]===mg}).concat(cs.filter(function(c){return GT[c.imgs[0].charAt(0)]!==mg}));
-  return '<div class="warm dark" id="warm">'+
+  return '<div class="warm dark" id="warm"><div class="wrap">'+
    '<span class="eyebrow">'+esc(w.eyebrow)+'</span><h2 class="h2">'+esc(fmt(w.h,{n:A.name}))+'</h2><p class="lead">'+esc(w.lead)+'</p>'+
    '<div class="vsw"><div class="vc vsolo"><small>'+esc(w.vsSolo)+'</small><b>'+esc(w.soloN)+'</b><span>'+esc(w.soloS)+'</span><ul>'+solo.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
    '<div class="vc vme"><small>'+esc(w.vsMe)+'</small><b>'+esc(w.meN)+'</b><span>'+esc(w.meS)+'</span><ul>'+w.meLi.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
    '<p class="vsn">'+esc(w.vsNote)+'</p>'+
    '<p class="accq solo-q">'+w.accQ+'</p>'+
-   '<div class="offer" id="offer"><div class="of-top"><div><small>'+esc(w.offerL)+'</small><h3>'+esc(w.offerT)+'</h3></div><div class="price"><s>100 €</s><b class="fr">'+esc(w.freeW)+'</b></div></div>'+
-   '<ul class="of-li">'+w.offerLi.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="of-note">'+esc(w.offerNote)+'</p></div>'+
-   '<div class="book" id="book"></div>'+
+   ctaBlock(w)+
    '<div class="wsec"><h3>'+esc(w.casesH2)+'</h3><p class="wsub">'+esc(w.casesP)+'</p><div class="ba">'+cs.map(function(c){var x=c[LANG]||c.ru,n=c.imgs.length,lb=[w.before,w.after];return '<div class="ba-c"><div class="ba-img n'+n+'" style="grid-template-columns:repeat('+n+',1fr)">'+c.imgs.map(function(f,i){return '<figure><img src="'+IMG+'c-'+f+'.webp" alt="" loading="lazy"><span>'+esc(lb[i])+'</span></figure>'}).join('')+'</div><div class="ba-t"><b>'+esc(x.t)+'</b><small>'+esc(x.m)+'</small><p>'+esc(x.p)+'</p></div></div>'}).join('')+'</div></div>'+
    '<div class="wsec my"><h3>'+esc(w.myH)+'</h3><div class="my3">'+['k1','k2','k3'].map(function(f,i){return '<figure><img src="'+IMG+'c-'+f+'.webp" alt="" loading="lazy"><span>'+esc(w.myLb[i])+'</span></figure>'}).join('')+'</div><p class="myp">'+esc(w.myP)+'</p><a class="btn inv2" href="#book" data-tobook><span>'+esc(w.myCta)+'</span><span class="arr">→</span></a></div>'+
-  '</div>';
+  '</div></div>';
+}
+function ctaBlock(w){return '<div class="ctab"><a class="btn big" href="#" data-tobook><span>'+esc(w.ctaTop)+'</span><span class="arr">→</span></a><p>'+esc(w.offerL)+' · <s>100 €</s> <b class="fr">'+esc(w.freeW)+'</b></p></div>'}
+function callHTML(){var w=W[LANG];
+  return '<div class="wrap callw"><a class="lnk back" href="'+esc(RES_URL.charAt(0)==='#'?'#result':RES_URL)+'" id="toPlan">← '+esc(w.backPlan)+'</a>'+
+   '<div class="offer" id="offer"><div class="of-top"><div><small>'+esc(w.offerL)+'</small><h3>'+esc(w.offerT)+'</h3></div><div class="price"><s>100 €</s><b class="fr">'+esc(w.freeW)+'</b></div></div>'+
+   '<ul class="of-li">'+w.offerLi.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="of-note">'+esc(w.offerNote)+'</p></div>'+
+   '<div class="book" id="book"></div></div>';
 }
 
 function bindWarm(){
-  [].forEach.call(document.querySelectorAll('[data-tobook]'),function(a){a.onclick=function(e){e.preventDefault();track('plan_book_click');($('offer')||$('book')).scrollIntoView({behavior:'smooth',block:'start'})}});
+  [].forEach.call(document.querySelectorAll('[data-tobook]'),function(a){a.onclick=function(e){e.preventDefault();track('plan_book_click');goCall()}});
   [].forEach.call(document.querySelectorAll('[data-w]'),function(el){el.innerHTML=W[LANG][el.dataset.w]});
   BK.ans.goal={lose:'fat',gain:'muscle',recomp:'recomp',tone:'both'}[A.goal];
   var st=A.stop||[], hf=st.indexOf('food')>-1, hs=st.indexOf('system')>-1;
@@ -1352,8 +1373,8 @@ function sendBooking(){
   try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ts:new Date().toISOString(),type:'booking',name:a.name,contact:(a.insta?'@'+a.insta+' · ':'')+a.email,goal:A.goal,invest:A.invest,busy:A.busy,stop:(A.stop||[]).join(', '),tried:(A.tried||[]).join(', '),block:a.block,exp:a.exp,ready:a.ready,lang:LANG,page:location.href}),keepalive:true}).catch(function(){})}catch(e){}
 }
 // мобильная кнопка записи: видна, пока смотришь план, прячется у формы записи
-addEventListener('scroll',function(){var s2=$('sticky2'),b=$('book');if(!s2)return;if(!b||!document.body.classList.contains('has-res')){s2.classList.remove('show');return}
-  var res=$('result').getBoundingClientRect(),br=b.getBoundingClientRect();s2.classList.toggle('show',res.top<innerHeight*.3&&br.top>innerHeight*.9&&BK.step!=='done')},{passive:true});
+addEventListener('scroll',function(){var s2=$('sticky2');if(!s2)return;var bd=document.body.classList;if(!bd.contains('has-res')||bd.contains('callv')){s2.classList.remove('show');return}
+  var ct=document.querySelector('.ctab'),cr=ct?ct.getBoundingClientRect():null;s2.classList.toggle('show',scrollY>500&&!(cr&&cr.top<innerHeight&&cr.bottom>0))},{passive:true});
 
 
 /* КЕЙСЫ. Добавить кейс: скопируй блок {...}. imgs — файлы из img/c- (без .webp), первое = до, последнее = после.
@@ -1397,7 +1418,8 @@ function setSteps(n){[1,2,3].forEach(function(i){var e=$('qs'+i);if(e)e.classNam
 // восстановление готового плана при повторном визите
 (function(){
   var saved=null;try{var s=localStorage.getItem('sc_answers');if(s&&localStorage.getItem('sc_done'))saved=JSON.parse(s)}catch(e){}
-  addEventListener('hashchange',function(){if(location.hash!=='#result'&&document.body.classList.contains('resv')&&!HOME_URL)location.reload()});
+  addEventListener('hashchange',function(){if(!HOME_URL&&(document.body.classList.contains('resv')||document.body.classList.contains('callv')||location.hash==='#call'))location.reload()});
+  if(isCallPage()){ if(saved){A=saved;if(!A.time)A.time='60';openCall();return} if(HOME_URL){location.replace(HOME_URL);return} location.hash=''; }
   if(isResPage()){ if(saved){A=saved;if(!A.time)A.time='60';openResult();return} if(HOME_URL){location.replace(HOME_URL);return} location.hash=''; }
   applyLang();
   if(saved){A=saved;setSteps(2);var qt=document.querySelector('.qtop');if(qt)qt.style.display='none';$('qbody').innerHTML='<div class="scr" style="text-align:center;padding:36px 0"><div style="font-size:44px">✅</div><h3 style="margin:10px 0 16px">'+esc(fmt(t('resH'),{n:A.name}))+'</h3><a class="btn" id="openPlan" href="'+esc(RES_URL.charAt(0)==='#'?'#result':RES_URL)+'"><span>'+(LANG==='uk'?'Відкрити мій план':'Открыть мой план')+'</span><span class="arr">→</span></a><p style="margin-top:14px"><button class="lnk" type="button" id="redo">'+esc(t('again'))+'</button></p></div>';
