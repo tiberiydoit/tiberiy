@@ -328,7 +328,7 @@ body.has-res .res{display:block}
 .how b{display:block;font-family:var(--h);font-weight:600;font-size:16px;margin:8px 0 6px}
 .how p{font-size:14.5px;color:#b5b5b5}
 .ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ba-c{border-radius:18px;overflow:hidden;background:#1a1a1a}
+.ba-c{border-radius:18px;overflow:hidden;background:#1a1a1a;border:1px solid #2a2a2a}
 .ba-img{display:grid;grid-template-columns:1fr 1fr;gap:2px;position:relative}
 .ba-img img{aspect-ratio:3/4;object-fit:cover;width:100%}
 .ba-img span{position:absolute;top:8px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.9);color:var(--ink);padding:3px 8px;border-radius:999px}
@@ -336,6 +336,29 @@ body.has-res .res{display:block}
 .ba-t{padding:12px 14px 16px}
 .ba-t b{font-family:var(--h);font-weight:600;font-size:16px;display:block}
 .ba-t small{font-size:13px;color:#a0a0a0}
+.acc{margin-top:clamp(28px,4vw,40px);padding:clamp(22px,3.5vw,36px);border-radius:24px;background:linear-gradient(160deg,#1c232a,#121212 60%);border:1px solid #2c3742}
+.accq{font-family:var(--h);font-weight:700;font-size:clamp(23px,3.4vw,36px);line-height:1.15;letter-spacing:-.03em;color:#fff;max-width:760px}
+.accl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.accl i{font-style:normal;font:700 12px var(--h);color:#8fb3cb;letter-spacing:.1em}
+.accl b{display:block;font-family:var(--h);font-weight:600;font-size:16px;margin:6px 0 4px;color:#fff}
+.accl p{font-size:14.5px;color:#b5b5b5}
+.accf{margin-top:20px;padding-top:18px;border-top:1px dashed #34404a;font-size:15.5px;color:#e4e4e4;font-weight:500}
+.risks.r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wsub{color:#b5b5b5;font-size:15px;margin:-8px 0 16px}
+.ba-t p{font-size:14px;color:#cfcfcf;margin-top:8px}
+.offer{background:#fff;color:var(--ink);border-radius:var(--r) var(--r) 0 0;padding:clamp(22px,3vw,36px) clamp(20px,3vw,36px) 18px;margin-top:clamp(32px,4vw,48px);scroll-margin-top:16px}
+.offer+.book{margin-top:0;border-radius:0 0 var(--r) var(--r);border-top:2px dashed var(--line)}
+.of-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.of-top small{white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.of-top h3{font-family:var(--h);font-weight:700;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;line-height:1.1;margin:6px 0 8px}
+.of-meta{font-size:14px;color:var(--muted)}
+.price{text-align:right;flex:none;line-height:1}
+.price s{display:block;font:600 18px var(--h);color:var(--muted-2)}
+.price b{display:block;font:800 clamp(38px,6vw,52px) var(--h);letter-spacing:-.04em;margin-top:4px}
+.of-li{list-style:none;display:grid;gap:8px;margin-top:16px;font-size:15.5px}
+.of-li li{padding-left:28px;position:relative}
+.of-li li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:700}
+.of-note{font-size:13.5px;color:var(--muted);margin-top:14px}
 .apps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
 .apps .ph2{display:flex;gap:10px}
 .apps .ph2 img{width:clamp(110px,14vw,160px);border-radius:22px;border:1px solid #2a2a2a}
@@ -362,17 +385,19 @@ body.has-res .res{display:block}
 .sticky2{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none}
 .sticky2 .btn{width:100%;box-shadow:0 14px 40px -12px rgba(0,0,0,.5)}
 @media (max-width:900px){
-  .risks,.how,.ba,.gets,.vs{grid-template-columns:minmax(0,1fr)}
+  .risks,.risks.r2,.how,.gets,.vs,.accl{grid-template-columns:minmax(0,1fr)}
+  .accl{gap:14px}
+  .ba{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(24px,4vw,48px));padding:0 clamp(24px,4vw,48px) 6px;scrollbar-width:none}
+  .ba::-webkit-scrollbar{display:none}
+  .ba-c{flex:0 0 min(78%,320px);scroll-snap-align:center}
   .apps{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
   .sticky2.show{display:block}
   .res-actions .btn{flex:1 1 auto}
-  .ba{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .ba-t{padding:8px 8px 10px}.ba-t b{font-size:13px}.ba-t small{display:none}
-  .ba-img span{display:none}
+  .price s{font-size:15px}
 }
-@media print{.warm,.book,.sticky2{display:none!important}}
+@media print{.warm,.offer,.book,.sticky2{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sk .scrib,.sk .straight,.sk .ring{stroke-dashoffset:0}.strip{overflow-x:auto}}
 @media print{
   .app,.res-actions,.upsell .cta-row{display:none!important}
@@ -997,28 +1022,24 @@ function showResultSilent(){var y=scrollY;showResult();window.scrollTo(0,y)}
    ========================================================= */
 var W={
 ru:{
- ctaTop:'Разобрать план со мной', ctaSticky:'Записаться на бесплатный созвон',
- eyebrow:'Что дальше', h:'{n}, план готов. Теперь главное — чтобы он сработал',
- lead:'Большинство бросает самостоятельный план через 3–4 недели. Не из-за лени — потому что тело меняется, а план нет. Вот что может сломать именно твой.',
- risksH:'Что может помешать именно тебе',
- r:{plateau:['Плато через 3–4 недели','Вес встанет — это нормально. Важно вовремя скорректировать калории и нагрузку, а не урезать еду наугад.'],
-    gainPlat:['Масса перестанет расти','Через месяц нужно добавлять калории и менять объём. Без корректировок рост останавливается.'],
-    newbie:['Техника','Новичку без контроля легко делать упражнения «мимо мышц» или поймать травму. Я проверяю технику по видео.'],
-    pain:['Твои боли: {p}','Тут нужен индивидуальный подбор и контроль самочувствия, а не шаблон. Ошибка = откат на месяцы.'],
-    sleep:['Сон меньше 7 часов','Это повышает аппетит и тормозит восстановление. Разберём, как встроить режим в твой график.'],
-    lose:['Срывы вечером и на выходных','Самая частая причина «стоящего» веса. Даю стратегии на гости, рестораны и тяжёлые недели.'],
-    alone:['Ты один на один с вопросами','Что делать, если пропустил тренировку, заболел, уехал? Без ответа люди просто бросают.']},
- vsH:'Один на один с планом vs со мной',
- self:'Сам по плану', withL:'Наставничество 1:1',
- selfL:['План не меняется, когда меняется тело','Непонятно, правильно ли делаешь технику','Вопросы гуглишь сам','Сорвался — начинаешь с понедельника'],
- withLi:['Корректировки плана каждую неделю','Разбор техники по видео','Личный чат: отвечаю на вопросы','Еженедельные созвоны и отчёты','Приложения Sculpt Diary и Sculpt Nutrition'],
- getsH:'Что ты получишь на бесплатном созвоне',
- gets:['<b>Разберём твой план</b> — {kcal} ккал и сплит «{split}»: что оставить, что подправить','<b>Найдём, что тормозит</b> именно тебя: питание, тренировки, сон или система','<b>Покажу приложения</b> Sculpt Diary и Sculpt Nutrition вживую','<b>Скажу честно</b>, смогу ли помочь. Не подходим — просто разойдёмся'],
- howH:'Как работает наставничество',
- how:[['Бесплатно','Созвон 30 минут','Разбираем твою ситуацию и решаем, подходим ли мы друг другу.'],['До 5 рабочих дней','Твоя персональная система','Программа тренировок, питание и доступ к приложениям под твоё тело и график.'],['Каждую неделю','Сопровождение до результата','Созвоны 1:1, корректировки и личный чат — пока не научишься держать форму сам.']],
- resH:'Результаты учеников', before:'До', after:'После',
- res:[['sebastian','+7 кг мышц','Себастиан · 8 месяцев'],['vanya','Сушка без потери мышц','Ваня · 2,5 месяца'],['vitalik','−14 кг и рельеф','Виталик · 94 → 80 кг']],
- appsH:'План в кармане', appsP:'На наставничестве твоя программа и питание живут в моих приложениях: тренировка на сегодня, таймер отдыха, прогресс по весам, меню под твои КБЖУ и замена блюд в один тап.',
+ ctaTop:'Разобрать план со мной', ctaSticky:'Бесплатный разбор · 0 € вместо 100 €',
+ eyebrow:'Что дальше', h:'{n}, план готов. Но план — это только 20% результата',
+ lead:'Остальные 80% — делать его неделю за неделей, когда никто не проверяет. Именно здесь сливается большинство.',
+ accQ:'Ты не ленивый. Тебе просто <span class="out">не перед кем отчитываться.</span>',
+ acc:[['Отчёт каждую неделю','Вес, замеры, фото, тренировки и питание — мне в чат.'],['Я проверяю всё','Пропустил тренировку — спрошу почему. Встал вес — поменяем план.'],['План растёт вместе с тобой','Калории и нагрузка меняются, когда меняется тело.']],
+ accF:'Когда знаешь, что в воскресенье отчёт, — в среду тренировку не пропускаешь. Это сильнее любой мотивации.',
+ risksH:'Где может застрять именно твой план',
+ r:{plateau:['Плато через 3–4 недели','Вес встанет. Без корректировки люди режут еду наугад и срываются.'],
+    gainPlat:['Масса перестанет расти','Через месяц нужно поднимать калории и объём, иначе рост встанет.'],
+    newbie:['Техника','Без контроля легко качать «мимо мышц» или травмироваться.'],
+    pain:['Твои боли: {p}','Тут нужен контроль самочувствия, а не шаблон.'],
+    sleep:['Сон меньше 7 часов','Аппетит выше, восстановление хуже, жир уходит медленнее.'],
+    lose:['Срывы вечером и на выходных','Главная причина «стоящего» веса.'],
+    alone:['Ты один на один с вопросами','Пропустил, заболел, уехал — и всё, план брошен.']},
+ casesH:'Кейсы учеников', casesP:'Обычные ребята. Отличие одно — каждую неделю они отчитывались мне.', before:'До', after:'После',
+ offerL:'Бесплатный разбор 1:1', offerT:'Разберу твой план лично', offerMeta:'30 минут · онлайн',
+ offerLi:['Пройдёмся по твоему плану — {kcal} ккал и сплит «{split}»','Найдём, что тормозит именно тебя','Честно скажу, смогу ли помочь. Не подходим — просто разойдёмся'],
+ offerNote:'Беру ограниченное число учеников — поэтому сначала короткая анкета.',
  // booking
  bookL:'Запись на созвон', free:'Бесплатно · 30 минут', step:'Вопрос {i} из {n}', back:'← Назад',
  qBlock:'Что тебя больше всего останавливает?', qExp:'Как долго ты уже тренируешься?', qReady:'Готов инвестировать в свою трансформацию?', qReadyH:'Наставничество — платный формат. Созвон — бесплатный.',
@@ -1032,28 +1053,24 @@ ru:{
  doneT:'Готово, ты записан! 🎉', doneP:'Подтверждение и ссылка на созвон придут на почту. Сделай скриншот записи и напиши мне в Instagram — подготовлюсь лично под тебя.', doneB:'Написать @t1beriy'
 },
 uk:{
- ctaTop:'Розібрати план зі мною', ctaSticky:'Записатися на безкоштовний дзвінок',
- eyebrow:'Що далі', h:'{n}, план готовий. Тепер головне — щоб він спрацював',
- lead:'Більшість кидає самостійний план через 3–4 тижні. Не через лінь — бо тіло змінюється, а план ні. Ось що може зламати саме твій.',
- risksH:'Що може завадити саме тобі',
- r:{plateau:['Плато через 3–4 тижні','Вага стане — це нормально. Важливо вчасно скоригувати калорії й навантаження, а не урізати їжу навмання.'],
-    gainPlat:['Маса перестане рости','Через місяць треба додавати калорії й міняти обсяг. Без коригувань ріст зупиняється.'],
-    newbie:['Техніка','Новачку без контролю легко робити вправи «повз м’язи» або травмуватися. Я перевіряю техніку по відео.'],
-    pain:['Твої болі: {p}','Тут потрібен індивідуальний підбір і контроль самопочуття, а не шаблон. Помилка = відкат на місяці.'],
-    sleep:['Сон менше 7 годин','Це підвищує апетит і гальмує відновлення. Розберемо, як вбудувати режим у твій графік.'],
-    lose:['Зриви ввечері й на вихідних','Найчастіша причина «стоячої» ваги. Даю стратегії на гостей, ресторани й важкі тижні.'],
-    alone:['Ти сам на сам із питаннями','Що робити, якщо пропустив тренування, захворів, поїхав? Без відповіді люди просто кидають.']},
- vsH:'Сам на сам з планом vs зі мною',
- self:'Сам за планом', withL:'Наставництво 1:1',
- selfL:['План не змінюється, коли змінюється тіло','Незрозуміло, чи правильна техніка','Питання гуглиш сам','Зірвався — починаєш з понеділка'],
- withLi:['Коригування плану щотижня','Розбір техніки по відео','Особистий чат: відповідаю на питання','Щотижневі дзвінки та звіти','Застосунки Sculpt Diary і Sculpt Nutrition'],
- getsH:'Що ти отримаєш на безкоштовному дзвінку',
- gets:['<b>Розберемо твій план</b> — {kcal} ккал і спліт «{split}»: що лишити, що підправити','<b>Знайдемо, що гальмує</b> саме тебе: харчування, тренування, сон чи система','<b>Покажу застосунки</b> Sculpt Diary і Sculpt Nutrition наживо','<b>Скажу чесно</b>, чи зможу допомогти. Не підходимо — просто розійдемося'],
- howH:'Як працює наставництво',
- how:[['Безкоштовно','Дзвінок 30 хвилин','Розбираємо твою ситуацію і вирішуємо, чи підходимо одне одному.'],['До 5 робочих днів','Твоя персональна система','Програма тренувань, харчування і доступ до застосунків під твоє тіло та графік.'],['Щотижня','Супровід до результату','Дзвінки 1:1, коригування та особистий чат — поки не навчишся тримати форму сам.']],
- resH:'Результати учнів', before:'До', after:'Після',
- res:[['sebastian','+7 кг м’язів','Себастіан · 8 місяців'],['vanya','Сушка без втрати м’язів','Ваня · 2,5 місяця'],['vitalik','−14 кг і рельєф','Віталік · 94 → 80 кг']],
- appsH:'План у кишені', appsP:'На наставництві твоя програма й харчування живуть у моїх застосунках: тренування на сьогодні, таймер відпочинку, прогрес по вагах, меню під твої КБЖВ і заміна страв в один тап.',
+ ctaTop:'Розібрати план зі мною', ctaSticky:'Безкоштовний розбір · 0 € замість 100 €',
+ eyebrow:'Що далі', h:'{n}, план готовий. Але план — це лише 20% результату',
+ lead:'Решта 80% — виконувати його тиждень за тижнем, коли ніхто не перевіряє. Саме тут зливається більшість.',
+ accQ:'Ти не лінивий. Тобі просто <span class="out">нема перед ким звітувати.</span>',
+ acc:[['Звіт щотижня','Вага, заміри, фото, тренування і харчування — мені в чат.'],['Я перевіряю все','Пропустив тренування — спитаю чому. Стала вага — змінимо план.'],['План росте разом з тобою','Калорії й навантаження змінюються, коли змінюється тіло.']],
+ accF:'Коли знаєш, що в неділю звіт, — у середу тренування не пропускаєш. Це сильніше за будь-яку мотивацію.',
+ risksH:'Де може застрягти саме твій план',
+ r:{plateau:['Плато через 3–4 тижні','Вага стане. Без коригування люди ріжуть їжу навмання і зриваються.'],
+    gainPlat:['Маса перестане рости','Через місяць треба піднімати калорії й обсяг, інакше ріст стане.'],
+    newbie:['Техніка','Без контролю легко качати «повз м’язи» або травмуватися.'],
+    pain:['Твої болі: {p}','Тут потрібен контроль самопочуття, а не шаблон.'],
+    sleep:['Сон менше 7 годин','Апетит вищий, відновлення гірше, жир іде повільніше.'],
+    lose:['Зриви ввечері й на вихідних','Головна причина «стоячої» ваги.'],
+    alone:['Ти сам на сам із питаннями','Пропустив, захворів, поїхав — і все, план кинутий.']},
+ casesH:'Кейси учнів', casesP:'Звичайні хлопці. Різниця одна — щотижня вони звітували мені.', before:'До', after:'Після',
+ offerL:'Безкоштовний розбір 1:1', offerT:'Розберу твій план особисто', offerMeta:'30 хвилин · онлайн',
+ offerLi:['Пройдемося по твоєму плану — {kcal} ккал і спліт «{split}»','Знайдемо, що гальмує саме тебе','Чесно скажу, чи зможу допомогти. Не підходимо — просто розійдемося'],
+ offerNote:'Беру обмежену кількість учнів — тому спершу коротка анкета.',
  bookL:'Запис на дзвінок', free:'Безкоштовно · 30 хвилин', step:'Питання {i} з {n}', back:'← Назад',
  qBlock:'Що тебе найбільше зупиняє?', qExp:'Як довго ти вже тренуєшся?', qReady:'Готовий інвестувати у свою трансформацію?', qReadyH:'Наставництво — платний формат. Дзвінок — безкоштовний.',
  oBlock:{food:'Не розумію, як правильно харчуватися',train:'Не розумію, як правильно тренуватися',system:'Немає структури й системності',all:'Все разом'},
@@ -1073,6 +1090,12 @@ var CAL_ANS={
   ready:{yes:'Да, готов!', no:'Нет, на самом деле не готов.'}
 };
 var BK={step:'block',hist:[],ans:{}};
+/* КЕЙСЫ: чтобы добавить — скопируй строку. img = имя файлов в img/ (имя-before.webp и имя-after.webp) */
+var CASES=[
+ {img:'sebastian', ru:['+7 кг мышц','Себастиан · 8 месяцев · 76 → 83 кг','Полностью поменяли подход к тренировкам. Стал больше и при этом рельефнее.'], uk:['+7 кг м’язів','Себастіан · 8 місяців · 76 → 83 кг','Повністю змінили підхід до тренувань. Став більшим і водночас рельєфнішим.']},
+ {img:'vitalik', ru:['−14 кг и рельеф','Виталик · 94 → 80 кг','С 94 до 80 кг, затем +2 кг мышц. Впервые в жизни видит у себя пресс.'], uk:['−14 кг і рельєф','Віталік · 94 → 80 кг','З 94 до 80 кг, потім +2 кг м’язів. Вперше в житті бачить у себе прес.']},
+ {img:'vanya', ru:['Сушка без потери мышц','Ваня · 2,5 месяца','Максимально сохранили мышцы на сушке. Создали скульптуру.'], uk:['Сушка без втрати м’язів','Ваня · 2,5 місяця','Максимально зберегли м’язи на сушці. Створили скульптуру.']}
+];
 
 function warmHTML(r,pr){
   var w=W[LANG], S=L(), risks=[];
@@ -1083,22 +1106,21 @@ function warmHTML(r,pr){
   if(+A.sleep<=2) risks.push(w.r.sleep);
   if(A.goal==='lose') risks.push(w.r.lose);
   risks.push(w.r.alone);
-  risks=risks.slice(0,3);
-  var gets=w.gets.map(function(x){return fmt(x,{kcal:r.kcal.toLocaleString('ru-RU'),split:S.splits[pr.split]})});
+  risks=risks.slice(0,2);
+  var li=w.offerLi.map(function(x){return fmt(x,{kcal:r.kcal.toLocaleString('ru-RU'),split:S.splits[pr.split]})});
   return '<div class="warm dark" id="warm">'+
    '<span class="eyebrow">'+esc(w.eyebrow)+'</span><h2 class="h2">'+esc(fmt(w.h,{n:A.name}))+'</h2><p class="lead">'+esc(w.lead)+'</p>'+
-   '<div class="wsec"><h3>'+esc(w.risksH)+'</h3><div class="risks">'+risks.map(function(x){return '<div class="risk"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>'}).join('')+'</div></div>'+
-   '<div class="wsec"><h3>'+esc(w.vsH)+'</h3><div class="vs"><div class="self"><small>'+esc(w.self)+'</small><ul>'+w.selfL.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div class="with"><small>'+esc(w.withL)+'</small><ul>'+w.withLi.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div></div>'+
-   '<div class="wsec"><h3>'+esc(w.resH)+'</h3><div class="ba">'+w.res.map(function(x){return '<div class="ba-c"><div class="ba-img"><img src="'+IMG+x[0]+'-before.webp" alt="" loading="lazy"><img src="'+IMG+x[0]+'-after.webp" alt="" loading="lazy"><span>'+esc(w.before)+'</span><span>'+esc(w.after)+'</span></div><div class="ba-t"><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></div></div>'}).join('')+'</div></div>'+
-   '<div class="wsec"><h3>'+esc(w.getsH)+'</h3><ul class="gets">'+gets.map(function(x,i){return '<li><i>'+(i+1)+'</i><span>'+x+'</span></li>'}).join('')+'</ul></div>'+
-   '<div class="wsec"><h3>'+esc(w.howH)+'</h3><div class="how">'+w.how.map(function(x){return '<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b><p>'+esc(x[2])+'</p></div>'}).join('')+'</div></div>'+
-   '<div class="wsec apps"><div class="ph2"><img src="'+IMG+'app/diary-home.webp" alt="Sculpt Diary" loading="lazy"><img src="'+IMG+'app/nutrition-day.webp" alt="Sculpt Nutrition" loading="lazy"></div><div><h3 style="font-family:var(--h);font-weight:600;font-size:clamp(19px,2vw,24px)">'+esc(w.appsH)+'</h3><p>'+esc(w.appsP)+'</p></div></div>'+
+   '<div class="acc"><p class="accq">'+w.accQ+'</p><div class="accl">'+w.acc.map(function(x,i){return '<div><i>0'+(i+1)+'</i><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>'}).join('')+'</div><p class="accf">'+esc(w.accF)+'</p></div>'+
+   '<div class="wsec"><h3>'+esc(w.risksH)+'</h3><div class="risks r2">'+risks.map(function(x){return '<div class="risk"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>'}).join('')+'</div></div>'+
+   '<div class="wsec"><h3>'+esc(w.casesH)+'</h3><p class="wsub">'+esc(w.casesP)+'</p><div class="ba">'+CASES.map(function(c){var x=c[LANG]||c.ru;return '<div class="ba-c"><div class="ba-img"><img src="'+IMG+c.img+'-before.webp" alt="" loading="lazy"><img src="'+IMG+c.img+'-after.webp" alt="" loading="lazy"><span>'+esc(w.before)+'</span><span>'+esc(w.after)+'</span></div><div class="ba-t"><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small><p>'+esc(x[2])+'</p></div></div>'}).join('')+'</div></div>'+
+   '<div class="offer" id="offer"><div class="of-top"><div><small>'+esc(w.offerL)+'</small><h3>'+esc(w.offerT)+'</h3><span class="of-meta">'+esc(w.offerMeta)+'</span></div><div class="price"><s>100 €</s><b>0 €</b></div></div>'+
+   '<ul class="of-li">'+li.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="of-note">'+esc(w.offerNote)+'</p></div>'+
    '<div class="book" id="book"></div>'+
   '</div>';
 }
 
 function bindWarm(){
-  [].forEach.call(document.querySelectorAll('[data-tobook]'),function(a){a.onclick=function(e){e.preventDefault();track('plan_book_click');$('book').scrollIntoView({behavior:'smooth',block:'start'})}});
+  [].forEach.call(document.querySelectorAll('[data-tobook]'),function(a){a.onclick=function(e){e.preventDefault();track('plan_book_click');($('offer')||$('book')).scrollIntoView({behavior:'smooth',block:'start'})}});
   [].forEach.call(document.querySelectorAll('[data-w]'),function(el){el.textContent=W[LANG][el.dataset.w]});
   BK.ans.goal={lose:'fat',gain:'muscle',recomp:'recomp',tone:'both'}[A.goal];
   if(!BK.ans.name)BK.ans.name=A.name||'';
