@@ -1,0 +1,25 @@
+name: Weekly site report
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # every Monday 07:00 UTC (08:00 Bratislava in winter)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet google-auth requests
+      - run: python .github/scripts/weekly_report.py
+        env:
+          GA_KEY_JSON: ${{ secrets.GA_KEY_JSON }}
+          CLARITY_TOKEN: ${{ secrets.CLARITY_TOKEN }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
