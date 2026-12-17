@@ -1,0 +1,209 @@
+"""Weekly site report: Google Analytics 4 + Microsoft Clarity -> Telegram."""
+import datetime as dt
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+GA_PROPERTY = "570638148"
+SITE = "tiberiy.online"
+
+
+def http_json(url, data=None, headers=None):
+    body = json.dumps(data).encode() if data is not None else None
+    req = urllib.request.Request(url, data=body, headers=headers or {})
+    if body is not None:
+        req.add_header("Content-Type", "application/json")
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode())
+
+
+# ---------- Google Analytics ----------
+def ga_token():
+    from google.oauth2 import service_account
+    import google.auth.transport.requests as gr
+    info = json.loads(os.environ["GA_KEY_JSON"])
+    creds = service_account.Credentials.from_service_account_info(
+        info, scopes=["https://www.googleapis.com/auth/analytics.readonly"])
+    creds.refresh(gr.Request())
+    return creds.token
+
+
+def ga_report(token, body):
+    url = f"https://analyticsdata.googleapis.com/v1beta/properties/{GA_PROPERTY}:runReport"
+    return http_json(url, body, {"Authorization": f"Bearer {token}"})
+
+
+def rows(resp):
+    out = []
+    for r in resp.get("rows", []):
+        d = [x["value"] for x in r.get("dimensionValues", [])]
+        m = [x["value"] for x in r.get("metricValues", [])]
+        out.append((d, m))
+    return out
+
+
+WEEK = {"startDate": "7daysAgo", "endDate": "yesterday"}
+PREV = {"startDate": "14daysAgo", "endDate": "8daysAgo"}
+
+
+def ga_section():
+    t = ga_token()
+    lines = []
+
+    tot = ga_report(t, {
+        "dateRanges": [WEEK, PREV],
+        "metrics": [{"name": "activeUsers"}, {"name": "sessions"},
+                    {"name": "averageSessionDuration"}, {"name": "engagementRate"}],
+    })
+    cur = {"u": 0, "s": 0, "d": 0.0, "e": 0.0}
+    prev = {"u": 0, "s": 0}
+    for r in tot.get("rows", []):
+        m = [x["value"] for x in r["metricValues"]]
+        rng = r.get("dimensionValues", [{"value": "date_range_0"}])[0]["value"]
+        if rng == "date_range_0":
+            cur = {"u": int(m[0]), "s": int(m[1]), "d": float(m[2]), "e": float(m[3])}
+        else:
+            prev = {"u": int(m[0]), "s": int(m[1])}
+
+    def delta(a, b):
+        if not b:
+            return ""
+        p = round((a - b) / b * 100)
+        return f" ({'+' if p >= 0 else ''}{p}% до мин. тижня)"
+
+    mins, secs = divmod(int(cur["d"]), 60)
+    lines.append(f"👥 Відвідувачів: <b>{cur['u']}</b>{delta(cur['u'], prev['u'])}")
+    lines.append(f"🔁 Візитів: {cur['s']}")
+    lines.append(f"⏱ Середній візит: {mins} хв {secs} с")
+    lines.append(f"🙌 Зацікавлені (не пішли одразу): {round(cur['e'] * 100)}%")
+
+    ev = ga_report(t, {
+        "dateRanges": [WEEK],
+        "dimensions": [{"name": "eventName"}],
+        "metrics": [{"name": "totalUsers"}, {"name": "eventCount"}],
+        "limit": 200,
+    })
+    users = {d[0]: int(m[0]) for d, m in rows(ev)}
+
+    def u(name):
+        return users.get(name, 0)
+
+    visitors = cur["u"] or u("page_view")
+
+    def pct(n):
+        return f" ({round(n / visitors * 100)}%)" if visitors else ""
+
+    lines.append("")
+    lines.append("<b>Воронка запису</b>")
+    lines.append(f"Зайшли на сайт: {visitors}")
+    lines.append(f"Відкрили запис: {u('booking_open')}{pct(u('booking_open'))}")
+    lines.append(f"Вибрали час: {u('booking_time_selected')}{pct(u('booking_time_selected'))}")
+    lines.append(f"✅ Записались: <b>{u('booking_scheduled')}</b>{pct(u('booking_scheduled'))}")
+
+    lines.append("")
+    lines.append("<b>Що робили на сайті</b>")
+    lines.append(f"Почали квіз: {u('quiz_goal')} · дійшли до контакту: {u('quiz_contact')}")
+    lines.append(f"Відкрили «Мою історію»: {u('story_open')} · увімкнули відео: {u('story_video_open')} · додивились: {u('story_video_end')}")
+    lines.append(f"Збільшували результати клієнтів: {u('result_zoom')}")
+    lines.append(f"Перейшли в бот з гайдами: {u('guides_bot')}")
+    if u("anketa_done"):
+        lines.append(f"Заповнили анкету наставництва: {u('anketa_done')}")
+
+    src = ga_report(t, {
+        "dateRanges": [WEEK],
+        "dimensions": [{"name": "sessionSource"}],
+        "metrics": [{"name": "activeUsers"}],
+        "orderBys": [{"metric": {"metricName": "activeUsers"}, "desc": True}],
+        "limit": 5,
+    })
+    names = {"(direct)": "пряме посилання / закладки", "l.instagram.com": "Instagram",
+             "instagram.com": "Instagram", "ig": "Instagram", "t.me": "Telegram",
+             "google": "Google", "m.facebook.com": "Facebook", "lm.facebook.com": "Facebook"}
+    sr = rows(src)
+    if sr:
+        lines.append("")
+        lines.append("<b>Звідки прийшли</b>")
+        for d, m in sr:
+            lines.append(f"• {names.get(d[0], d[0])}: {m[0]}")
+
+    dev = ga_report(t, {
+        "dateRanges": [WEEK],
+        "dimensions": [{"name": "deviceCategory"}],
+        "metrics": [{"name": "activeUsers"}],
+    })
+    dn = {"mobile": "телефон", "desktop": "комп'ютер", "tablet": "планшет"}
+    dr = rows(dev)
+    if dr:
+        lines.append("📱 " + ", ".join(f"{dn.get(d[0], d[0])}: {m[0]}" for d, m in dr))
+    return lines
+
+
+# ---------- Clarity ----------
+def clarity_section():
+    url = "https://www.clarity.ms/export-data/api/v1/project-live-insights?numOfDays=3"
+    data = http_json(url, headers={"Authorization": "Bearer " + os.environ["CLARITY_TOKEN"].strip()})
+    by = {x["metricName"]: x.get("information", []) for x in data}
+
+    def first(name):
+        v = by.get(name) or [{}]
+        return v[0] if v else {}
+
+    lines = ["", "<b>Поведінка за останні 3 дні (Clarity)</b>"]
+    tr = first("Traffic")
+    lines.append(f"Візитів: {tr.get('totalSessionCount') or 0}, людей: {tr.get('distinctUserCount') or 0}")
+    sd = first("ScrollDepth").get("averageScrollDepth")
+    if sd is not None:
+        lines.append(f"📜 Гортають у середньому до {round(float(sd))}% сторінки")
+    et = first("EngagementTime")
+    if et.get("activeTime") is not None:
+        lines.append(f"⏱ Активний час на сайті: {int(float(et['activeTime']))} с")
+    for key, label in (("RageClickCount", "😤 «Злі» кліки (клацають кілька разів, бо не працює)"),
+                       ("DeadClickCount", "🖱 Кліки в місця, що не реагують"),
+                       ("QuickbackClick", "↩️ Швидко повернулись назад"),
+                       ("ScriptErrorCount", "⚠️ Помилки на сторінці")):
+        p = first(key).get("sessionsWithMetricPercentage")
+        if p:
+            lines.append(f"{label}: {round(float(p))}% візитів")
+    pages = by.get("PopularPages") or []
+    return lines
+
+
+def send(text):
+    tok = os.environ["TG_TOKEN"].strip()
+    chat = os.environ["TG_CHAT_ID"].strip()
+    data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML",
+                                   "disable_web_page_preview": "true"}).encode()
+    with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data, timeout=30) as r:
+        r.read()
+
+
+def main():
+    today = dt.date.today()
+    start = today - dt.timedelta(days=7)
+    end = today - dt.timedelta(days=1)
+    parts = [f"📊 <b>{SITE}</b> · тиждень {start:%d.%m}–{end:%d.%m}", ""]
+    errors = []
+    try:
+        parts += ga_section()
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"Google Analytics: {e}")
+    try:
+        parts += clarity_section()
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"Clarity: {e}")
+    parts += ["", "Записи візитів: clarity.microsoft.com · Деталі: analytics.google.com"]
+    if errors:
+        parts += ["", "⚠️ Не вдалося отримати:"] + [f"• {x}"[:300] for x in errors]
+    text = "\n".join(parts)
+    if os.environ.get("DRY_RUN"):
+        print(text)
+    else:
+        send(text)
+    if len(errors) == 2:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
