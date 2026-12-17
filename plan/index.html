@@ -21,7 +21,7 @@
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu7v4zmphs");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&family=Unbounded:wght@500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#fff; --ink:#0a0a0a; --ink-2:#1c1c1c; --muted:#505050; --muted-2:#8a8a8a;
@@ -73,34 +73,76 @@ button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:trans
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(29,185,84,.18);flex:none;animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(29,185,84,.5)}70%{box-shadow:0 0 0 8px rgba(29,185,84,0)}100%{box-shadow:0 0 0 0 rgba(29,185,84,0)}}
 
-/* один экран */
-.app{min-height:100svh;display:flex;flex-direction:column;background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.app::before{content:"";position:absolute;right:-15%;top:-25%;width:80vw;height:80vw;max-width:1000px;max-height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,170,205,.2),transparent 70%);pointer-events:none}
-.topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--max);width:100%;margin:0 auto;padding:14px var(--pad)}
-.logo{font-family:'Michroma',var(--h);font-size:14px;letter-spacing:.14em;text-transform:uppercase;line-height:1.1;display:inline-flex;flex-direction:column}
+/* старт в стиле квиз-лендинга */
+body{background:var(--ink)}
+.app{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.app::before{content:"";position:absolute;left:50%;top:-260px;transform:translateX(-50%);width:1100px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,170,205,.22),transparent 70%);pointer-events:none}
+.bgcoach{position:absolute;right:max(-120px,calc(50% - 640px));top:40px;height:760px;width:auto;max-width:none;opacity:.16;-webkit-mask:linear-gradient(180deg,#000 40%,transparent 90%);mask:linear-gradient(180deg,#000 40%,transparent 90%);pointer-events:none}
+.col{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left));text-align:center}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:0 auto;padding:16px var(--pad)}
+.logo{font-family:'Michroma',var(--h);font-size:14px;letter-spacing:.14em;text-transform:uppercase;line-height:1.1;display:inline-flex;flex-direction:column;text-align:left}
 .logo small{font-family:var(--b);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;color:#8a8a8a;margin-top:3px}
 .lang{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:600}
 .lang button{padding:7px 12px;border-radius:999px;color:#9a9a9a;transition:.2s}
 .lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
-.stage{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,4vw,64px);align-items:center;max-width:var(--max);width:100%;margin:0 auto;padding:8px var(--pad) 24px}
-.coach{position:absolute;left:43%;bottom:0;height:min(94%,780px);width:auto;max-width:none;opacity:.6;-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent);pointer-events:none;z-index:-1}
-.intro{max-width:540px}
-.opt{min-width:0}.opt>span:nth-child(2){min-width:0}
-.intro{position:relative}
-.intro .h1{font-size:clamp(28px,4.6vw,62px);margin:16px 0 18px}
-.intro .lead{color:#c4c4c4}
-.ticks{list-style:none;display:grid;gap:9px;margin-top:22px;font-size:15px;color:#d4d4d4}
-.ticks li{display:flex;gap:12px;align-items:flex-start}
-.ticks li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#fff;color:var(--ink);margin-top:1px}
-.proof{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:14px;color:#b5b5b5}
-.proof b{color:#fff;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:12px;margin-top:8px;padding:11px 20px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);font:700 12.5px/1.35 var(--h);letter-spacing:.04em;text-transform:uppercase;color:#e9eef2;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.badge .dot{flex:none}
+.hero-h{font-family:var(--h);font-weight:800;font-size:clamp(30px,6vw,54px);line-height:1.08;letter-spacing:-.03em;margin:22px 0 16px;text-wrap:balance}
+.hero-h em{font-style:normal;background:linear-gradient(180deg,#e6f1f8,#8fb3cb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-h u{text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 50 5, 110 4, 197 9' stroke='%23ffffff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12 17 C 70 11, 130 11, 188 14' stroke='%238fb3cb' stroke-width='3' fill='none' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") left bottom/100% .3em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.06em}
+.hero-sub{font-size:clamp(16px,2.3vw,19px);color:#cfcfcf;max-width:640px;margin:0 auto}
+.hero-sub b{color:#fff}
+.sk{display:block;width:100%;max-width:700px;margin:20px auto 0;height:auto;overflow:visible}
+.sk .scrib{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s .3s ease-out forwards}
+.sk .straight{stroke-dasharray:260;stroke-dashoffset:260;animation:draw .9s 2.3s ease-out forwards}
+.sk .ring{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .9s 1.8s ease-out forwards}
+.sk .flex{animation:flx 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.sk .tired{animation:sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.sk .spark{animation:tw 1.6s ease-in-out infinite}
+.sk .spark:nth-of-type(2){animation-delay:.5s}.sk .spark:nth-of-type(3){animation-delay:1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flx{50%{transform:translateY(-3px)}}
+@keyframes sway{50%{transform:rotate(-2deg)}}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.proof{display:inline-flex;align-items:center;gap:12px;margin:18px 0 4px;font-size:15.5px;color:#cfcfcf;text-align:left}
+.proof b{color:#fff}
 .thumbs{display:flex;flex:none}
-.thumbs img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--ink);margin-left:-10px}
+.thumbs img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--ink);margin-left:-11px;box-shadow:0 0 0 1px rgba(143,179,203,.5)}
 .thumbs img:first-child{margin-left:0}
+.cap{position:relative;z-index:1;text-align:center;font:700 12.5px var(--h);letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;margin:30px 0 12px}
+.strip{position:relative;z-index:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.strip>div{display:flex;gap:12px;width:max-content;animation:mq 40s linear infinite}
+.strip:hover>div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rc{width:250px;border-radius:18px;overflow:hidden;background:#161616;border:1px solid #2a2a2a;position:relative;flex:none}
+.rc .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.rc img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.rc .lbl{position:absolute;left:0;right:0;top:0;padding:12px 12px 26px;background:linear-gradient(180deg,rgba(10,10,10,.92),transparent);text-align:center}
+.rc .lbl b{display:block;font:800 22px/1 var(--h);letter-spacing:-.02em;color:#fff}
+.rc .lbl small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#cfcfcf;margin-top:6px}
+.qwrap{position:relative;z-index:1;padding:34px 0 0}
+.card{width:100%;color:var(--ink);background:#fff;text-align:left}
+.qsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:20px 12px 18px;background:var(--soft);border-bottom:2px dashed var(--line)}
+.qs{text-align:center}
+.qs .n{width:44px;height:44px;border-radius:50%;margin:0 auto 9px;display:grid;place-items:center;font:700 17px var(--h);border:2px solid var(--line);color:var(--muted-2);background:#fff;transition:.3s}
+.qs.on .n{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 0 0 6px rgba(10,10,10,.1)}
+.qs.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.qs b{display:block;font:700 13.5px/1.2 var(--h);color:var(--muted-2);letter-spacing:-.01em}
+.qs.on b,.qs.done b{color:var(--ink)}
+.qs small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+.me{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;max-width:660px;margin:34px auto 0;text-align:left;background:#141414;border:1px solid #2a2a2a;border-radius:24px;padding:16px}
+.me .ph{width:150px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2a3a46,#0f0f0f)}
+.me .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.me b.nm{display:block;font:800 22px/1.1 var(--h);text-transform:uppercase;letter-spacing:-.01em}
+.me p{margin:8px 0 12px;color:#cfcfcf;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:700 13px var(--h);background:#1f1f1f;border:1px solid #2f2f2f;border-radius:10px;padding:8px 11px}
+.chips em{font-style:normal;color:#a9cde3}
+.legal{font-size:12.5px;color:#7a7a7a;margin:24px auto 0;padding-bottom:calc(36px + env(safe-area-inset-bottom));max-width:560px}
 /* quiz card */
 .qsec{padding:clamp(40px,7vw,90px) 0 clamp(60px,9vw,110px);scroll-margin-top:60px}
 .qsec .sec-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:32px}
-.card{width:100%;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 80px -40px rgba(10,10,10,.35);overflow:hidden}
+.card{border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 80px -40px rgba(10,10,10,.35);overflow:hidden}
 .qtop{display:flex;align-items:center;gap:12px;padding:18px 22px 0}
 .qback{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;transition:background .2s}
 .qback:hover{background:var(--soft-2)}
@@ -220,26 +262,23 @@ body.has-res .res{display:block}
 .disc{font-size:12.5px;color:var(--muted-2);margin-top:18px;max-width:800px}
 
 @media (max-width:900px){
-  .stage{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;padding-top:0}
-  .coach{left:auto;right:-60px;top:0;bottom:auto;height:300px;opacity:.35}
-  .intro{max-width:none}
-  .intro .lead,.ticks{display:none}
-  .intro .h1{margin:10px 0 12px}
-  .proof{margin-top:0}
-  .card{max-width:560px;margin:0 auto}
-  body.started .intro{display:none}
-  body.started .stage{align-content:start}
+  .bgcoach{height:560px;right:-180px;opacity:.12}
   .kpi{grid-template-columns:1fr 1fr}.k.main{grid-column:1/-1}
   .minis{grid-template-columns:1fr 1fr}
   .phases,.fc-row{grid-template-columns:1fr}
   .upsell{grid-template-columns:1fr}.upsell img{display:none}
 }
 @media (max-width:560px){
-  .topbar{padding:10px 16px}
-  .stage{padding:0 12px 14px}
-  .intro .h1{font-size:27px}
-  .proof{font-size:12.5px}
-  .thumbs img{width:32px;height:32px}
+  .topbar{padding:12px 16px}
+  .col{padding:0 14px}
+  .badge{font-size:10.5px;padding:9px 14px;gap:10px;letter-spacing:.03em}
+  .hero-h{font-size:30px;margin:18px 0 14px}
+  .proof{font-size:14px}
+  .thumbs img{width:34px;height:34px}
+  .rc{width:200px}.rc .lbl b{font-size:19px}
+  .qsteps{padding:16px 6px 14px}.qs .n{width:38px;height:38px;font-size:15px}.qs b{font-size:12px}.qs small{font-size:11px}
+  .me{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px}.me .ph{width:110px}.me b.nm{font-size:18px}.me p{font-size:14px}
+  .chips span{font-size:12px;padding:7px 9px}
   .card{border-radius:24px}
   .qbody{padding:16px 16px 18px}
   .qtop{padding:14px 14px 0}
@@ -334,7 +373,7 @@ body.has-res .res{display:block}
   .ba-img span{display:none}
 }
 @media print{.warm,.book,.sticky2{display:none!important}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sk .scrib,.sk .straight,.sk .ring{stroke-dashoffset:0}.strip{overflow-x:auto}}
 @media print{
   .app,.res-actions,.upsell .cta-row{display:none!important}
   body,.res{background:#fff}
@@ -349,6 +388,7 @@ body.has-res .res{display:block}
 <body>
 
 <div class="app" id="top">
+  <img class="bgcoach" src="../img/cta.webp" alt="" width="604" height="1300" fetchpriority="high">
   <header class="topbar">
     <a href="https://tiberiy.online" class="logo">Sculpt Club<small data-i="by">by Тиберий</small></a>
     <div class="lang" role="group" aria-label="Язык / Мова">
@@ -356,23 +396,51 @@ body.has-res .res{display:block}
       <button type="button" data-lang="uk" aria-pressed="false">UA</button>
     </div>
   </header>
-  <main class="stage">
-    <img class="coach" src="../img/cta.webp" alt="" width="604" height="1300" fetchpriority="high">
-    <div class="intro">
-      <span class="eyebrow" data-i="heroEyebrow">Бесплатно · 2 минуты</span>
-      <h1 class="h1" data-i="heroH1">Программа тренировок и&nbsp;КБЖУ <span class="out">под тебя</span></h1>
-      <p class="lead" data-i="heroLead">Ответь на короткую анкету — и система соберёт план под твоё тело, цель, график и инвентарь.</p>
-      <ul class="ticks">
-        <li data-i="tick1">Программа на 12 недель: упражнения, подходы, повторы, отдых</li>
-        <li data-i="tick2">Калории, белки, жиры, углеводы — с раскладкой по приёмам пищи</li>
-        <li data-i="tick3">Прогноз: где ты будешь через 12 недель</li>
-      </ul>
-      <div class="proof">
-        <span class="thumbs"><img src="../img/sebastian-after.webp" alt=""><img src="../img/vitalik-after.webp" alt=""><img src="../img/vanya-after.webp" alt=""></span>
-        <span data-i="proof">Клиенты: <b>+7 кг мышц</b> · <b>−14 кг</b> · сушка без потери мышц</span>
-      </div>
-    </div>
+  <div class="col">
+    <div class="badge"><span class="dot"></span><span data-i="heroEyebrow">Бесплатная программа тренировок и КБЖУ на 12 недель</span></div>
+    <h1 class="hero-h" data-i="heroH1">Узнай, <em>за сколько недель</em> ты <u>уберёшь живот</u> или <u>наберёшь мышцы</u>. И почему ты тренируешься, а тело <em>не меняется</em>?</h1>
+    <p class="hero-sub" data-i="heroLead">Пройди тест за 2 минуты и забери персональную программу тренировок и КБЖУ на 12 недель. Если подходишь — разберу её с тобой лично на созвоне. <b>Бесплатно.</b></p>
+    <svg class="sk" viewBox="0 0 650 240" role="img" aria-label="Рисунок: уставший человек идёт запутанной линией через диеты, YouTube, советы из зала и кардио; кружок «система» выпрямляет путь к человеку с прессом через 12 недель">
+      <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
+      <g class="tired" filter="url(#rough)" fill="none" stroke="#f4f4f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="58" cy="84" r="18"/><path d="M50 82 h5 M62 82 h5"/><path d="M51 95 q7 -4 14 0"/>
+        <path d="M44 66 q-5 -6 -1 -11 M72 64 q4 -6 1 -11" stroke-width="2"/>
+        <path d="M58 102 q-2 26 0 44"/><path d="M58 112 q-16 10 -18 30 M58 112 q16 8 26 18"/>
+        <path d="M58 146 L44 190 L32 192 M58 146 L72 190 L84 192"/>
+        <path d="M30 60 q2 -6 6 -4" stroke-width="2" opacity=".6"/>
+      </g>
+      <path class="scrib" filter="url(#rough)" d="M96 140 C 120 80, 160 190, 175 120 S 140 60, 205 90 S 250 190, 230 140 S 180 120, 250 100 S 300 40, 290 110 S 250 170, 300 150 S 330 120, 322 128" fill="none" stroke="#9a9a9a" stroke-width="2.6" stroke-linecap="round"/>
+      <circle class="ring" cx="352" cy="128" r="36" fill="none" stroke="#8fb3cb" stroke-width="3.5" filter="url(#rough)"/>
+      <path class="straight" filter="url(#rough)" d="M390 128 L 520 128 M506 116 L 522 128 L 506 140" fill="none" stroke="#f4f4f6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="flex" filter="url(#rough)" fill="none" stroke="#f4f4f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="580" cy="60" r="17"/><path d="M572 57 q3 -3 6 0 M584 57 q3 -3 6 0"/><path d="M571 66 q9 8 18 0"/>
+        <path d="M550 90 q30 -8 60 0 L 598 140 q-18 6 -36 0 Z" fill="rgba(143,179,203,.14)"/>
+        <path d="M580 94 v42 M571 106 h18 M572 117 h16 M573 128 h14" stroke-width="2.1"/>
+        <path d="M550 92 q-20 -2 -22 -24 q-1 -9 7 -11 q8 -1 9 7"/><path d="M610 92 q20 -2 22 -24 q1 -9 -7 -11 q-8 -1 -9 7"/>
+        <path d="M566 142 L556 194 L543 196 M594 142 L604 194 L617 196"/>
+      </g>
+      <g fill="#a9cde3"><path class="spark" d="M532 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path class="spark" d="M630 30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path class="spark" d="M632 116 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>
+      <g font-family="Caveat,'Marker Felt','Comic Sans MS',cursive" font-weight="700">
+        <text x="160" y="58" font-size="30" fill="#9a9a9a" text-anchor="middle" data-i="sk1">диеты</text>
+        <text x="270" y="48" font-size="30" fill="#9a9a9a" text-anchor="middle" data-i="sk2">YouTube</text>
+        <text x="185" y="226" font-size="30" fill="#9a9a9a" text-anchor="middle" data-i="sk3">советы из зала</text>
+        <text x="300" y="196" font-size="30" fill="#9a9a9a" text-anchor="middle" data-i="sk4">кардио</text>
+        <text x="352" y="70" font-size="34" fill="#a9cde3" text-anchor="middle" data-i="sk5">СИСТЕМА</text>
+        <text x="58" y="40" font-size="30" fill="#cfcfcf" text-anchor="middle" data-i="sk6">ты сейчас</text>
+        <text x="645" y="232" font-size="31" fill="#f4f4f6" text-anchor="end" data-i="sk7">ты через 12 нед.</text>
+      </g>
+    </svg>
+    <div class="proof"><span class="thumbs"><img src="../img/sebastian-after.webp" alt=""><img src="../img/vitalik-after.webp" alt=""><img src="../img/vanya-after.webp" alt=""></span><span data-i="proof">Мои ученики: <b>+7 кг мышц</b>, <b>−14 кг</b>, сушка без потери мышц</span></div>
+  </div>
+  <div class="cap" data-i="resCap">Результаты моих учеников →</div>
+  <div class="strip" aria-hidden="true"><div id="strip"></div></div>
+  <div class="col qwrap">
     <div class="card" id="quiz">
+      <div class="qsteps">
+        <div class="qs on" id="qs1"><div class="n">1</div><b data-i="s1b">Пройди тест</b><small data-i="s1s">2 минуты</small></div>
+        <div class="qs" id="qs2"><div class="n">2</div><b data-i="s2b">Получи план на 12 недель</b><small data-i="s2s">сразу после теста</small></div>
+        <div class="qs" id="qs3"><div class="n">3</div><b data-i="s3b">Разбор плана со мной</b><small data-i="s3s">бесплатно, если подходишь</small></div>
+      </div>
       <div class="qtop">
         <button class="qback" id="qback" type="button" aria-label="Назад" disabled>←</button>
         <div class="bar"><i id="qbar"></i></div>
@@ -380,7 +448,13 @@ body.has-res .res{display:block}
       </div>
       <div class="qbody" id="qbody"></div>
     </div>
-  </main>
+    <div class="me">
+      <div class="ph"><img src="../img/cta.webp" alt="Тиберий" loading="lazy"></div>
+      <div><b class="nm" data-i="meH">Тиберий</b><p data-i="meP">Был худым новичком без понимания, что есть и как тренироваться. 7 лет искал систему, которая работает. Теперь веду учеников онлайн 1:1.</p>
+      <div class="chips"><span data-i="me1"><em>7</em> лет в зале</span><span data-i="me2"><em>1:1</em> наставничество</span><span data-i="me3"><em>2</em> своих приложения</span></div></div>
+    </div>
+    <p class="legal" data-i="legal">Твои данные вижу только я и использую лишь для связи по тренировкам.</p>
+  </div>
 </div>
 
 <section class="res" id="result" aria-live="polite"></section>
@@ -403,16 +477,18 @@ var CFG = {
 var T = {
 ru:{
  by:'by Тиберий', navCta:'Получить план',
- heroEyebrow:'Бесплатно · 2 минуты',
- heroH1:'Программа тренировок и&nbsp;КБЖУ <span class="out">под тебя</span>',
- heroLead:'Ответь на короткую анкету — и система соберёт план под твоё тело, цель, график и инвентарь. Не шаблон из интернета.',
- proof:'Клиенты: <b>+7 кг мышц</b> · <b>−14 кг</b> · сушка без потери мышц',
+ heroEyebrow:'Бесплатная программа тренировок и КБЖУ на 12 недель',
+ heroH1:'Узнай, <em>за сколько недель</em> ты <u>уберёшь живот</u> или <u>наберёшь мышцы</u>. И почему ты тренируешься, а тело <em>не меняется</em>?',
+ heroLead:'Пройди тест за 2 минуты и забери персональную программу тренировок и КБЖУ на 12 недель. Если подходишь — разберу её с тобой лично на созвоне. <b>Бесплатно.</b>',
+ proof:'Мои ученики: <b>+7 кг мышц</b>, <b>−14 кг</b>, сушка без потери мышц', resCap:'Результаты моих учеников →',
+ sk1:'диеты',sk2:'YouTube',sk3:'советы из зала',sk4:'кардио',sk5:'СИСТЕМА',sk6:'ты сейчас',sk7:'ты через 12 нед.',sk8:'план на 12 недель',
+ meH:'Тиберий', meP:'Был худым новичком без понимания, что есть и как тренироваться. 7 лет искал систему, которая работает. Теперь веду учеников онлайн 1:1.', me1:'<em>7</em> лет в зале', me2:'<em>1:1</em> наставничество', me3:'<em>2</em> своих приложения', legal:'Твои данные вижу только я и использую лишь для связи по тренировкам.',
  heroCta:'Собрать мой план', heroNote:'План сразу на экране',
  tick1:'Программа на 12 недель: упражнения, подходы, повторы, отдых',
  tick2:'Калории, белки, жиры, углеводы — с раскладкой по приёмам пищи',
  tick3:'Прогноз: где ты будешь через 12 недель',
  chip1:'твоя норма', chip2:'жим лёжа · пн',
- s1b:'Анкета', s1s:'2 минуты, 14 вопросов', s2b:'Твой план', s2s:'тренировки + КБЖУ сразу на экране', s3b:'Разбор плана со мной', s3s:'бесплатный созвон, если захочешь',
+ s1b:'Пройди тест', s1s:'2 минуты', s2b:'Получи план на 12 недель', s2s:'сразу после теста', s3b:'Разбор плана со мной', s3s:'бесплатно, если подходишь',
  qEyebrow:'Анкета', qH2:'Собери свой план',
  pEyebrow:'Результаты клиентов', pH2:'Система работает. Вот доказательства', before:'До', after:'После',
  r1b:'+7 кг мышц', r1s:'Себастиан · 8 месяцев · 76 → 83 кг', r2b:'Сушка без потери мышц', r2s:'Ваня · 2,5 месяца', r3b:'−14 кг и рельеф', r3s:'Виталик · 94 → 80 кг',
@@ -465,16 +541,18 @@ ru:{
 },
 uk:{
  by:'by Тиберій', navCta:'Отримати план',
- heroEyebrow:'Безкоштовно · 2 хвилини',
- heroH1:'Програма тренувань і&nbsp;КБЖВ <span class="out">під тебе</span>',
- heroLead:'Дай відповідь на коротку анкету — і система збере план під твоє тіло, ціль, графік та інвентар. Не шаблон з інтернету.',
- proof:'Клієнти: <b>+7 кг м’язів</b> · <b>−14 кг</b> · сушка без втрати м’язів',
+ heroEyebrow:'Безкоштовна програма тренувань і КБЖВ на 12 тижнів',
+ heroH1:'Дізнайся, <em>за скільки тижнів</em> ти <u>прибереш живіт</u> або <u>набереш м’язи</u>. І чому ти тренуєшся, а тіло <em>не змінюється</em>?',
+ heroLead:'Пройди тест за 2 хвилини і забирай персональну програму тренувань і КБЖВ на 12 тижнів. Якщо підходиш — розберу її з тобою особисто на дзвінку. <b>Безкоштовно.</b>',
+ proof:'Мої учні: <b>+7 кг м’язів</b>, <b>−14 кг</b>, сушка без втрати м’язів', resCap:'Результати моїх учнів →',
+ sk1:'дієти',sk2:'YouTube',sk3:'поради із залу',sk4:'кардіо',sk5:'СИСТЕМА',sk6:'ти зараз',sk7:'ти через 12 тиж.',sk8:'план на 12 тижнів',
+ meH:'Тиберій', meP:'Був худим новачком без розуміння, що їсти і як тренуватися. 7 років шукав систему, яка працює. Тепер веду учнів онлайн 1:1.', me1:'<em>7</em> років у залі', me2:'<em>1:1</em> наставництво', me3:'<em>2</em> власні застосунки', legal:'Твої дані бачу лише я і використовую тільки для зв’язку щодо тренувань.',
  heroCta:'Зібрати мій план', heroNote:'План одразу на екрані',
  tick1:'Програма на 12 тижнів: вправи, підходи, повтори, відпочинок',
  tick2:'Калорії, білки, жири, вуглеводи — з розкладкою по прийомах їжі',
  tick3:'Прогноз: де ти будеш через 12 тижнів',
  chip1:'твоя норма', chip2:'жим лежачи · пн',
- s1b:'Анкета', s1s:'2 хвилини, 14 питань', s2b:'Твій план', s2s:'тренування + КБЖВ одразу на екрані', s3b:'Розбір плану зі мною', s3s:'безкоштовний дзвінок, якщо захочеш',
+ s1b:'Пройди тест', s1s:'2 хвилини', s2b:'Отримай план на 12 тижнів', s2s:'одразу після тесту', s3b:'Розбір плану зі мною', s3s:'безкоштовно, якщо підходиш',
  qEyebrow:'Анкета', qH2:'Збери свій план',
  pEyebrow:'Результати клієнтів', pH2:'Система працює. Ось докази', before:'До', after:'Після',
  r1b:'+7 кг м’язів', r1s:'Себастіан · 8 місяців · 76 → 83 кг', r2b:'Сушка без втрати м’язів', r2s:'Ваня · 2,5 місяця', r3b:'−14 кг і рельєф', r3s:'Віталік · 94 → 80 кг',
@@ -599,6 +677,7 @@ var LOWER={squat:1,legpress:1,hinge:1,thrust:1,lunge:1,legcurl:1,legext:1,abduct
    АНКЕТА
    ========================================================= */
 var LANG='ru', A={}, step=0, hist=[];
+var IMG=(document.documentElement.dataset.img||'img/');
 try{ LANG=localStorage.getItem('sc_lang')||(/^uk/.test(navigator.language)?'uk':'ru'); }catch(e){}
 function L(){return T[LANG]}
 function t(k){return L()[k]}
@@ -873,7 +952,7 @@ function showResult(){
    warmHTML(r,pr)+
    '<p class="disc">'+esc(S.disc)+'</p></div>';
 
-  var res=$('result'); res.innerHTML=html; document.body.classList.add('has-res');
+  var res=$('result'); res.innerHTML=html; document.body.classList.add('has-res'); setSteps(2);
   $('bPdf').onclick=function(){track('plan_pdf');window.print()};
   $('bAgain').onclick=function(){restart()};
   bindWarm();
@@ -897,7 +976,7 @@ function chart(ws){
   s+='<circle cx="'+x(0)+'" cy="'+y(ws[0])+'" r="5" fill="#fff" stroke="#0a0a0a" stroke-width="2.5"/><circle cx="'+x(12)+'" cy="'+y(ws[12])+'" r="6" fill="#0a0a0a"/>';
   return s+'</svg>';
 }
-function restart(){A={name:A.name};BK={step:'block',hist:[],ans:{}};step=0;hist=[];document.body.classList.remove('has-res');$('result').innerHTML='';try{localStorage.removeItem('sc_done')}catch(e){}render();location.hash='';document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
+function restart(){setSteps(1);A={name:A.name};BK={step:'block',hist:[],ans:{}};step=0;hist=[];document.body.classList.remove('has-res');$('result').innerHTML='';try{localStorage.removeItem('sc_done')}catch(e){}render();location.hash='';document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
 
 /* =========================================================
    ЯЗЫК / UI
@@ -906,6 +985,7 @@ function applyLang(){
   document.documentElement.lang=LANG==='uk'?'uk':'ru';
   [].forEach.call(document.querySelectorAll('[data-i]'),function(el){var v=t(el.dataset.i);if(v!=null)el.innerHTML=v});
   [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG)});
+  if(window.drawStrip)drawStrip();
   if(document.body.classList.contains('has-res'))showResultSilent(); else render();
 }
 function showResultSilent(){var y=scrollY;showResult();window.scrollTo(0,y)}
@@ -915,7 +995,6 @@ function showResultSilent(){var y=scrollY;showResult();window.scrollTo(0,y)}
    ПРОГРЕВ НА СОЗВОН + АНКЕТА + CALENDLY
    (вопросы и ответы для Calendly — как на tiberiy.online)
    ========================================================= */
-var IMG = (document.documentElement.dataset.img||'img/');
 var W={
 ru:{
  ctaTop:'Разобрать план со мной', ctaSticky:'Записаться на бесплатный созвон',
@@ -1057,7 +1136,7 @@ function renderBook(){
       if(n.length<2){$('bkErr').textContent=w.errName;$('bkName').focus();return}
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){$('bkErr').textContent=w.errEmail;$('bkEmail').focus();return}
       BK.ans.name=n;BK.ans.email=m;BK.ans.insta=String(ig||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[\/?#].*$/,'').replace(/^@+/,'').replace(/\s+/g,'');
-      track('book_contact');sendBooking();bkGo('cal');loadCalendly()};
+      track('book_contact');sendBooking();setSteps(3);bkGo('cal');loadCalendly()};
     go.onclick=sub;['bkName','bkEmail','bkIg'].forEach(function(id){onEnter(id,sub)});
   }
   var gd=$('bkGuides'); if(gd) gd.onclick=function(){track('guides_bot')};
@@ -1106,6 +1185,14 @@ function sendBooking(){
 // мобильная кнопка записи: видна, пока смотришь план, прячется у формы записи
 addEventListener('scroll',function(){var s2=$('sticky2'),b=$('book');if(!s2)return;if(!b||!document.body.classList.contains('has-res')){s2.classList.remove('show');return}
   var res=$('result').getBoundingClientRect(),br=b.getBoundingClientRect();s2.classList.toggle('show',res.top<innerHeight*.3&&br.top>innerHeight*.9&&BK.step!=='done')},{passive:true});
+
+
+/* стрічка результатов + шаги 1-2-3 */
+(function(){
+  var C={ru:[['sebastian','+7 КГ МЫШЦ','за 8 месяцев'],['vitalik','−14 КГ','и первый пресс'],['vanya','СУШКА','без потери мышц · 2,5 мес']],uk:[['sebastian','+7 КГ М’ЯЗІВ','за 8 місяців'],['vitalik','−14 КГ','і перший прес'],['vanya','СУШКА','без втрати м’язів · 2,5 міс']]};
+  window.drawStrip=function(){var el=$('strip');if(!el)return;var h=C[LANG].map(function(c){return '<div class="rc"><div class="pair"><img src="'+IMG+c[0]+'-before.webp" alt="" loading="lazy"><img src="'+IMG+c[0]+'-after.webp" alt="" loading="lazy"></div><div class="lbl"><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></div></div>'}).join('');el.innerHTML=h+h+h+h};
+})();
+function setSteps(n){[1,2,3].forEach(function(i){var e=$('qs'+i);if(e)e.className='qs'+(i<n?' done':i===n?' on':'')})}
 
 // восстановление готового плана при повторном визите
 (function(){
