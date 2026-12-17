@@ -143,7 +143,23 @@ def ga_section():
 # ---------- Clarity ----------
 def clarity_section():
     url = "https://www.clarity.ms/export-data/api/v1/project-live-insights?numOfDays=3"
-    data = http_json(url, headers={"Authorization": "Bearer " + os.environ["CLARITY_TOKEN"].strip()})
+    import time
+    import requests
+    hdr = {"Authorization": "Bearer " + os.environ["CLARITY_TOKEN"].strip(),
+           "Accept": "application/json", "User-Agent": "weekly-report/1.0"}
+    data, last = None, None
+    for attempt in range(3):
+        try:
+            r = requests.get(url, headers=hdr, timeout=(15, 150))
+            if r.status_code >= 400:
+                raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+            data = r.json()
+            break
+        except requests.exceptions.RequestException as e:
+            last = e
+            time.sleep(20)
+    if data is None:
+        raise RuntimeError(f"Clarity не відповів: {last}")
     by = {x["metricName"]: x.get("information", []) for x in data}
 
     def first(name):
