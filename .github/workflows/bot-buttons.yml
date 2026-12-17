@@ -1,0 +1,31 @@
+name: Bot buttons
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # check the bot every 5 minutes
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bot-buttons
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet google-auth requests
+      - run: python bot_poll.py
+        working-directory: .github/scripts
+        env:
+          GA_KEY_JSON: ${{ secrets.GA_KEY_JSON }}
+          CLARITY_TOKEN: ${{ secrets.CLARITY_TOKEN }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
