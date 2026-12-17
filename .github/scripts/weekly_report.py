@@ -205,6 +205,8 @@ def main():
         print(text)
     else:
         send(text)
+    for x in errors:
+        print("ERROR:", x[:300])
     if len(errors) == 2:
         sys.exit(1)
 
