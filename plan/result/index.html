@@ -614,7 +614,7 @@ body.svopen{overflow:hidden}
    ========================================================= */
 var CFG = {
   // URL веб-приложения Google Apps Script (см. apps-script.gs). Пусто = лиды никуда не отправляются.
-  LEAD_URL: '',
+  LEAD_URL: 'https://script.google.com/macros/s/AKfycbzajyVqnMN6ZHVZ7NnabHV9moN6KVU0gbKFT6umhn-u1ZDfMqCTbs1ntm7u9sJiwm2p/exec',
   CALENDLY: 'https://calendly.com/tiberiydoit/new-meeting',
   TELEGRAM: 'https://t.me/tiberiyguide_bot'
 };
@@ -874,7 +874,20 @@ function t(k){return L()[k]}
 function fmt(s,o){return String(s).replace(/\{(\w+)\}/g,function(_,k){return o[k]!=null?o[k]:''})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function $(id){return document.getElementById(id)}
-function track(ev,p){try{window.dataLayer.push(Object.assign({event:ev},p||{}));if(window.clarity)clarity('event',ev)}catch(e){}}
+function track(ev,p){try{window.dataLayer.push(Object.assign({event:ev},p||{}));if(window.clarity)clarity('event',ev)}catch(e){}
+  if(FUNNEL_EV.indexOf(ev)>-1)post({type:'event',ev:ev,value:(p&&p.value)||'',lang:LANG})}
+// воронка для таблиці й бота: анонімний id відвідувача + звідки прийшов
+var FUNNEL_EV=['visit','quiz_start','plan_book_click','book_ready','booking_time_selected','booking_scheduled'];
+var VID=(function(){try{var v=localStorage.getItem('sc_vid');if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('sc_vid',v)}return v}catch(e){return 'x'+Math.random().toString(36).slice(2,10)}})();
+var SRC=(function(){try{var q=new URLSearchParams(location.search),s=q.get('utm_source')||'';
+  if(!s&&document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname)s=/instagram/.test(h)?'instagram':/facebook|fb\./.test(h)?'facebook':/t\.me|telegram/.test(h)?'telegram':/tiktok/.test(h)?'tiktok':/google/.test(h)?'google':h}
+  if(!s&&/Instagram/i.test(navigator.userAgent))s='instagram';
+  var old=localStorage.getItem('sc_src');if(old)return old;if(s)localStorage.setItem('sc_src',s);return s}catch(e){return ''}})();
+function post(o){if(!CFG.LEAD_URL)return;o.vid=VID;o.src=SRC;
+  try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
+function lab(k,v){var q=null;Q.forEach(function(x){if(x.k===k)q=x});if(!q||!q.opts)return v||'';
+  var one=function(c){var o=q.opts.filter(function(x){return x[0]===c})[0];return o?(T.uk[o[1]]||c):c};
+  return [].concat(v||[]).map(one).join(', ')}
 
 // q: k, type (one|multi|body|text|target|contact), opts:[value,labelKey,hintKey,icon]
 var Q=[
@@ -1068,6 +1081,7 @@ function buildProgram(a){
    ФИНАЛ: загрузка -> результат
    ========================================================= */
 function finish(){
+  if(window.__fin)return; window.__fin=1; // захист від подвійного тапу
   A.days='3'; A.time={vbusy:'45',unst:'45',busy:'60',free:'75'}[A.busy]||'60';
   $('qbar').style.width='100%';$('qback').disabled=true;$('qcnt').textContent='';
   var C=2*Math.PI*52;
@@ -1079,7 +1093,7 @@ function finish(){
     for(var i=0;i<li.length;i++)li[i].classList.toggle('on',p>=(i+1)/(li.length+.3));
     if(p<1)requestAnimationFrame(tick);else setTimeout(goResult,350)})(t0);
 }
-var BUILD='20261217132832';
+var BUILD='20261217144030';
 function vu(u){return u?u+(u.indexOf('?')>-1?'&':'?')+'v='+BUILD:u}
 var DS=document.documentElement.dataset, RES_URL=DS.res?vu(DS.res):'#result', HOME_URL=DS.home?vu(DS.home):'', CALL_URL=DS.call?vu(DS.call):'#call';
 // свіжа версія: браузери (особливо Instagram) показують збережену копію — перевіряємо й перезавантажуємо
@@ -1093,10 +1107,8 @@ function goResult(){try{localStorage.setItem('sc_answers',JSON.stringify(A));loc
 function openResult(){document.body.classList.add('resv');applyLang();if(!document.body.classList.contains('has-res'))showResult();window.scrollTo(0,0)}
 function sendLead(){
   try{localStorage.setItem('sc_answers',JSON.stringify(A))}catch(e){}
-  if(!CFG.LEAD_URL)return;
   var r=calc(A);
-  var payload={ts:new Date().toISOString(),lang:LANG,name:A.name,contact:A.contact,sex:A.sex,age:A.age,height:A.height,weight:A.weight,target:A.target||'',goal:A.goal,job:A.job,busy:A.busy,tried:(A.tried||[]).join(', '),stop:(A.stop||[]).join(', '),exp:A.exp,place:A.place,days:'3',time:A.time,pain:(A.pain||[]).join(', '),focus:(A.focus||[]).join(', '),sleep:A.sleep,meals:A.meals,kcal:r.kcal,protein:r.P,fat:r.F,carbs:r.C,page:location.href,ref:document.referrer};
-  try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true}).catch(function(){})}catch(e){}
+  post({type:'lead',lang:LANG.toUpperCase(),name:A.name,contact:A.contact,sex:lab('sex',A.sex),age:A.age,height:A.height,weight:A.weight,target:A.target||'',goal:lab('goal',A.goal),job:lab('job',A.job),busy:lab('busy',A.busy),tried:lab('tried',A.tried),stop:lab('stop',A.stop),exp:lab('exp',A.exp),place:lab('place',A.place),pain:lab('pain',A.pain),sleep:lab('sleep',A.sleep),kcal:r.kcal,protein:r.P});
 }
 
 function showResult(){
@@ -1484,8 +1496,9 @@ addEventListener('message',function(e){
 });
 function calToButton(){var hn=$('calHint');if(!hn||hn.hidden)return;var r=hn.getBoundingClientRect();window.scrollTo({top:Math.max(0,r.bottom+scrollY-innerHeight+(innerWidth<700?110:40)),behavior:'smooth'})}
 function sendBooking(){
-  if(!CFG.LEAD_URL)return;
   var a=BK.ans;
+  post({type:'booking',name:a.name,insta:a.insta||'',email:a.email||'',ready:a.ready==='no'?'ні':'так',goal:lab('goal',A.goal),busy:lab('busy',A.busy),exp:lab('exp',A.exp),tried:lab('tried',A.tried),stop:lab('stop',A.stop),lang:LANG.toUpperCase()});
+  return;
   try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ts:new Date().toISOString(),type:'booking',name:a.name,contact:(a.insta?'@'+a.insta+' · ':'')+a.email,goal:A.goal,ready:BK.ans.ready,busy:A.busy,stop:(A.stop||[]).join(', '),tried:(A.tried||[]).join(', '),block:a.block,exp:a.exp,ready:a.ready,lang:LANG,page:location.href}),keepalive:true}).catch(function(){})}catch(e){}
 }
 // мобильная кнопка записи: видна, пока смотришь план, прячется у формы записи
@@ -1544,6 +1557,9 @@ function setSteps(n){[1,2,3].forEach(function(i){var e=$('qs'+i);if(e)e.classNam
     $('redo').onclick=function(){try{localStorage.removeItem('sc_done');localStorage.removeItem('sc_answers')}catch(e){}location.reload()};}
 
 })();
+
+// один «візит» за сесію браузера
+try{if(!sessionStorage.getItem('sc_vis')){sessionStorage.setItem('sc_vis','1');track('visit')}}catch(e){}
 </script>
 </body>
 </html>
