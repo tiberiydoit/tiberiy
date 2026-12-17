@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ru" data-img="../img/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Персональный план тренировок и КБЖУ — Sculpt Club by Тиберий</title>
+<meta name="claude:search" content="Одностраничный лид-магнит фитнес-тренера: короткая анкета по одному вопросу на экран, после которой человек получает персональную программу тренировок на 12 недель и норму калорий и БЖУ. Чёрно-белый минималистичный дизайн с переключателем RU/UA. Похоже на онбординг-квиз фитнес-приложения или калькулятор КБЖУ.">
+<meta name="description" content="Бесплатно за 2 минуты: персональная программа тренировок и норма КБЖУ под твоё тело, цель, график и инвентарь.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Персональный план тренировок и КБЖУ — бесплатно за 2 минуты">
+<meta property="og:description" content="Ответь на короткую анкету — и получи программу тренировок и норму калорий и БЖУ под себя.">
+<meta property="og:image" content="https://tiberiy.online/img/cta.webp">
+<link rel="canonical" href="https://tiberiy.online/plan/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- Google Tag Manager (тот же контейнер, что на tiberiy.online) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVBGMLRN"></script>
+<script>window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
+<!-- Microsoft Clarity -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu7v4zmphs");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff; --ink:#0a0a0a; --ink-2:#1c1c1c; --muted:#505050; --muted-2:#8a8a8a;
+  --line:#e7e7e5; --soft:#f4f4f2; --soft-2:#ececea; --ok:#1db954;
+  --r:22px; --r-sm:14px; --pad:clamp(18px,5vw,64px); --max:1180px;
+  --h:'Unbounded',system-ui,sans-serif; --b:'Inter',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--b);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.dark{background:var(--ink);color:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor}
+.dark .eyebrow{color:var(--muted-2)}
+.h1,.h2,.h3{font-family:var(--h);font-weight:600;letter-spacing:-.02em;line-height:1.08}
+.h1{font-size:clamp(34px,6vw,76px);font-weight:700;letter-spacing:-.03em}
+.h2{font-size:clamp(26px,4vw,48px)}
+.h3{font-size:clamp(18px,1.8vw,22px);line-height:1.2}
+.dark .h1,.dark .h2{font-weight:700;letter-spacing:-.03em}
+.lead{font-size:clamp(16px,1.5vw,19px);color:#444;max-width:560px}
+.dark .lead{color:#b5b5b5}
+.out{background:var(--ink);color:#fff;border-radius:999px;padding:.04em .38em .1em;margin-top:.12em;display:inline-block;box-shadow:inset 0 2px 4px rgba(255,255,255,.25),inset 0 -6px 14px rgba(120,170,205,.35)}
+.dark .out{background:#fff;color:var(--ink);box-shadow:inset 0 -6px 14px rgba(120,170,205,.45),inset 0 2px 4px rgba(255,255,255,.9)}
+
+/* buttons — как на основном сайте */
+.btn{--bh:60px;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:var(--bh);padding:0 30px;border-radius:999px;font-weight:600;font-size:16px;letter-spacing:-.01em;background:var(--ink);color:#fff;border:1.5px solid var(--ink);transition:background .25s,color .25s,transform .25s var(--ease);white-space:nowrap}
+.btn .arr{display:grid;place-items:center;width:30px;height:30px;margin-right:-14px;border-radius:50%;background:#fff;color:var(--ink);transition:transform .3s var(--ease),background .25s,color .25s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn:hover .arr{background:var(--ink);color:#fff;transform:translateX(3px)}
+.btn:active{transform:scale(.97)}
+.dark .btn,.btn.inv{background:#fff;color:var(--ink);border-color:#fff}
+.dark .btn .arr,.btn.inv .arr{background:var(--ink);color:#fff}
+.dark .btn:hover,.btn.inv:hover{background:transparent;color:#fff}
+.dark .btn:hover .arr,.btn.inv:hover .arr{background:#fff;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.cta-note{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.dark .cta-note{color:var(--muted-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(29,185,84,.18);flex:none;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(29,185,84,.5)}70%{box-shadow:0 0 0 8px rgba(29,185,84,0)}100%{box-shadow:0 0 0 0 rgba(29,185,84,0)}}
+
+/* один экран */
+.app{min-height:100svh;display:flex;flex-direction:column;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.app::before{content:"";position:absolute;right:-15%;top:-25%;width:80vw;height:80vw;max-width:1000px;max-height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,170,205,.2),transparent 70%);pointer-events:none}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--max);width:100%;margin:0 auto;padding:14px var(--pad)}
+.logo{font-family:'Michroma',var(--h);font-size:14px;letter-spacing:.14em;text-transform:uppercase;line-height:1.1;display:inline-flex;flex-direction:column}
+.logo small{font-family:var(--b);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;color:#8a8a8a;margin-top:3px}
+.lang{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:600}
+.lang button{padding:7px 12px;border-radius:999px;color:#9a9a9a;transition:.2s}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.stage{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,4vw,64px);align-items:center;max-width:var(--max);width:100%;margin:0 auto;padding:8px var(--pad) 24px}
+.coach{position:absolute;left:43%;bottom:0;height:min(94%,780px);width:auto;max-width:none;opacity:.6;-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent);pointer-events:none;z-index:-1}
+.intro{max-width:540px}
+.opt{min-width:0}.opt>span:nth-child(2){min-width:0}
+.intro{position:relative}
+.intro .h1{font-size:clamp(28px,4.6vw,62px);margin:16px 0 18px}
+.intro .lead{color:#c4c4c4}
+.ticks{list-style:none;display:grid;gap:9px;margin-top:22px;font-size:15px;color:#d4d4d4}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#fff;color:var(--ink);margin-top:1px}
+.proof{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:14px;color:#b5b5b5}
+.proof b{color:#fff;font-weight:600}
+.thumbs{display:flex;flex:none}
+.thumbs img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--ink);margin-left:-10px}
+.thumbs img:first-child{margin-left:0}
+/* quiz card */
+.qsec{padding:clamp(40px,7vw,90px) 0 clamp(60px,9vw,110px);scroll-margin-top:60px}
+.qsec .sec-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:32px}
+.card{width:100%;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 80px -40px rgba(10,10,10,.35);overflow:hidden}
+.qtop{display:flex;align-items:center;gap:12px;padding:18px 22px 0}
+.qback{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;transition:background .2s}
+.qback:hover{background:var(--soft-2)}
+.qback[disabled]{opacity:0;pointer-events:none}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:6px;transition:width .4s var(--ease)}
+.qcnt{font-size:12px;font-weight:600;color:var(--muted-2);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.qbody{padding:20px 24px 24px}
+.scr{animation:in .45s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.qbody h3{font-family:var(--h);font-weight:600;font-size:clamp(21px,3.4vw,28px);line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+.qhint{font-size:14px;color:var(--muted);margin-bottom:16px}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:11px 14px;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.opt:hover{border-color:var(--ink);transform:translateY(-1px)}
+.opt .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+.opt b{display:block;font-weight:600;font-size:16px;line-height:1.25}
+.opt span.t{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.opt .ck{margin-left:auto;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;color:transparent;transition:.2s}
+.opt.multi .ck{border-radius:8px}
+.opt.on{border-color:var(--ink);background:var(--soft)}
+.opt.on .ck{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.tile{flex-direction:column;align-items:flex-start;gap:10px}
+.opt.tile .ck{position:absolute;right:14px;top:14px}
+.opt.tile{position:relative}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.inp{width:100%;font-size:18px;font-weight:500;padding:17px 18px;border:1.5px solid var(--line);border-radius:16px;background:#fff;outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--ink)}
+.inp-u{position:relative}
+.inp-u em{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted-2);font-size:15px;pointer-events:none}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.err{color:#d9342b;font-size:14px;min-height:20px;margin:4px 0 6px}
+.qnext{margin-top:12px}
+.privacy{font-size:12.5px;color:var(--muted-2);text-align:center;margin-top:14px}
+.fact{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:11px 14px;border-radius:16px;background:var(--soft);font-size:14px;color:var(--muted)}
+.fact b{color:var(--ink)}
+/* loader */
+.load{text-align:center;padding:10px 0}
+.ring{width:120px;height:120px;margin:0 auto 22px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--h);font-size:24px;font-weight:700}
+.lsteps{list-style:none;display:grid;gap:10px;max-width:340px;margin:20px auto 0;text-align:left;font-size:15px}
+.lsteps li{display:flex;gap:10px;align-items:center;color:var(--muted-2);transition:color .3s}
+.lsteps li i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;flex:none;transition:.3s}
+.lsteps li.on{color:var(--ink)}
+.lsteps li.on i{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* result */
+.res{display:none;padding:clamp(40px,6vw,72px) 0 60px;background:var(--soft)}
+body.has-res .res{display:block}
+.res-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+.res-head .h2{margin-top:14px}
+.res-actions{display:flex;flex-wrap:wrap;gap:10px}
+.res-actions .btn{--bh:48px;font-size:14px;padding:0 20px}
+.blk{background:#fff;border-radius:var(--r);padding:clamp(20px,3vw,32px);margin-bottom:16px;border:1px solid var(--line)}
+.blk-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.blk-h small{font-size:13px;color:var(--muted)}
+.summary{display:flex;flex-wrap:wrap;gap:8px}
+.summary span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--soft)}
+.kpi{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px}
+.k{border-radius:18px;padding:18px;background:var(--soft)}
+.k.main{background:var(--ink);color:#fff}
+.k small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.k.main small{color:#9a9a9a}
+.k b{display:block;font-family:var(--h);font-weight:700;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1;margin-top:8px}
+.k em{font-style:normal;font-size:14px;color:var(--muted)}
+.k.main em{color:#b5b5b5}
+.k .pct{font-size:13px;color:var(--muted);margin-top:4px}
+.split{display:flex;height:12px;border-radius:12px;overflow:hidden;margin:18px 0 8px;gap:3px}
+.split i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:block}
+.c-p{background:#0a0a0a}.c-f{background:#8fb3cb}.c-c{background:#d4d4d0}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.mini{border:1px solid var(--line);border-radius:16px;padding:14px}
+.mini small{display:block;font-size:12px;color:var(--muted)}
+.mini b{font-family:var(--h);font-size:18px;font-weight:600}
+.meals{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.meals th,.meals td{padding:11px 8px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.meals th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.meals th:first-child,.meals td:first-child{text-align:left}
+.meals tr:last-child td{border-bottom:0}
+.chart{width:100%;height:auto;margin-top:6px}
+.fc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:22px}
+.wd{border-radius:12px;padding:10px 4px;text-align:center;background:var(--soft);font-size:12px;color:var(--muted)}
+.wd b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.wd.on{background:var(--ink);color:#bbb}
+.wd.on b{color:#fff}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.day{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.day-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:var(--soft)}
+.day-h b{font-family:var(--h);font-weight:600;font-size:15px}
+.day-h small{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ex{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:baseline;padding:11px 16px;border-top:1px solid var(--line);font-size:15px}
+.ex i{font-style:normal;font-size:12px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.ex span small{display:block;font-size:12.5px;color:var(--muted)}
+.ex em{font-style:normal;font-weight:600;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ex.focus span::after{content:" ★";color:#5f8eac;font-size:12px}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ph{border-radius:18px;padding:18px;background:var(--soft)}
+.ph small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ph b{display:block;font-family:var(--h);font-weight:600;font-size:16px;margin:8px 0 6px}
+.ph p{font-size:14.5px;color:var(--muted)}
+.tips{list-style:none;display:grid;gap:10px}
+.tips li{display:flex;gap:12px;font-size:15.5px;color:var(--ink-2)}
+.tips li::before{content:"→";flex:none;font-weight:700}
+.upsell{border-radius:var(--r);padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;overflow:hidden;position:relative}
+.upsell .h2{margin:14px 0 14px}
+.upsell ul{list-style:none;display:grid;gap:8px;margin:18px 0 26px;font-size:15px;color:#cfcfcf}
+.upsell li::before{content:"+ ";font-weight:700;color:#fff}
+.upsell img{width:240px;-webkit-mask:linear-gradient(180deg,#000 75%,transparent);mask:linear-gradient(180deg,#000 75%,transparent);margin-bottom:calc(-1 * clamp(26px,4vw,48px))}
+.upsell .cta-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.disc{font-size:12.5px;color:var(--muted-2);margin-top:18px;max-width:800px}
+
+@media (max-width:900px){
+  .stage{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;padding-top:0}
+  .coach{left:auto;right:-60px;top:0;bottom:auto;height:300px;opacity:.35}
+  .intro{max-width:none}
+  .intro .lead,.ticks{display:none}
+  .intro .h1{margin:10px 0 12px}
+  .proof{margin-top:0}
+  .card{max-width:560px;margin:0 auto}
+  body.started .intro{display:none}
+  body.started .stage{align-content:start}
+  .kpi{grid-template-columns:1fr 1fr}.k.main{grid-column:1/-1}
+  .minis{grid-template-columns:1fr 1fr}
+  .phases,.fc-row{grid-template-columns:1fr}
+  .upsell{grid-template-columns:1fr}.upsell img{display:none}
+}
+@media (max-width:560px){
+  .topbar{padding:10px 16px}
+  .stage{padding:0 12px 14px}
+  .intro .h1{font-size:27px}
+  .proof{font-size:12.5px}
+  .thumbs img{width:32px;height:32px}
+  .card{border-radius:24px}
+  .qbody{padding:16px 16px 18px}
+  .qtop{padding:14px 14px 0}
+  .qbody h3{font-size:20px}
+  .opt{padding:9px 12px;border-radius:14px}
+  .opt .ic{width:36px;height:36px;font-size:19px}
+  .opt b{font-size:15px}.opt span.t{font-size:12.5px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opts.two .opt span.t,.opts.two .opt .ck{display:none}
+  .opts.two .opt{gap:10px;padding:9px 10px}
+  .opts.two .opt .ic{width:32px;height:32px;font-size:17px}
+  .inp{padding:14px 16px;font-size:17px}
+  .btn{--bh:54px}
+  .week{gap:4px}.wd{padding:8px 2px;font-size:11px}
+  .days{grid-template-columns:1fr}
+  .meals{font-size:13.5px}.meals th,.meals td{padding:9px 4px}
+}
+
+/* прогрев + запись */
+.btn.inv2{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.inv2 .arr{background:var(--ink);color:#fff}
+.warm{border-radius:var(--r);padding:clamp(24px,4vw,48px);margin-top:28px;position:relative;overflow:hidden}
+.warm .h2{margin:14px 0 14px;max-width:820px}
+.warm .lead{max-width:680px}
+.wsec{margin-top:clamp(32px,4vw,48px)}
+.wsec>h3{font-family:var(--h);font-weight:600;font-size:clamp(19px,2vw,24px);letter-spacing:-.02em;margin-bottom:16px}
+.risks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.risk{border-radius:18px;padding:18px;background:#1a1a1a;border:1px solid #2a2a2a}
+.risk b{display:block;font-family:var(--h);font-weight:600;font-size:16px;margin-bottom:8px;color:#fff}
+.risk p{font-size:14.5px;color:#b5b5b5}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vs>div{border-radius:18px;padding:20px}
+.vs .self{background:#1a1a1a;border:1px solid #2a2a2a}
+.vs .with{background:#fff;color:var(--ink)}
+.vs small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a}
+.vs ul{list-style:none;display:grid;gap:9px;margin-top:12px;font-size:15px}
+.vs .self li::before{content:"✕  ";color:#777}
+.vs .with li::before{content:"✓  ";font-weight:700}
+.vs .self li{color:#c4c4c4}
+.gets{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gets li{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px;background:#1a1a1a;border:1px solid #2a2a2a;font-size:15px;color:#d4d4d4}
+.gets li i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.gets li b{color:#fff}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.how>div{border-radius:18px;padding:18px;border:1px solid #2a2a2a}
+.how small{font-size:12px;font-weight:600;color:#8a8a8a;letter-spacing:.06em;text-transform:uppercase}
+.how b{display:block;font-family:var(--h);font-weight:600;font-size:16px;margin:8px 0 6px}
+.how p{font-size:14.5px;color:#b5b5b5}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ba-c{border-radius:18px;overflow:hidden;background:#1a1a1a}
+.ba-img{display:grid;grid-template-columns:1fr 1fr;gap:2px;position:relative}
+.ba-img img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.ba-img span{position:absolute;top:8px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.9);color:var(--ink);padding:3px 8px;border-radius:999px}
+.ba-img span:first-of-type{left:8px}.ba-img span:last-of-type{left:calc(50% + 8px)}
+.ba-t{padding:12px 14px 16px}
+.ba-t b{font-family:var(--h);font-weight:600;font-size:16px;display:block}
+.ba-t small{font-size:13px;color:#a0a0a0}
+.apps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.apps .ph2{display:flex;gap:10px}
+.apps .ph2 img{width:clamp(110px,14vw,160px);border-radius:22px;border:1px solid #2a2a2a}
+.apps p{color:#b5b5b5;font-size:15px;margin-top:8px}
+.book{background:#fff;color:var(--ink);border-radius:var(--r);padding:clamp(20px,3vw,36px);margin-top:clamp(32px,4vw,48px);scroll-margin-top:16px}
+.book-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.book-h small{font-size:13px;font-weight:600;color:var(--muted)}
+.book .bar{max-width:none;margin:10px 0 18px}
+.book h3{font-family:var(--h);font-weight:600;font-size:clamp(21px,3vw,28px);letter-spacing:-.02em;line-height:1.15;margin-bottom:8px}
+.book .qhint{margin-bottom:16px}
+.book .opts{max-width:640px}
+.book .opt{padding:13px 16px}
+.book .fld{max-width:520px}
+.book .lnk{background:none;border:0;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;padding:0}
+.calbox{min-height:640px;border-radius:16px;overflow:hidden;background:var(--soft);position:relative}
+.calbox .calendly-inline-widget{height:700px;position:relative;z-index:1}
+.calwait{position:absolute;inset:0;z-index:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px}
+.calwait i{display:block;width:34px;height:34px;margin:0 auto 10px;border-radius:50%;border:3px solid var(--soft-2);border-top-color:var(--ink);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.calalt{font-size:13.5px;color:var(--muted);margin-top:12px}
+.calalt a{text-decoration:underline}
+.done{padding:10px 0}
+.done .btn{margin-top:16px}
+.sticky2{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none}
+.sticky2 .btn{width:100%;box-shadow:0 14px 40px -12px rgba(0,0,0,.5)}
+@media (max-width:900px){
+  .risks,.how,.ba,.gets,.vs{grid-template-columns:minmax(0,1fr)}
+  .apps{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .sticky2.show{display:block}
+  .res-actions .btn{flex:1 1 auto}
+  .ba{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .ba-t{padding:8px 8px 10px}.ba-t b{font-size:13px}.ba-t small{display:none}
+  .ba-img span{display:none}
+}
+@media print{.warm,.book,.sticky2{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .app,.res-actions,.upsell .cta-row{display:none!important}
+  body,.res{background:#fff}
+  .res{display:block!important;padding:0}
+  .blk{break-inside:avoid;border:1px solid #ddd}
+  .day{break-inside:avoid}
+  .upsell{background:#fff!important;color:#000!important;border:1px solid #ddd}
+  .upsell ul{color:#333}
+}
+</style>
+</head>
+<body>
+
+<div class="app" id="top">
+  <header class="topbar">
+    <a href="https://tiberiy.online" class="logo">Sculpt Club<small data-i="by">by Тиберий</small></a>
+    <div class="lang" role="group" aria-label="Язык / Мова">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="uk" aria-pressed="false">UA</button>
+    </div>
+  </header>
+  <main class="stage">
+    <img class="coach" src="../img/cta.webp" alt="" width="604" height="1300" fetchpriority="high">
+    <div class="intro">
+      <span class="eyebrow" data-i="heroEyebrow">Бесплатно · 2 минуты</span>
+      <h1 class="h1" data-i="heroH1">Программа тренировок и&nbsp;КБЖУ <span class="out">под тебя</span></h1>
+      <p class="lead" data-i="heroLead">Ответь на короткую анкету — и система соберёт план под твоё тело, цель, график и инвентарь.</p>
+      <ul class="ticks">
+        <li data-i="tick1">Программа на 12 недель: упражнения, подходы, повторы, отдых</li>
+        <li data-i="tick2">Калории, белки, жиры, углеводы — с раскладкой по приёмам пищи</li>
+        <li data-i="tick3">Прогноз: где ты будешь через 12 недель</li>
+      </ul>
+      <div class="proof">
+        <span class="thumbs"><img src="../img/sebastian-after.webp" alt=""><img src="../img/vitalik-after.webp" alt=""><img src="../img/vanya-after.webp" alt=""></span>
+        <span data-i="proof">Клиенты: <b>+7 кг мышц</b> · <b>−14 кг</b> · сушка без потери мышц</span>
+      </div>
+    </div>
+    <div class="card" id="quiz">
+      <div class="qtop">
+        <button class="qback" id="qback" type="button" aria-label="Назад" disabled>←</button>
+        <div class="bar"><i id="qbar"></i></div>
+        <span class="qcnt" id="qcnt"></span>
+      </div>
+      <div class="qbody" id="qbody"></div>
+    </div>
+  </main>
+</div>
+
+<section class="res" id="result" aria-live="polite"></section>
+<div class="sticky2" id="sticky2"><a href="#book" class="btn" data-tobook><span data-w="ctaSticky">Записаться на бесплатный созвон</span><span class="arr">→</span></a></div>
+
+<script>
+/* =========================================================
+   НАСТРОЙКИ
+   ========================================================= */
+var CFG = {
+  // URL веб-приложения Google Apps Script (см. apps-script.gs). Пусто = лиды никуда не отправляются.
+  LEAD_URL: '',
+  CALENDLY: 'https://calendly.com/tiberiydoit/new-meeting',
+  TELEGRAM: 'https://t.me/tiberiyguide_bot'
+};
+
+/* =========================================================
+   ТЕКСТЫ RU / UA
+   ========================================================= */
+var T = {
+ru:{
+ by:'by Тиберий', navCta:'Получить план',
+ heroEyebrow:'Бесплатно · 2 минуты',
+ heroH1:'Программа тренировок и&nbsp;КБЖУ <span class="out">под тебя</span>',
+ heroLead:'Ответь на короткую анкету — и система соберёт план под твоё тело, цель, график и инвентарь. Не шаблон из интернета.',
+ proof:'Клиенты: <b>+7 кг мышц</b> · <b>−14 кг</b> · сушка без потери мышц',
+ heroCta:'Собрать мой план', heroNote:'План сразу на экране',
+ tick1:'Программа на 12 недель: упражнения, подходы, повторы, отдых',
+ tick2:'Калории, белки, жиры, углеводы — с раскладкой по приёмам пищи',
+ tick3:'Прогноз: где ты будешь через 12 недель',
+ chip1:'твоя норма', chip2:'жим лёжа · пн',
+ s1b:'Анкета', s1s:'2 минуты, 14 вопросов', s2b:'Твой план', s2s:'тренировки + КБЖУ сразу на экране', s3b:'Разбор плана со мной', s3s:'бесплатный созвон, если захочешь',
+ qEyebrow:'Анкета', qH2:'Собери свой план',
+ pEyebrow:'Результаты клиентов', pH2:'Система работает. Вот доказательства', before:'До', after:'После',
+ r1b:'+7 кг мышц', r1s:'Себастиан · 8 месяцев · 76 → 83 кг', r2b:'Сушка без потери мышц', r2s:'Ваня · 2,5 месяца', r3b:'−14 кг и рельеф', r3s:'Виталик · 94 → 80 кг',
+ aEyebrow:'Кто собирал эту систему', aH2:'Тиберий',
+ aP1:'На фото — я в начале пути. Худой, без понимания, что есть и как тренироваться. Программы из интернета, советы из зала, ролики с YouTube.',
+ aP2:'7 лет я искал систему, которая реально работает. Логика этой анкеты — та же, по которой я собираю планы ученикам на наставничестве.',
+ st1:'7 лет опыта', st2:'Наставничество 1:1', st3:'Свои приложения: Diary + Nutrition',
+ fEyebrow:'2 минуты', fH2:'Хватит собирать советы из интернета. Забери план под себя', fLead:'Плохая форма — это не генетика. Это отсутствие системы.',
+ foot:'План носит ознакомительный характер и не заменяет консультацию врача.',
+ // quiz
+ next:'Дальше', start:'Поехали', back:'Назад', multiHint:'Можно выбрать несколько', getPlan:'Показать мой план',
+ qName:'Как тебя зовут?', qNameHint:'Чтобы план был именно твоим', phName:'Имя', errName:'Напиши, как к тебе обращаться',
+ qSex:'{n}, твой пол?', qSexHint:'От этого зависит расчёт калорий и акценты в тренировках', male:'Мужчина', female:'Женщина',
+ qGoal:'Какая главная цель?', gLose:'Сжечь жир', gLoseT:'Убрать живот и бока, стать суше', gGain:'Набрать мышцы', gGainT:'Стать больше и сильнее', gRecomp:'Рекомпозиция', gRecompT:'Минус жир и плюс мышцы одновременно', gTone:'Тонус и здоровье', gToneT:'Держать форму и энергию',
+ qBody:'Твои параметры', qBodyHint:'Нужны для точного расчёта калорий', age:'Возраст', height:'Рост', weight:'Вес', yrs:'лет', cm:'см', kg:'кг', errBody:'Проверь цифры: возраст 14–80, рост 130–220 см, вес 35–250 кг',
+ qTarget:'Какой вес хочешь?', qTargetHint:'Можно пропустить — тогда посчитаю прогноз сам', target:'Желаемый вес', skip:'Пропустить', errTarget:'Укажи вес от 35 до 250 кг или пропусти',
+ qJob:'Какая у тебя активность в течение дня?', qJobHint:'Без учёта тренировок', jSit:'Сидячая', jSitT:'Офис, IT, за рулём · до 5 000 шагов', jMix:'Смешанная', jMixT:'Иногда хожу пешком · 5–8 тыс. шагов', jAct:'Активная', jActT:'Много на ногах · 8–12 тыс. шагов', jPhys:'Физический труд', jPhysT:'Стройка, склад, курьер',
+ qExp:'Какой у тебя опыт тренировок?', eNew:'Новичок', eNewT:'Не тренируюсь или меньше 6 месяцев', eMid:'Средний', eMidT:'6 месяцев – 2 года регулярно', eAdv:'Опытный', eAdvT:'Больше 2 лет, знаю технику',
+ qPlace:'Где будешь тренироваться?', pGym:'В зале', pGymT:'Тренажёры, штанга, гантели', pDb:'Дома с гантелями', pDbT:'Гантели, резинки, скамья или стул', pBw:'Дома без инвентаря', pBwT:'Только вес тела',
+ qDays:'Сколько тренировок в неделю реально потянешь?', qDaysHint:'Честно. Лучше 3 стабильно, чем 5 и слиться', d2:'2 раза', d2t:'Минимум для результата', d3:'3 раза', d3t:'Оптимально для большинства', d4:'4 раза', d4t:'Быстрее прогресс', d5:'5 раз', d5t:'Максимум, если есть время',
+ qTime:'Сколько времени на одну тренировку?', t45:'До 45 минут', t60:'Около часа', t75:'75+ минут',
+ qPain:'Есть боли или травмы?', qPainHint:'Уберу опасные упражнения и поставлю замены', pBack:'Спина / поясница', pKnee:'Колени', pShoulder:'Плечи', pNone:'Ничего не болит',
+ qFocus:'Какие зоны хочешь подтянуть в первую очередь?', qFocusHint:'Добавлю для них отдельные упражнения', fChest:'Грудь', fBack:'Спина', fShoulders:'Плечи', fArms:'Руки', fGlutes:'Ягодицы', fLegs:'Ноги', fAbs:'Пресс и талия', fNone:'Без акцентов',
+ qSleep:'Сколько ты обычно спишь?', sl1:'Меньше 6 часов', sl2:'6–7 часов', sl3:'7–8 часов', sl4:'Больше 8 часов',
+ qMeals:'Сколько раз в день удобно есть?', qMealsHint:'Разложу КБЖУ по приёмам пищи', m3:'3 раза', m4:'4 раза', m5:'5 раз',
+ qContact:'Последний шаг. Куда отправить план?', qContactHint:'Твой план появится сразу на экране. Контакт нужен, чтобы я мог ответить на вопросы и при желании разобрать план с тобой лично.', contact:'Instagram или Telegram', phContact:'@nickname', errContact:'Оставь ник в Instagram или Telegram', privacy:'Твои данные вижу только я. Никакого спама.',
+ fact1:'<b>Факт:</b> 3 тренировки в неделю по плану дают больше, чем 6 хаотичных. Важна система, а не количество.',
+ fact2:'<b>Факт:</b> сон меньше 6 часов повышает аппетит и замедляет восстановление мышц. Учту это в плане.',
+ loadH:'Собираю твой план…', l1:'Считаю базовый обмен и расход энергии', l2:'Подбираю калории и БЖУ под цель', l3:'Собираю сплит под твой график', l4:'Убираю упражнения, опасные для травм', l5:'Строю прогноз на 12 недель',
+ // result
+ resEyebrow:'Твой персональный план', resH:'{n}, вот твой план', pdf:'Сохранить PDF', again:'Пройти заново',
+ nutH:'Питание · КБЖУ', nutS:'на день', kcal:'Калории', kcalU:'ккал в день', prot:'Белки', fat:'Жиры', carb:'Углеводы', g:'г',
+ tdee:'Расход энергии', tdeeU:'ккал (поддержание)', water:'Вода', waterU:'л в день', fiber:'Клетчатка', fiberU:'г в день', steps:'Шаги', stepsU:'в день',
+ vsTdee:{lose:'дефицит {d}% от поддержания', gain:'профицит {d}% от поддержания', recomp:'лёгкий дефицит {d}%', tone:'на уровне поддержания'},
+ mealsH:'Раскладка по приёмам пищи', meal:'Приём', mealNames:['Завтрак','Обед','Ужин','Перекус','Второй перекус'],
+ fcH:'Прогноз на 12 недель', fcS:'при выполнении плана на 85–100%', now:'Сейчас', in4:'Через 4 нед.', in12:'Через 12 нед.', fcNote:{lose:'Темп ~{r} кг в неделю — без потери мышц и срывов.', gain:'Темп ~{r} кг в неделю — в основном качественная масса.', recomp:'Вес почти не меняется, но талия уходит, а мышцы растут. Смотри на замеры и фото, а не на весы.', tone:'Вес стабилен, растут сила, тонус и энергия.'},
+ trH:'Тренировки', trS:'{d} раза в неделю · {t}', wk:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], rest:'отдых',
+ dayN:'День {i}', min:'мин', restS:'отдых {r}',
+ splits:{FB:'Фулбоди', UL:'Верх / Низ', ULPPL:'Верх / Низ / Тяни / Толкай / Ноги'},
+ dayT:{FB_A:'Всё тело A',FB_B:'Всё тело B',FB_C:'Всё тело C',UP_A:'Верх A',UP_B:'Верх B',LO_A:'Низ A',LO_B:'Низ B',PUSH:'Толкай: грудь, плечи, трицепс',PULL:'Тяни: спина, бицепс',LEGS:'Ноги и ягодицы'},
+ phH:'Как прогрессировать 12 недель', ph:[['Недели 1–4','Адаптация','Учим технику, вес — такой, чтобы оставалось 2–3 повтора в запасе. Цель: не пропустить ни одной тренировки.'],['Недели 5–8','Прогрессия','Каждую неделю добавляй 1–2 повтора или 2,5–5% веса в базовых упражнениях. Последний подход — почти до отказа.'],['Недели 9–12','Интенсив','Работаем тяжелее в нижней границе повторов. Неделя 12 — разгрузка: −40% объёма, затем новый цикл.']],
+ tipsH:'Ключевые правила твоего плана',
+ tip:{protein:'Белок — главный приоритет: {p} г в день. Источники: мясо, рыба, яйца, творог, протеин.',lose:'Взвешивайся 3–4 раза в неделю утром, смотри на среднее за неделю. Если 2 недели вес стоит — убери 100–150 ккал.',gain:'Если за 2 недели вес не растёт — добавь 150 ккал (лучше углеводами).',recomp:'Замеряй талию раз в неделю и делай фото раз в 2 недели — весы будут врать.',tone:'Держи калории в коридоре ±100 ккал от нормы — этого хватит, чтобы держать форму.',sleepBad:'Ты спишь мало — это первое, что стоит исправить. 7+ часов сна = лучше аппетит, восстановление и жиросжигание.',sleepOk:'Сон у тебя в норме — держи 7–8 часов, это половина результата.',back:'Спина: убрал становую и присед со штангой. Держи нейтральную поясницу, начинай с лёгких весов.',knee:'Колени: никаких прыжков и глубоких выпадов вперёд. Амплитуда — без боли.',shoulder:'Плечи: убрал жим над головой со штангой и отжимания на брусьях. Перед тренировкой — разминка плеч 5 минут.',cardio:{lose:'Кардио: {s} шагов в день + 2 раза по 20–30 мин спокойного кардио после силовой.',gain:'Кардио по минимуму: {s} шагов в день для здоровья сердца и аппетита.',recomp:'{s} шагов в день + 1–2 кардио по 20 минут.',tone:'{s} шагов в день + 1–2 активности на выбор: бег, плавание, велосипед.'},warm:'Перед каждой тренировкой: 5 минут кардио + 1–2 разминочных подхода в первом упражнении.'},
+ upEyebrow:'Следующий шаг', upH:'План — это 20%. Остальные 80% — выполнение',
+ upP:'Самостоятельно по этому плану ты продвинешься. Но быстрее и без откатов — когда кто-то корректирует план каждую неделю.',
+ upL:['Разберём твой план на бесплатном созвоне (30 минут)','Скажу, что подправить именно под тебя','Покажу приложения Sculpt Diary и Sculpt Nutrition','Если подходим друг другу — расскажу про наставничество 1:1'],
+ upCta:'Разобрать план на созвоне', upTg:'Написать в Telegram', upNote:'Бесплатно · ни к чему не обязывает',
+ disc:'Расчёт основан на формуле Миффлина — Сан Жеора и общепринятых рекомендациях по питанию и тренировкам. Это стартовая точка, а не медицинская рекомендация. При заболеваниях — проконсультируйся с врачом.',
+ sum:{m:'мужчина',f:'женщина',lose:'сжечь жир',gain:'набрать мышцы',recomp:'рекомпозиция',tone:'тонус',gym:'зал',db:'дом + гантели',bw:'дом без инвентаря',new:'новичок',mid:'средний опыт',adv:'опытный'}
+},
+uk:{
+ by:'by Тиберій', navCta:'Отримати план',
+ heroEyebrow:'Безкоштовно · 2 хвилини',
+ heroH1:'Програма тренувань і&nbsp;КБЖВ <span class="out">під тебе</span>',
+ heroLead:'Дай відповідь на коротку анкету — і система збере план під твоє тіло, ціль, графік та інвентар. Не шаблон з інтернету.',
+ proof:'Клієнти: <b>+7 кг м’язів</b> · <b>−14 кг</b> · сушка без втрати м’язів',
+ heroCta:'Зібрати мій план', heroNote:'План одразу на екрані',
+ tick1:'Програма на 12 тижнів: вправи, підходи, повтори, відпочинок',
+ tick2:'Калорії, білки, жири, вуглеводи — з розкладкою по прийомах їжі',
+ tick3:'Прогноз: де ти будеш через 12 тижнів',
+ chip1:'твоя норма', chip2:'жим лежачи · пн',
+ s1b:'Анкета', s1s:'2 хвилини, 14 питань', s2b:'Твій план', s2s:'тренування + КБЖВ одразу на екрані', s3b:'Розбір плану зі мною', s3s:'безкоштовний дзвінок, якщо захочеш',
+ qEyebrow:'Анкета', qH2:'Збери свій план',
+ pEyebrow:'Результати клієнтів', pH2:'Система працює. Ось докази', before:'До', after:'Після',
+ r1b:'+7 кг м’язів', r1s:'Себастіан · 8 місяців · 76 → 83 кг', r2b:'Сушка без втрати м’язів', r2s:'Ваня · 2,5 місяця', r3b:'−14 кг і рельєф', r3s:'Віталік · 94 → 80 кг',
+ aEyebrow:'Хто збирав цю систему', aH2:'Тиберій',
+ aP1:'На фото — я на початку шляху. Худий, без розуміння, що їсти і як тренуватися. Програми з інтернету, поради із залу, ролики з YouTube.',
+ aP2:'7 років я шукав систему, яка справді працює. Логіка цієї анкети — та сама, за якою я збираю плани ученикам на наставництві.',
+ st1:'7 років досвіду', st2:'Наставництво 1:1', st3:'Свої застосунки: Diary + Nutrition',
+ fEyebrow:'2 хвилини', fH2:'Досить збирати поради з інтернету. Забирай план під себе', fLead:'Погана форма — це не генетика. Це відсутність системи.',
+ foot:'План має ознайомчий характер і не замінює консультацію лікаря.',
+ next:'Далі', start:'Поїхали', back:'Назад', multiHint:'Можна обрати кілька', getPlan:'Показати мій план',
+ qName:'Як тебе звати?', qNameHint:'Щоб план був саме твоїм', phName:'Ім’я', errName:'Напиши, як до тебе звертатися',
+ qSex:'{n}, твоя стать?', qSexHint:'Від цього залежить розрахунок калорій і акценти в тренуваннях', male:'Чоловік', female:'Жінка',
+ qGoal:'Яка головна ціль?', gLose:'Спалити жир', gLoseT:'Прибрати живіт і боки, стати сухішим', gGain:'Набрати м’язи', gGainT:'Стати більшим і сильнішим', gRecomp:'Рекомпозиція', gRecompT:'Мінус жир і плюс м’язи одночасно', gTone:'Тонус і здоров’я', gToneT:'Тримати форму та енергію',
+ qBody:'Твої параметри', qBodyHint:'Потрібні для точного розрахунку калорій', age:'Вік', height:'Зріст', weight:'Вага', yrs:'років', cm:'см', kg:'кг', errBody:'Перевір цифри: вік 14–80, зріст 130–220 см, вага 35–250 кг',
+ qTarget:'Яку вагу хочеш?', qTargetHint:'Можна пропустити — тоді порахую прогноз сам', target:'Бажана вага', skip:'Пропустити', errTarget:'Вкажи вагу від 35 до 250 кг або пропусти',
+ qJob:'Яка в тебе активність протягом дня?', qJobHint:'Без урахування тренувань', jSit:'Сидяча', jSitT:'Офіс, IT, за кермом · до 5 000 кроків', jMix:'Змішана', jMixT:'Іноді ходжу пішки · 5–8 тис. кроків', jAct:'Активна', jActT:'Багато на ногах · 8–12 тис. кроків', jPhys:'Фізична праця', jPhysT:'Будова, склад, кур’єр',
+ qExp:'Який у тебе досвід тренувань?', eNew:'Новачок', eNewT:'Не тренуюся або менше 6 місяців', eMid:'Середній', eMidT:'6 місяців – 2 роки регулярно', eAdv:'Досвідчений', eAdvT:'Більше 2 років, знаю техніку',
+ qPlace:'Де будеш тренуватися?', pGym:'У залі', pGymT:'Тренажери, штанга, гантелі', pDb:'Вдома з гантелями', pDbT:'Гантелі, гумки, лава або стілець', pBw:'Вдома без інвентарю', pBwT:'Лише вага тіла',
+ qDays:'Скільки тренувань на тиждень реально потягнеш?', qDaysHint:'Чесно. Краще 3 стабільно, ніж 5 і злитися', d2:'2 рази', d2t:'Мінімум для результату', d3:'3 рази', d3t:'Оптимально для більшості', d4:'4 рази', d4t:'Швидший прогрес', d5:'5 разів', d5t:'Максимум, якщо є час',
+ qTime:'Скільки часу на одне тренування?', t45:'До 45 хвилин', t60:'Близько години', t75:'75+ хвилин',
+ qPain:'Є болі чи травми?', qPainHint:'Приберу небезпечні вправи й поставлю заміни', pBack:'Спина / поперек', pKnee:'Коліна', pShoulder:'Плечі', pNone:'Нічого не болить',
+ qFocus:'Які зони хочеш підтягнути насамперед?', qFocusHint:'Додам для них окремі вправи', fChest:'Груди', fBack:'Спина', fShoulders:'Плечі', fArms:'Руки', fGlutes:'Сідниці', fLegs:'Ноги', fAbs:'Прес і талія', fNone:'Без акцентів',
+ qSleep:'Скільки ти зазвичай спиш?', sl1:'Менше 6 годин', sl2:'6–7 годин', sl3:'7–8 годин', sl4:'Більше 8 годин',
+ qMeals:'Скільки разів на день зручно їсти?', qMealsHint:'Розкладу КБЖВ по прийомах їжі', m3:'3 рази', m4:'4 рази', m5:'5 разів',
+ qContact:'Останній крок. Куди надіслати план?', qContactHint:'Твій план з’явиться одразу на екрані. Контакт потрібен, щоб я міг відповісти на питання і за бажання розібрати план з тобою особисто.', contact:'Instagram або Telegram', phContact:'@nickname', errContact:'Залиш нік в Instagram або Telegram', privacy:'Твої дані бачу лише я. Жодного спаму.',
+ fact1:'<b>Факт:</b> 3 тренування на тиждень за планом дають більше, ніж 6 хаотичних. Важлива система, а не кількість.',
+ fact2:'<b>Факт:</b> сон менше 6 годин підвищує апетит і сповільнює відновлення м’язів. Врахую це в плані.',
+ loadH:'Збираю твій план…', l1:'Рахую базовий обмін і витрату енергії', l2:'Підбираю калорії та БЖВ під ціль', l3:'Збираю спліт під твій графік', l4:'Прибираю вправи, небезпечні для травм', l5:'Будую прогноз на 12 тижнів',
+ resEyebrow:'Твій персональний план', resH:'{n}, ось твій план', pdf:'Зберегти PDF', again:'Пройти знову',
+ nutH:'Харчування · КБЖВ', nutS:'на день', kcal:'Калорії', kcalU:'ккал на день', prot:'Білки', fat:'Жири', carb:'Вуглеводи', g:'г',
+ tdee:'Витрата енергії', tdeeU:'ккал (підтримка)', water:'Вода', waterU:'л на день', fiber:'Клітковина', fiberU:'г на день', steps:'Кроки', stepsU:'на день',
+ vsTdee:{lose:'дефіцит {d}% від підтримки', gain:'профіцит {d}% від підтримки', recomp:'легкий дефіцит {d}%', tone:'на рівні підтримки'},
+ mealsH:'Розкладка по прийомах їжі', meal:'Прийом', mealNames:['Сніданок','Обід','Вечеря','Перекус','Другий перекус'],
+ fcH:'Прогноз на 12 тижнів', fcS:'при виконанні плану на 85–100%', now:'Зараз', in4:'Через 4 тиж.', in12:'Через 12 тиж.', fcNote:{lose:'Темп ~{r} кг на тиждень — без втрати м’язів і зривів.', gain:'Темп ~{r} кг на тиждень — переважно якісна маса.', recomp:'Вага майже не змінюється, але талія йде, а м’язи ростуть. Дивись на заміри й фото, а не на ваги.', tone:'Вага стабільна, ростуть сила, тонус та енергія.'},
+ trH:'Тренування', trS:'{d} рази на тиждень · {t}', wk:['Пн','Вт','Ср','Чт','Пт','Сб','Нд'], rest:'відпочинок',
+ dayN:'День {i}', min:'хв', restS:'відпочинок {r}',
+ splits:{FB:'Фулбаді', UL:'Верх / Низ', ULPPL:'Верх / Низ / Тягни / Штовхай / Ноги'},
+ dayT:{FB_A:'Все тіло A',FB_B:'Все тіло B',FB_C:'Все тіло C',UP_A:'Верх A',UP_B:'Верх B',LO_A:'Низ A',LO_B:'Низ B',PUSH:'Штовхай: груди, плечі, трицепс',PULL:'Тягни: спина, біцепс',LEGS:'Ноги та сідниці'},
+ phH:'Як прогресувати 12 тижнів', ph:[['Тижні 1–4','Адаптація','Вчимо техніку, вага — така, щоб лишалося 2–3 повтори в запасі. Ціль: не пропустити жодного тренування.'],['Тижні 5–8','Прогресія','Щотижня додавай 1–2 повтори або 2,5–5% ваги в базових вправах. Останній підхід — майже до відмови.'],['Тижні 9–12','Інтенсив','Працюємо важче в нижній межі повторів. Тиждень 12 — розвантаження: −40% обсягу, далі новий цикл.']],
+ tipsH:'Ключові правила твого плану',
+ tip:{protein:'Білок — головний пріоритет: {p} г на день. Джерела: м’ясо, риба, яйця, сир, протеїн.',lose:'Зважуйся 3–4 рази на тиждень зранку, дивись на середнє за тиждень. Якщо 2 тижні вага стоїть — прибери 100–150 ккал.',gain:'Якщо за 2 тижні вага не росте — додай 150 ккал (краще вуглеводами).',recomp:'Заміряй талію раз на тиждень і роби фото раз на 2 тижні — ваги брехатимуть.',tone:'Тримай калорії в коридорі ±100 ккал від норми — цього вистачить, щоб тримати форму.',sleepBad:'Ти мало спиш — це перше, що варто виправити. 7+ годин сну = кращий апетит, відновлення і жироспалення.',sleepOk:'Сон у тебе в нормі — тримай 7–8 годин, це половина результату.',back:'Спина: прибрав станову і присід зі штангою. Тримай нейтральний поперек, починай з легких ваг.',knee:'Коліна: жодних стрибків і глибоких випадів уперед. Амплітуда — без болю.',shoulder:'Плечі: прибрав жим над головою зі штангою і віджимання на брусах. Перед тренуванням — розминка плечей 5 хвилин.',cardio:{lose:'Кардіо: {s} кроків на день + 2 рази по 20–30 хв спокійного кардіо після силової.',gain:'Кардіо по мінімуму: {s} кроків на день для здоров’я серця й апетиту.',recomp:'{s} кроків на день + 1–2 кардіо по 20 хвилин.',tone:'{s} кроків на день + 1–2 активності на вибір: біг, плавання, велосипед.'},warm:'Перед кожним тренуванням: 5 хвилин кардіо + 1–2 розминкові підходи в першій вправі.'},
+ upEyebrow:'Наступний крок', upH:'План — це 20%. Решта 80% — виконання',
+ upP:'Самостійно за цим планом ти просунешся. Але швидше й без відкатів — коли хтось коригує план щотижня.',
+ upL:['Розберемо твій план на безкоштовному дзвінку (30 хвилин)','Скажу, що підправити саме під тебе','Покажу застосунки Sculpt Diary і Sculpt Nutrition','Якщо підходимо одне одному — розповім про наставництво 1:1'],
+ upCta:'Розібрати план на дзвінку', upTg:'Написати в Telegram', upNote:'Безкоштовно · ні до чого не зобов’язує',
+ disc:'Розрахунок базується на формулі Міффліна — Сан Жеора та загальноприйнятих рекомендаціях з харчування й тренувань. Це стартова точка, а не медична рекомендація. За наявності захворювань — проконсультуйся з лікарем.',
+ sum:{m:'чоловік',f:'жінка',lose:'спалити жир',gain:'набрати м’язи',recomp:'рекомпозиція',tone:'тонус',gym:'зал',db:'дім + гантелі',bw:'дім без інвентарю',new:'новачок',mid:'середній досвід',adv:'досвідчений'}
+}};
+
+/* =========================================================
+   БАЗА УПРАЖНЕНИЙ
+   паттерн -> место -> список вариантов по приоритету
+   x: противопоказания (back/knee/shoulder)
+   ========================================================= */
+function E(ru,uk,x){return {ru:ru,uk:uk,x:x||[]}}
+var EX = {
+ squat:{gym:[E('Присед со штангой','Присід зі штангою',['back','knee']),E('Жим ногами','Жим ногами',['knee']),E('Гоблет-присед с гантелью','Гоблет-присід з гантеллю',['knee']),E('Ягодичный мост со штангой','Сідничний міст зі штангою')],
+        db:[E('Гоблет-присед с гантелью','Гоблет-присід з гантеллю',['knee']),E('Присед на ящик с гантелями','Присід на лаву з гантелями'),E('Ягодичный мост с гантелью','Сідничний міст з гантеллю')],
+        bw:[E('Приседания с паузой внизу','Присідання з паузою внизу',['knee']),E('Присед на стул','Присід на стілець'),E('Ягодичный мост','Сідничний міст')]},
+ legpress:{gym:[E('Жим ногами','Жим ногами',['knee']),E('Гакк-присед','Гак-присід',['knee','back']),E('Разгибания ног в тренажёре (лёгкий вес)','Розгинання ніг у тренажері (легка вага)')],
+        db:[E('Болгарский сплит-присед','Болгарський спліт-присід',['knee']),E('Присед на ящик с гантелями','Присід на лаву з гантелями')],
+        bw:[E('Болгарский сплит-присед','Болгарський спліт-присід',['knee']),E('Присед на стул','Присід на стілець')]},
+ hinge:{gym:[E('Румынская тяга со штангой','Румунська тяга зі штангою',['back']),E('Гиперэкстензия','Гіперекстензія',['back']),E('Сгибания ног лёжа','Згинання ніг лежачи')],
+        db:[E('Румынская тяга с гантелями','Румунська тяга з гантелями',['back']),E('Ягодичный мост на одной ноге','Сідничний міст на одній нозі')],
+        bw:[E('Румынская тяга на одной ноге','Румунська тяга на одній нозі',['back']),E('Ягодичный мост на одной ноге','Сідничний міст на одній нозі')]},
+ thrust:{gym:[E('Ягодичный мост со штангой (хип-траст)','Сідничний міст зі штангою (хіп-траст)'),E('Отведение ноги в кроссовере','Відведення ноги в кросовері')],
+        db:[E('Хип-траст с гантелью у скамьи','Хіп-траст з гантеллю біля лави'),E('Ягодичный мост с гантелью','Сідничний міст з гантеллю')],
+        bw:[E('Хип-траст на одной ноге у дивана','Хіп-траст на одній нозі біля дивана'),E('Ягодичный мост','Сідничний міст')]},
+ lunge:{gym:[E('Выпады назад с гантелями','Випади назад з гантелями',['knee']),E('Зашагивания на платформу','Зашагування на платформу',['knee']),E('Отведение ноги в тренажёре','Відведення ноги в тренажері')],
+        db:[E('Выпады назад с гантелями','Випади назад з гантелями',['knee']),E('Зашагивания на стул с гантелями','Зашагування на стілець з гантелями',['knee']),E('Ягодичный мост на одной ноге','Сідничний міст на одній нозі')],
+        bw:[E('Выпады назад','Випади назад',['knee']),E('Зашагивания на стул','Зашагування на стілець',['knee']),E('Отведение ноги лёжа на боку','Відведення ноги лежачи на боці')]},
+ legcurl:{gym:[E('Сгибания ног лёжа','Згинання ніг лежачи')],db:[E('Сгибания ног с гантелью лёжа','Згинання ніг з гантеллю лежачи')],bw:[E('Скольжения ног лёжа на полотенце','Ковзання ніг лежачи на рушнику')]},
+ legext:{gym:[E('Разгибания ног в тренажёре','Розгинання ніг у тренажері',['knee']),E('Отведение ноги в тренажёре','Відведення ноги в тренажері')],db:[E('Сисси-присед у опоры','Сіссі-присід біля опори',['knee']),E('Отведение ноги с резинкой','Відведення ноги з гумкою')],bw:[E('Сисси-присед у опоры','Сіссі-присід біля опори',['knee']),E('Отведение ноги лёжа на боку','Відведення ноги лежачи на боці')]},
+ abduct:{gym:[E('Разведение ног в тренажёре','Розведення ніг у тренажері')],db:[E('Отведение ноги с резинкой','Відведення ноги з гумкою')],bw:[E('Отведение ноги лёжа на боку','Відведення ноги лежачи на боці')]},
+ calf:{gym:[E('Подъёмы на носки стоя','Підйоми на носки стоячи')],db:[E('Подъёмы на носки с гантелью','Підйоми на носки з гантеллю')],bw:[E('Подъёмы на носки на одной ноге','Підйоми на носки на одній нозі')]},
+ hpush:{gym:[E('Жим штанги лёжа','Жим штанги лежачи',['shoulder']),E('Жим гантелей лёжа нейтральным хватом','Жим гантелей лежачи нейтральним хватом'),E('Жим в тренажёре сидя','Жим у тренажері сидячи')],
+        db:[E('Жим гантелей лёжа на скамье/полу','Жим гантелей лежачи на лаві/підлозі',['shoulder']),E('Жим гантелей с пола нейтральным хватом','Жим гантелей з підлоги нейтральним хватом')],
+        bw:[E('Отжимания','Віджимання',['shoulder']),E('Отжимания от опоры (стол/диван)','Віджимання від опори (стіл/диван)')]},
+ incline:{gym:[E('Жим гантелей на наклонной скамье','Жим гантелей на похилій лаві',['shoulder']),E('Жим в Смите на наклонной','Жим у Сміті на похилій',['shoulder']),E('Сведение рук в кроссовере снизу','Зведення рук у кросовері знизу')],
+        db:[E('Жим гантелей на наклонной (спинка/подушки)','Жим гантелей на похилій (спинка/подушки)',['shoulder']),E('Пуловер с гантелью','Пуловер з гантеллю',['shoulder']),E('Сведение гантелей лёжа','Зведення гантелей лежачи')],
+        bw:[E('Отжимания с ногами на опоре','Віджимання з ногами на опорі',['shoulder']),E('Отжимания узким хватом от опоры','Віджимання вузьким хватом від опори')]},
+ fly:{gym:[E('Сведение рук в тренажёре «бабочка»','Зведення рук у тренажері «метелик»'),E('Сведение в кроссовере','Зведення в кросовері')],db:[E('Разведение гантелей лёжа','Розведення гантелей лежачи',['shoulder']),E('Сжимающий жим гантелей','Стискаючий жим гантелей')],bw:[E('Отжимания с паузой внизу','Віджимання з паузою внизу',['shoulder']),E('Отжимания от опоры с паузой','Віджимання від опори з паузою')]},
+ vpush:{gym:[E('Жим гантелей сидя','Жим гантелей сидячи',['shoulder']),E('Жим штанги стоя','Жим штанги стоячи',['shoulder','back']),E('Жим от груди в тренажёре под углом','Жим від грудей у тренажері під кутом'),E('Махи гантелями в стороны','Махи гантелями в сторони')],
+        db:[E('Жим гантелей сидя','Жим гантелей сидячи',['shoulder']),E('Жим «Арнольда» лёгкими гантелями','Жим «Арнольда» легкими гантелями',['shoulder']),E('Махи гантелями в стороны','Махи гантелями в сторони')],
+        bw:[E('Пайк-отжимания','Пайк-віджимання',['shoulder']),E('Y-подъёмы лёжа на животе','Y-підйоми лежачи на животі')]},
+ vpull:{gym:[E('Тяга верхнего блока','Тяга верхнього блока'),E('Подтягивания','Підтягування',['shoulder']),E('Тяга верхнего блока узким хватом','Тяга верхнього блока вузьким хватом')],
+        db:[E('Тяга гантели в наклоне одной рукой','Тяга гантелі в нахилі однією рукою'),E('Пуловер с гантелью','Пуловер з гантеллю',['shoulder']),E('Тяга резинки сверху','Тяга гумки зверху')],
+        bw:[E('Подтягивания / австралийские под столом','Підтягування / австралійські під столом',['shoulder']),E('Тяга полотенца у двери','Тяга рушника біля дверей')]},
+ hpull:{gym:[E('Тяга горизонтального блока','Тяга горизонтального блока'),E('Тяга гантели с упором в скамью','Тяга гантелі з упором у лаву')],
+        db:[E('Тяга гантели в наклоне одной рукой','Тяга гантелі в нахилі однією рукою',['back']),E('Тяга гантелей лёжа на наклонной','Тяга гантелей лежачи на похилій')],
+        bw:[E('Австралийские подтягивания под столом','Австралійські підтягування під столом'),E('Тяга полотенца у двери','Тяга рушника біля дверей')]},
+ hpull2:{gym:[E('Тяга Т-грифа с упором в грудь','Тяга Т-грифа з упором у груди'),E('Тяга гантели с упором в скамью','Тяга гантелі з упором у лаву')],db:[E('Тяга гантелей лёжа на наклонной','Тяга гантелей лежачи на похилій'),E('Тяга гантели в наклоне одной рукой','Тяга гантелі в нахилі однією рукою')],bw:[E('Тяга полотенца у двери','Тяга рушника біля дверей'),E('Супермен с удержанием','Супермен з утриманням')]},
+ lateral:{gym:[E('Махи гантелями в стороны','Махи гантелями в сторони'),E('Махи в кроссовере одной рукой','Махи в кросовері однією рукою')],db:[E('Махи гантелями в стороны','Махи гантелями в сторони')],bw:[E('Махи с бутылками воды в стороны','Махи з пляшками води в сторони')]},
+ rear:{gym:[E('Разведения в тренажёре на заднюю дельту','Розведення в тренажері на задню дельту'),E('Тяга каната к лицу','Тяга канату до обличчя')],db:[E('Разведения гантелей в наклоне','Розведення гантелей у нахилі',['back']),E('Разведения лёжа на наклонной','Розведення лежачи на похилій')],bw:[E('Т-подъёмы лёжа на животе','Т-підйоми лежачи на животі')]},
+ curl:{gym:[E('Сгибания рук со штангой','Згинання рук зі штангою'),E('Сгибания на нижнем блоке','Згинання на нижньому блоці')],db:[E('Сгибания рук с гантелями','Згинання рук з гантелями')],bw:[E('Сгибания рук с рюкзаком','Згинання рук з рюкзаком')]},
+ curl2:{gym:[E('Молотки с гантелями','Молоти з гантелями'),E('Сгибания на скамье Скотта','Згинання на лаві Скотта')],db:[E('Молотки с гантелями','Молоти з гантелями')],bw:[E('Изометрия бицепса с полотенцем','Ізометрія біцепса з рушником')]},
+ triceps:{gym:[E('Разгибания на верхнем блоке','Розгинання на верхньому блоці'),E('Отжимания на брусьях','Віджимання на брусах',['shoulder'])],db:[E('Французский жим с гантелями','Французький жим з гантелями'),E('Разгибание руки с гантелью в наклоне','Розгинання руки з гантеллю в нахилі')],bw:[E('Обратные отжимания от стула','Зворотні віджимання від стільця',['shoulder']),E('Узкие отжимания от опоры','Вузькі віджимання від опори')]},
+ triceps2:{gym:[E('Французский жим из-за головы на блоке','Французький жим з-за голови на блоці',['shoulder']),E('Разгибания на верхнем блоке канатом','Розгинання на верхньому блоці канатом')],db:[E('Разгибание из-за головы с гантелью','Розгинання з-за голови з гантеллю',['shoulder']),E('Разгибание руки с гантелью в наклоне','Розгинання руки з гантеллю в нахилі')],bw:[E('Узкие отжимания от опоры','Вузькі віджимання від опори')]},
+ core:{gym:[E('Скручивания на блоке','Скручування на блоці',['back']),E('Подъёмы ног в висе','Підйоми ніг у висі',['back']),E('Планка','Планка')],db:[E('Обратные скручивания','Зворотні скручування',['back']),E('Мёртвый жук','Мертвий жук')],bw:[E('Обратные скручивания','Зворотні скручування',['back']),E('Мёртвый жук','Мертвий жук')]},
+ core2:{gym:[E('Паллоф-пресс в кроссовере','Паллоф-прес у кросовері'),E('Боковая планка','Бокова планка')],db:[E('Боковая планка','Бокова планка'),E('Прогулка фермера с гантелями','Прогулянка фермера з гантелями')],bw:[E('Боковая планка','Бокова планка'),E('Планка','Планка')]}
+};
+// тип упражнения: основное (тяжёлое) или изолирующее
+var MAIN={squat:1,legpress:1,hinge:1,thrust:1,hpush:1,incline:1,vpush:1,vpull:1,hpull:1,hpull2:1,lunge:1};
+// шаблоны дней
+var DAYS={
+ FB_A:['squat','hpush','hpull','hinge','lateral','core','curl'],
+ FB_B:['hinge','vpull','incline','lunge','rear','triceps','core2'],
+ FB_C:['legpress','hpull2','vpush','thrust','fly','curl','core'],
+ UP_A:['hpush','hpull','vpush','vpull','lateral','triceps','curl'],
+ UP_B:['vpull','incline','hpull2','fly','rear','curl2','triceps2'],
+ LO_A:['squat','hinge','lunge','legcurl','calf','core','legext'],
+ LO_B:['thrust','legpress','legcurl','lunge','abduct','calf','core2'],
+ PUSH:['hpush','vpush','incline','fly','lateral','triceps','triceps2'],
+ PULL:['vpull','hpull','hpull2','rear','curl','curl2','core'],
+ LEGS:['squat','hinge','thrust','legcurl','legext','calf','core2']
+};
+var FOCUS={chest:['incline','fly'],back:['hpull2','vpull'],shoulders:['lateral','rear'],arms:['curl','triceps'],glutes:['thrust','abduct'],legs:['legpress','legext'],abs:['core','core2']};
+var UPPER={hpush:1,incline:1,fly:1,vpush:1,vpull:1,hpull:1,hpull2:1,lateral:1,rear:1,curl:1,curl2:1,triceps:1,triceps2:1};
+var LOWER={squat:1,legpress:1,hinge:1,thrust:1,lunge:1,legcurl:1,legext:1,abduct:1,calf:1};
+
+/* =========================================================
+   АНКЕТА
+   ========================================================= */
+var LANG='ru', A={}, step=0, hist=[];
+try{ LANG=localStorage.getItem('sc_lang')||(/^uk/.test(navigator.language)?'uk':'ru'); }catch(e){}
+function L(){return T[LANG]}
+function t(k){return L()[k]}
+function fmt(s,o){return String(s).replace(/\{(\w+)\}/g,function(_,k){return o[k]!=null?o[k]:''})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(id){return document.getElementById(id)}
+function track(ev,p){try{window.dataLayer.push(Object.assign({event:ev},p||{}));if(window.clarity)clarity('event',ev)}catch(e){}}
+
+// q: k, type (one|multi|body|text|target|contact), opts:[value,labelKey,hintKey,icon]
+var Q=[
+ {k:'name',type:'text'},
+ {k:'sex',type:'one',two:true,opts:[['m','male','','🙋‍♂️'],['f','female','','🙋‍♀️']]},
+ {k:'goal',type:'one',opts:[['lose','gLose','gLoseT','🔥'],['gain','gGain','gGainT','💪'],['recomp','gRecomp','gRecompT','⚖️'],['tone','gTone','gToneT','⚡️']]},
+ {k:'body',type:'body'},
+ {k:'target',type:'target',show:function(){return A.goal==='lose'||A.goal==='gain'}},
+ {k:'job',type:'one',opts:[['sit','jSit','jSitT','💻'],['mix','jMix','jMixT','🚶'],['act','jAct','jActT','🏃'],['phys','jPhys','jPhysT','🏗️']]},
+ {k:'exp',type:'one',opts:[['new','eNew','eNewT','🌱'],['mid','eMid','eMidT','📈'],['adv','eAdv','eAdvT','🏆']]},
+ {k:'place',type:'one',opts:[['gym','pGym','pGymT','🏋️'],['db','pDb','pDbT','🏠'],['bw','pBw','pBwT','🧘']]},
+ {k:'days',type:'one',two:true,fact:'fact1',opts:[['2','d2','d2t','2'],['3','d3','d3t','3'],['4','d4','d4t','4'],['5','d5','d5t','5']]},
+ {k:'time',type:'one',opts:[['45','t45','','⏱️'],['60','t60','','⏱️'],['75','t75','','⏱️']]},
+ {k:'pain',type:'multi',none:'none',opts:[['back','pBack','','🦴'],['knee','pKnee','','🦵'],['shoulder','pShoulder','','💢'],['none','pNone','','✅']]},
+ {k:'focus',type:'multi',two:true,none:'none',opts:function(){var o=[['chest','fChest','','🫁'],['back','fBack','','🔙'],['shoulders','fShoulders','','🎯'],['arms','fArms','','💪'],['glutes','fGlutes','','🍑'],['legs','fLegs','','🦵'],['abs','fAbs','','🧱'],['none','fNone','','⚖️']];if(A.sex==='f'){o=[o[4],o[6],o[5],o[1],o[3],o[2],o[0],o[7]]}return o}},
+ {k:'sleep',type:'one',opts:[['1','sl1','','😵'],['2','sl2','','😐'],['3','sl3','','😌'],['4','sl4','','😴']]},
+ {k:'meals',type:'one',opts:[['3','m3','','🍽️'],['4','m4','','🍽️'],['5','m5','','🍽️']]},
+ {k:'contact',type:'contact'}
+];
+function visibleQ(){return Q.filter(function(q){return !q.show||q.show()})}
+
+function render(){
+  var vq=visibleQ(); if(step>=vq.length){return finish()}
+  var q=vq[step], body=$('qbody');
+  document.body.classList.toggle('started',step>0);
+  $('qbar').style.width=Math.round(step/vq.length*100)+'%';
+  $('qcnt').textContent=(step+1)+'/'+vq.length;
+  $('qback').disabled=step===0;
+  var h='<div class="scr">';
+  var title=t('q'+cap(q.k)), hint=t('q'+cap(q.k)+'Hint');
+  h+='<h3>'+esc(fmt(title,{n:A.name||''}))+'</h3>';
+  if(hint) h+='<p class="qhint">'+esc(hint)+'</p>'; else if(q.type==='multi') h+='<p class="qhint">'+esc(t('multiHint'))+'</p>'; else h+='<div style="height:14px"></div>';
+  if(q.type==='text'){
+    h+='<input class="inp" id="fName" placeholder="'+esc(t('phName'))+'" autocomplete="given-name" maxlength="40" value="'+esc(A.name||'')+'"><div class="err" id="err"></div><button class="btn full qnext" id="nx" type="button"><span>'+esc(t('start'))+'</span><span class="arr">→</span></button>';
+  } else if(q.type==='one'||q.type==='multi'){
+    var opts=typeof q.opts==='function'?q.opts():q.opts, cur=A[q.k];
+    h+='<div class="opts'+(q.two?' two':'')+'">';
+    opts.forEach(function(o){
+      var on=q.type==='multi'?(cur||[]).indexOf(o[0])>-1:cur===o[0];
+      h+='<button type="button" class="opt'+(q.type==='multi'?' multi':'')+(on?' on':'')+'" data-v="'+o[0]+'"><span class="ic">'+o[3]+'</span><span><b>'+esc(t(o[1]))+'</b>'+(o[2]?'<span class="t">'+esc(t(o[2]))+'</span>':'')+'</span><span class="ck">✓</span></button>';
+    });
+    h+='</div>';
+    if(q.type==='multi') h+='<div class="err" id="err"></div><button class="btn full qnext" id="nx" type="button"'+((cur&&cur.length)?'':' disabled')+'><span>'+esc(t('next'))+'</span><span class="arr">→</span></button>';
+    if(q.fact) h+='<div class="fact"><span>💡</span><span>'+t(q.fact)+'</span></div>';
+    if(q.k==='sleep'&&false) h+='';
+  } else if(q.type==='body'){
+    h+='<div class="row3">'+
+      fld('fAge',t('age'),t('yrs'),A.age,'numeric')+fld('fH',t('height'),t('cm'),A.height,'numeric')+fld('fW',t('weight'),t('kg'),A.weight,'decimal')+
+      '</div><div class="err" id="err"></div><button class="btn full qnext" id="nx" type="button"><span>'+esc(t('next'))+'</span><span class="arr">→</span></button>';
+  } else if(q.type==='target'){
+    h+=fld('fT',t('target'),t('kg'),A.target,'decimal')+'<div class="err" id="err"></div><button class="btn full qnext" id="nx" type="button"><span>'+esc(t('next'))+'</span><span class="arr">→</span></button><button class="btn ghost full" id="sk" type="button" style="margin-top:10px;border-color:var(--line)">'+esc(t('skip'))+'</button>';
+  } else if(q.type==='contact'){
+    h+='<label class="fld"><span>'+esc(t('contact'))+'</span><input class="inp" id="fC" placeholder="'+esc(t('phContact'))+'" autocomplete="off" maxlength="80" value="'+esc(A.contact||'')+'"></label><div class="err" id="err"></div><button class="btn full qnext" id="nx" type="button"><span>'+esc(t('getPlan'))+'</span><span class="arr">→</span></button><p class="privacy">🔒 '+esc(t('privacy'))+'</p>';
+  }
+  h+='</div>';
+  body.innerHTML=h;
+  bind(q);
+}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function fld(id,label,unit,val,mode){return '<label class="fld"><span>'+esc(label)+'</span><div class="inp-u"><input class="inp" id="'+id+'" inputmode="'+mode+'" value="'+esc(val||'')+'"><em>'+esc(unit)+'</em></div></label>'}
+function num(id){var v=String($(id).value).replace(',','.').replace(/[^\d.]/g,'');return parseFloat(v)}
+function go(){hist.push(step);step++;render();track('quiz_step',{step:step});scrollCard()}
+function scrollCard(){var c=document.querySelector('.card');var r=c.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)window.scrollTo({top:scrollY+r.top-80,behavior:'smooth'})}
+function err(m){var e=$('err');if(e)e.textContent=m}
+function onEnter(id,fn){var el=$(id);if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();fn()}})}
+
+function bind(q){
+  var nx=$('nx');
+  if(q.type==='text'){
+    var f=function(){var v=$('fName').value.trim();if(!v)return err(t('errName'));A.name=v.slice(0,40);if(step===0)track('quiz_start');go()};
+    nx.onclick=f;onEnter('fName',f);
+  } else if(q.type==='one'){
+    [].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){
+      A[q.k]=b.dataset.v;[].forEach.call(document.querySelectorAll('.opt'),function(x){x.classList.remove('on')});b.classList.add('on');setTimeout(go,220)}});
+  } else if(q.type==='multi'){
+    A[q.k]=A[q.k]||[];
+    [].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){
+      var v=b.dataset.v, arr=A[q.k];
+      if(v===q.none){arr=arr.indexOf(v)>-1?[]:[v]}else{arr=arr.filter(function(x){return x!==q.none});var i=arr.indexOf(v);if(i>-1)arr.splice(i,1);else arr.push(v)}
+      A[q.k]=arr;[].forEach.call(document.querySelectorAll('.opt'),function(x){x.classList.toggle('on',arr.indexOf(x.dataset.v)>-1)});nx.disabled=!arr.length}});
+    nx.onclick=function(){if(!A[q.k].length)return;go()};
+  } else if(q.type==='body'){
+    var f2=function(){var a=num('fAge'),h=num('fH'),w=num('fW');if(!(a>=14&&a<=80&&h>=130&&h<=220&&w>=35&&w<=250))return err(t('errBody'));A.age=Math.round(a);A.height=Math.round(h);A.weight=Math.round(w*10)/10;go()};
+    nx.onclick=f2;['fAge','fH','fW'].forEach(function(id){onEnter(id,f2)});
+    if(!A.age)$('fAge').focus();
+  } else if(q.type==='target'){
+    var f3=function(){var v=num('fT');if(!(v>=35&&v<=250))return err(t('errTarget'));A.target=Math.round(v*10)/10;go()};
+    nx.onclick=f3;onEnter('fT',f3);$('sk').onclick=function(){A.target='';go()};
+  } else if(q.type==='contact'){
+    var f4=function(){var v=$('fC').value.trim();if(v.replace(/[@\s]/g,'').length<3)return err(t('errContact'));A.contact=v.slice(0,80);go()};
+    nx.onclick=f4;onEnter('fC',f4);
+  }
+}
+$('qback').onclick=function(){if(hist.length){step=hist.pop();render()}};
+
+/* =========================================================
+   РАСЧЁТ
+   ========================================================= */
+function calc(a){
+  var w=+a.weight,h=+a.height,age=+a.age,m=a.sex!=='f';
+  var bmr=10*w+6.25*h-5*age+(m?5:-161);
+  var base={sit:1.2,mix:1.35,act:1.5,phys:1.65}[a.job]||1.3;
+  var pal=Math.min(1.95,base+(+a.days)*0.035);
+  var tdee=bmr*pal;
+  var bmi=w/Math.pow(h/100,2);
+  var bf=Math.max(6,Math.min(50,1.2*bmi+0.23*age-(m?16.2:5.4)));
+  var adj={lose:-(bf>(m?25:32)?0.25:0.2),gain:{new:0.12,mid:0.08,adv:0.05}[a.exp]||0.08,recomp:-0.1,tone:0}[a.goal];
+  var kcal=tdee*(1+adj);
+  var floor=Math.max(bmr*1.0,m?1500:1200); if(kcal<floor)kcal=floor;
+  kcal=Math.round(kcal/10)*10;
+  // референсный вес для белка/жиров: при BMI>27 — вес при BMI 25
+  var ref=bmi>27?25*Math.pow(h/100,2):w;
+  var pK={lose:2.0,gain:1.8,recomp:2.2,tone:1.6}[a.goal];
+  var P=Math.round(ref*pK);
+  var F=Math.round(Math.max(ref*(m?0.9:1.0),kcal*(m?0.22:0.27)/9));
+  var C=Math.round((kcal-P*4-F*9)/4);
+  if(C<60){C=60;F=Math.round((kcal-P*4-C*4)/9)}
+  var water=Math.round((w*0.033+(+a.days)*0.5/7)*10)/10;
+  var fiber=Math.round(kcal/1000*14);
+  var steps={lose:'8–10 000',gain:'7–8 000',recomp:'8–10 000',tone:'8 000+'}[a.goal];
+  // прогноз (12 недель)
+  var weeks=[], cw=w, tgt=+a.target||0;
+  var rate;
+  for(var i=0;i<=12;i++){
+    weeks.push(Math.round(cw*10)/10);
+    if(a.goal==='lose'){rate=Math.min((tdee-kcal)*7/7700,cw*0.01)*0.9;if(tgt&&cw-rate<tgt)rate=Math.max(0,cw-tgt);cw-=rate}
+    else if(a.goal==='gain'){rate=cw*({new:m?0.0028:0.0018,mid:m?0.0018:0.0012,adv:m?0.001:0.0007}[a.exp]);if(tgt&&cw+rate>tgt)rate=Math.max(0,tgt-cw);cw+=rate}
+    else if(a.goal==='recomp'){cw-=cw*0.0015}
+  }
+  var wkRate=Math.abs(weeks[12]-weeks[0])/12;
+  return {bmr:Math.round(bmr),tdee:Math.round(tdee/10)*10,kcal:kcal,P:P,F:F,C:C,adj:Math.round(Math.abs((kcal/tdee-1)*100)),water:water,fiber:fiber,steps:steps,weeks:weeks,wkRate:Math.round(wkRate*100)/100,bf:Math.round(bf)};
+}
+
+function buildProgram(a){
+  var d=+a.days, exp=a.exp;
+  var split,days;
+  if(d===2){split='FB';days=['FB_A','FB_B']}
+  else if(d===3){split='FB';days=['FB_A','FB_B','FB_C']}
+  else if(d===4){split='UL';days=['UP_A','LO_A','UP_B','LO_B']}
+  else {split='ULPPL';days=['UP_A','LO_A','PUSH','PULL','LEGS']}
+  // для женщин с акцентом на низ при 4-5 днях — больше ног
+  if(a.sex==='f'&&d===5&&(a.focus||[]).some(function(f){return f==='glutes'||f==='legs'})) days=['LO_B','UP_A','LO_A','UP_B','LEGS'];
+  var n={'45':5,'60':6,'75':7}[a.time]||6;
+  var pains=(a.pain||[]).filter(function(p){return p!=='none'});
+  var focus=(a.focus||[]).filter(function(f){return f!=='none'});
+  var sch={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,4,5]}[d];
+  var reps={
+    new:{main:'3 × 10–12',acc:'2–3 × 12–15',rm:'90 с',ra:'60 с'},
+    mid:{main:'4 × 8–10',acc:'3 × 10–15',rm:'2 мин',ra:'60–90 с'},
+    adv:{main:'4 × 6–8',acc:'3 × 10–12',rm:'2–3 мин',ra:'60–90 с'}
+  }[exp];
+  if(a.place==='bw'){reps={main:exp==='new'?'3 × 10–15':'4 × 12–20',acc:'3 × 15–20',rm:'60–90 с',ra:'45–60 с'}}
+  var used={};
+  var out=days.map(function(key,di){
+    var pats=DAYS[key].slice();
+    // фокус: вставить упражнения на приоритетные зоны после первых двух
+    var extra=[], coreX=null;
+    var isUp=key==='UP_A'||key==='UP_B'||key==='PUSH'||key==='PULL', isLo=key==='LO_A'||key==='LO_B'||key==='LEGS';
+    focus.forEach(function(f){
+      var cand=FOCUS[f].filter(function(p){return pats.slice(0,n).indexOf(p)<0&&extra.indexOf(p)<0});
+      if(f==='abs'){ if(!coreX&&cand.length) coreX=cand[0]; return; }
+      for(var i=0;i<cand.length;i++){var p=cand[i];
+        if(key.indexOf('FB')===0||isUp&&UPPER[p]||isLo&&LOWER[p]){ if(extra.length<2)extra.push(p); break; }}
+    });
+    var base=pats.filter(function(p){return extra.indexOf(p)<0&&p!==coreX});
+    var room=n-(coreX?1:0);
+    var list=base.slice(0,2).concat(extra).concat(base.slice(2)).slice(0,room);
+    // упражнения на пресс — всегда в конце
+    list.sort(function(a,b){var ca=(a==='core'||a==='core2')?1:0, cb=(b==='core'||b==='core2')?1:0;return ca-cb});
+    if(coreX) list.push(coreX);
+    var seen={};
+    var exs=list.map(function(p){
+      var vars=(EX[p][a.place]||EX[p].gym);
+      var pick=null;
+      for(var i=0;i<vars.length;i++){var v=vars[i];if(v.x.some(function(x){return pains.indexOf(x)>-1}))continue;if(seen[v.ru])continue;pick=v;break}
+      if(!pick)return null;
+      seen[pick.ru]=1;
+      var main=MAIN[p]&&list.indexOf(p)<3;
+      return {name:pick,pattern:p,sets:main?reps.main:reps.acc,rest:main?reps.rm:reps.ra,focus:extra.indexOf(p)>-1};
+    }).filter(Boolean);
+    return {key:key,day:sch[di],ex:exs};
+  });
+  return {split:split,days:out,time:a.time};
+}
+
+/* =========================================================
+   ФИНАЛ: загрузка -> результат
+   ========================================================= */
+function finish(){
+  $('qbar').style.width='100%';$('qback').disabled=true;$('qcnt').textContent='';
+  var C=2*Math.PI*52;
+  $('qbody').innerHTML='<div class="scr load"><div class="ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#f4f4f2" stroke-width="8"/><circle id="rc" cx="60" cy="60" r="52" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg><b id="rp">0%</b></div><h3>'+esc(t('loadH'))+'</h3><ul class="lsteps">'+['l1','l2','l3','l4','l5'].map(function(k){return '<li><i>✓</i>'+esc(t(k))+'</li>'}).join('')+'</ul></div>';
+  sendLead();
+  track('quiz_complete',{goal:A.goal,sex:A.sex,days:A.days,place:A.place});
+  var p=0, li=document.querySelectorAll('.lsteps li'), dur=4200, t0=performance.now();
+  (function tick(now){p=Math.min(1,(now-t0)/dur);$('rc').style.strokeDashoffset=C*(1-p);$('rp').textContent=Math.round(p*100)+'%';
+    for(var i=0;i<li.length;i++)li[i].classList.toggle('on',p>=(i+1)/(li.length+.3));
+    if(p<1)requestAnimationFrame(tick);else setTimeout(showResult,350)})(t0);
+}
+function sendLead(){
+  try{localStorage.setItem('sc_answers',JSON.stringify(A))}catch(e){}
+  if(!CFG.LEAD_URL)return;
+  var r=calc(A);
+  var payload={ts:new Date().toISOString(),lang:LANG,name:A.name,contact:A.contact,sex:A.sex,age:A.age,height:A.height,weight:A.weight,target:A.target||'',goal:A.goal,job:A.job,exp:A.exp,place:A.place,days:A.days,time:A.time,pain:(A.pain||[]).join(', '),focus:(A.focus||[]).join(', '),sleep:A.sleep,meals:A.meals,kcal:r.kcal,protein:r.P,fat:r.F,carbs:r.C,page:location.href,ref:document.referrer};
+  try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true}).catch(function(){})}catch(e){}
+}
+
+function showResult(){
+  var r=calc(A), pr=buildProgram(A), S=L(), g=A.goal;
+  var sum=S.sum;
+  var summary=[A.age+' '+S.yrs,A.height+' '+S.cm,A.weight+' '+S.kg,sum[A.sex==='f'?'f':'m'],sum[g],sum[A.exp],sum[A.place]];
+  var kP=r.P*4,kF=r.F*9,kC=r.C*4,tot=kP+kF+kC;
+  var pc=function(x){return Math.round(x/tot*100)};
+  var nm=+A.meals, dist={3:[.3,.4,.3],4:[.25,.35,.25,.15],5:[.25,.3,.25,.1,.1]}[nm];
+  var mealRows=dist.map(function(f,i){var lbl=S.mealNames[i];if(nm===4&&i===3)lbl=S.mealNames[3];return '<tr><td>'+esc(lbl)+'</td><td>'+Math.round(r.kcal*f/10)*10+'</td><td>'+Math.round(r.P*f)+'</td><td>'+Math.round(r.F*f)+'</td><td>'+Math.round(r.C*f)+'</td></tr>'}).join('');
+  var d=+A.days;
+  var weekHtml=S.wk.map(function(w,i){var on=pr.days.some(function(x){return x.day===i});return '<div class="wd'+(on?' on':'')+'"><b>'+w+'</b>'+(on?(pr.days.findIndex(function(x){return x.day===i})+1):'·')+'</div>'}).join('');
+  var nm2=LANG;
+  var daysHtml=pr.days.map(function(day,i){
+    return '<div class="day"><div class="day-h"><b>'+esc(fmt(S.dayN,{i:i+1}))+' · '+esc(S.dayT[day.key])+'</b><small>'+S.wk[day.day]+' · ~'+pr.time+' '+S.min+'</small></div>'+
+      day.ex.map(function(e,j){return '<div class="ex'+(e.focus?' focus':'')+'"><i>'+(j+1)+'</i><span>'+esc(e.name[nm2])+'<small>'+esc(fmt(S.restS,{r:e.rest.replace('мин',S.min).replace(' с',LANG==='uk'?' с':' с')}))+'</small></span><em>'+e.sets+'</em></div>'}).join('')+'</div>';
+  }).join('');
+  var tips=[fmt(S.tip.protein,{p:r.P}),S.tip[g]];
+  tips.push(+A.sleep<=1?S.tip.sleepBad:S.tip.sleepOk);
+  (A.pain||[]).forEach(function(p){if(S.tip[p])tips.push(S.tip[p])});
+  tips.push(fmt(S.tip.cardio[g],{s:r.steps}));
+  tips.push(S.tip.warm);
+  var vs=fmt(S.vsTdee[g],{d:r.adj});
+
+  var html='<div class="wrap">'+
+   '<div class="res-head"><div><span class="eyebrow">'+esc(S.resEyebrow)+'</span><h2 class="h2">'+esc(fmt(S.resH,{n:A.name}))+'</h2></div>'+
+   '<div class="res-actions"><button class="btn" type="button" id="bPdf"><span>'+esc(S.pdf)+'</span><span class="arr">↓</span></button><button class="btn ghost" type="button" id="bAgain">'+esc(S.again)+'</button><a class="btn inv2" href="#book" data-tobook><span>'+esc(W[LANG].ctaTop)+'</span><span class="arr">→</span></a></div></div>'+
+   '<div class="summary" style="margin-bottom:16px">'+summary.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div>'+
+
+   // питание
+   '<div class="blk"><div class="blk-h"><h3 class="h3">'+esc(S.nutH)+'</h3><small>'+esc(vs)+'</small></div>'+
+   '<div class="kpi"><div class="k main"><small>'+esc(S.kcal)+'</small><b>'+r.kcal.toLocaleString('ru-RU')+'</b><em>'+esc(S.kcalU)+'</em></div>'+
+   '<div class="k"><small>'+esc(S.prot)+'</small><b>'+r.P+'<em> '+S.g+'</em></b><div class="pct">'+pc(kP)+'%</div></div>'+
+   '<div class="k"><small>'+esc(S.fat)+'</small><b>'+r.F+'<em> '+S.g+'</em></b><div class="pct">'+pc(kF)+'%</div></div>'+
+   '<div class="k"><small>'+esc(S.carb)+'</small><b>'+r.C+'<em> '+S.g+'</em></b><div class="pct">'+pc(kC)+'%</div></div></div>'+
+   '<div class="split"><i class="c-p" style="width:'+pc(kP)+'%"></i><i class="c-f" style="width:'+pc(kF)+'%"></i><i class="c-c" style="width:'+pc(kC)+'%"></i></div>'+
+   '<div class="legend"><span><i class="c-p"></i>'+esc(S.prot)+'</span><span><i class="c-f"></i>'+esc(S.fat)+'</span><span><i class="c-c"></i>'+esc(S.carb)+'</span></div>'+
+   '<div class="minis"><div class="mini"><small>'+esc(S.tdee)+'</small><b>'+r.tdee.toLocaleString('ru-RU')+'</b> <small style="display:inline">'+esc(S.tdeeU)+'</small></div>'+
+   '<div class="mini"><small>'+esc(S.water)+'</small><b>'+String(r.water).replace('.',',')+'</b> <small style="display:inline">'+esc(S.waterU)+'</small></div>'+
+   '<div class="mini"><small>'+esc(S.fiber)+'</small><b>'+r.fiber+'</b> <small style="display:inline">'+esc(S.fiberU)+'</small></div>'+
+   '<div class="mini"><small>'+esc(S.steps)+'</small><b>'+r.steps+'</b> <small style="display:inline">'+esc(S.stepsU)+'</small></div></div>'+
+   '<h3 class="h3" style="margin-top:28px">'+esc(S.mealsH)+'</h3>'+
+   '<table class="meals"><thead><tr><th>'+esc(S.meal)+'</th><th>'+esc(S.kcalU.split(' ')[0])+'</th><th>'+esc(S.prot.charAt(0))+', '+S.g+'</th><th>'+esc(S.fat.charAt(0))+', '+S.g+'</th><th>'+esc(S.carb.charAt(0))+', '+S.g+'</th></tr></thead><tbody>'+mealRows+'</tbody></table></div>'+
+
+   // прогноз
+   '<div class="blk"><div class="blk-h"><h3 class="h3">'+esc(S.fcH)+'</h3><small>'+esc(S.fcS)+'</small></div>'+chart(r.weeks)+
+   '<div class="fc-row"><div class="k"><small>'+esc(S.now)+'</small><b>'+fmtKg(r.weeks[0])+'<em> '+S.kg+'</em></b></div><div class="k"><small>'+esc(S.in4)+'</small><b>'+fmtKg(r.weeks[4])+'<em> '+S.kg+'</em></b></div><div class="k main"><small>'+esc(S.in12)+'</small><b>'+fmtKg(r.weeks[12])+'<em> '+S.kg+'</em></b></div></div>'+
+   '<p style="margin-top:14px;color:var(--muted);font-size:15px">'+esc(fmt(S.fcNote[g],{r:String(r.wkRate).replace('.',',')}))+'</p></div>'+
+
+   // тренировки
+   '<div class="blk"><div class="blk-h"><h3 class="h3">'+esc(S.trH)+' · '+esc(S.splits[pr.split])+'</h3><small>'+esc(fmt(S.trS,{d:d,t:'~'+pr.time+' '+S.min}))+'</small></div>'+
+   '<div class="week">'+weekHtml+'</div><div class="days">'+daysHtml+'</div></div>'+
+
+   // фазы
+   '<div class="blk"><div class="blk-h"><h3 class="h3">'+esc(S.phH)+'</h3></div><div class="phases">'+S.ph.map(function(p){return '<div class="ph"><small>'+esc(p[0])+'</small><b>'+esc(p[1])+'</b><p>'+esc(p[2])+'</p></div>'}).join('')+'</div></div>'+
+
+   // правила
+   '<div class="blk"><div class="blk-h"><h3 class="h3">'+esc(S.tipsH)+'</h3></div><ul class="tips">'+tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+
+   warmHTML(r,pr)+
+   '<p class="disc">'+esc(S.disc)+'</p></div>';
+
+  var res=$('result'); res.innerHTML=html; document.body.classList.add('has-res');
+  $('bPdf').onclick=function(){track('plan_pdf');window.print()};
+  $('bAgain').onclick=function(){restart()};
+  bindWarm();
+  // карточка анкеты: показать «готово»
+  $('qbody').innerHTML='<div class="scr" style="text-align:center;padding:40px 0"><div style="font-size:44px">✅</div><h3 style="margin:10px 0 8px">'+esc(fmt(S.resH,{n:A.name}))+'</h3><a class="btn" href="#result" style="margin-top:14px"><span>↓</span></a></div>';
+  try{localStorage.setItem('sc_done','1')}catch(e){}
+  window.scrollTo({top:res.offsetTop-10,behavior:'smooth'});
+  track('plan_view');
+}
+function fmtKg(x){return String(Math.round(x*10)/10).replace('.',',')}
+function chart(ws){
+  var W=640,H=200,pl=36,pr=14,pt=18,pb=28;
+  var mn=Math.min.apply(null,ws),mx=Math.max.apply(null,ws);var pad=Math.max(1,(mx-mn)*.25);mn-=pad;mx+=pad;
+  var x=function(i){return pl+(W-pl-pr)*i/12},y=function(v){return pt+(H-pt-pb)*(1-(v-mn)/(mx-mn))};
+  var pts=ws.map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1)});
+  var area='M'+pts[0]+' L'+pts.join(' L')+' L'+x(12)+','+(H-pb)+' L'+x(0)+','+(H-pb)+'Z';
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(t('fcH'))+'"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3cb" stop-opacity=".35"/><stop offset="1" stop-color="#8fb3cb" stop-opacity="0"/></linearGradient></defs>';
+  for(var k=0;k<=3;k++){var v=mn+(mx-mn)*k/3;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#ececea"/><text x="'+(pl-6)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" fill="#8a8a8a">'+Math.round(v)+'</text>'}
+  [0,4,8,12].forEach(function(i){s+='<text x="'+x(i)+'" y="'+(H-8)+'" font-size="11" text-anchor="middle" fill="#8a8a8a">'+(i===0?t('now'):(LANG==='uk'?'тиж. ':'нед. ')+i)+'</text>'});
+  s+='<path d="'+area+'" fill="url(#ga)"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<circle cx="'+x(0)+'" cy="'+y(ws[0])+'" r="5" fill="#fff" stroke="#0a0a0a" stroke-width="2.5"/><circle cx="'+x(12)+'" cy="'+y(ws[12])+'" r="6" fill="#0a0a0a"/>';
+  return s+'</svg>';
+}
+function restart(){A={name:A.name};BK={step:'block',hist:[],ans:{}};step=0;hist=[];document.body.classList.remove('has-res');$('result').innerHTML='';try{localStorage.removeItem('sc_done')}catch(e){}render();location.hash='';document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
+
+/* =========================================================
+   ЯЗЫК / UI
+   ========================================================= */
+function applyLang(){
+  document.documentElement.lang=LANG==='uk'?'uk':'ru';
+  [].forEach.call(document.querySelectorAll('[data-i]'),function(el){var v=t(el.dataset.i);if(v!=null)el.innerHTML=v});
+  [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG)});
+  if(document.body.classList.contains('has-res'))showResultSilent(); else render();
+}
+function showResultSilent(){var y=scrollY;showResult();window.scrollTo(0,y)}
+[].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.onclick=function(){LANG=b.dataset.lang;try{localStorage.setItem('sc_lang',LANG)}catch(e){}applyLang()}});
+
+/* =========================================================
+   ПРОГРЕВ НА СОЗВОН + АНКЕТА + CALENDLY
+   (вопросы и ответы для Calendly — как на tiberiy.online)
+   ========================================================= */
+var IMG = (document.documentElement.dataset.img||'img/');
+var W={
+ru:{
+ ctaTop:'Разобрать план со мной', ctaSticky:'Записаться на бесплатный созвон',
+ eyebrow:'Что дальше', h:'{n}, план готов. Теперь главное — чтобы он сработал',
+ lead:'Большинство бросает самостоятельный план через 3–4 недели. Не из-за лени — потому что тело меняется, а план нет. Вот что может сломать именно твой.',
+ risksH:'Что может помешать именно тебе',
+ r:{plateau:['Плато через 3–4 недели','Вес встанет — это нормально. Важно вовремя скорректировать калории и нагрузку, а не урезать еду наугад.'],
+    gainPlat:['Масса перестанет расти','Через месяц нужно добавлять калории и менять объём. Без корректировок рост останавливается.'],
+    newbie:['Техника','Новичку без контроля легко делать упражнения «мимо мышц» или поймать травму. Я проверяю технику по видео.'],
+    pain:['Твои боли: {p}','Тут нужен индивидуальный подбор и контроль самочувствия, а не шаблон. Ошибка = откат на месяцы.'],
+    sleep:['Сон меньше 7 часов','Это повышает аппетит и тормозит восстановление. Разберём, как встроить режим в твой график.'],
+    lose:['Срывы вечером и на выходных','Самая частая причина «стоящего» веса. Даю стратегии на гости, рестораны и тяжёлые недели.'],
+    alone:['Ты один на один с вопросами','Что делать, если пропустил тренировку, заболел, уехал? Без ответа люди просто бросают.']},
+ vsH:'Один на один с планом vs со мной',
+ self:'Сам по плану', withL:'Наставничество 1:1',
+ selfL:['План не меняется, когда меняется тело','Непонятно, правильно ли делаешь технику','Вопросы гуглишь сам','Сорвался — начинаешь с понедельника'],
+ withLi:['Корректировки плана каждую неделю','Разбор техники по видео','Личный чат: отвечаю на вопросы','Еженедельные созвоны и отчёты','Приложения Sculpt Diary и Sculpt Nutrition'],
+ getsH:'Что ты получишь на бесплатном созвоне',
+ gets:['<b>Разберём твой план</b> — {kcal} ккал и сплит «{split}»: что оставить, что подправить','<b>Найдём, что тормозит</b> именно тебя: питание, тренировки, сон или система','<b>Покажу приложения</b> Sculpt Diary и Sculpt Nutrition вживую','<b>Скажу честно</b>, смогу ли помочь. Не подходим — просто разойдёмся'],
+ howH:'Как работает наставничество',
+ how:[['Бесплатно','Созвон 30 минут','Разбираем твою ситуацию и решаем, подходим ли мы друг другу.'],['До 5 рабочих дней','Твоя персональная система','Программа тренировок, питание и доступ к приложениям под твоё тело и график.'],['Каждую неделю','Сопровождение до результата','Созвоны 1:1, корректировки и личный чат — пока не научишься держать форму сам.']],
+ resH:'Результаты учеников', before:'До', after:'После',
+ res:[['sebastian','+7 кг мышц','Себастиан · 8 месяцев'],['vanya','Сушка без потери мышц','Ваня · 2,5 месяца'],['vitalik','−14 кг и рельеф','Виталик · 94 → 80 кг']],
+ appsH:'План в кармане', appsP:'На наставничестве твоя программа и питание живут в моих приложениях: тренировка на сегодня, таймер отдыха, прогресс по весам, меню под твои КБЖУ и замена блюд в один тап.',
+ // booking
+ bookL:'Запись на созвон', free:'Бесплатно · 30 минут', step:'Вопрос {i} из {n}', back:'← Назад',
+ qBlock:'Что тебя больше всего останавливает?', qExp:'Как долго ты уже тренируешься?', qReady:'Готов инвестировать в свою трансформацию?', qReadyH:'Наставничество — платный формат. Созвон — бесплатный.',
+ oBlock:{food:'Не понимаю, как питаться правильно',train:'Не понимаю, как тренироваться правильно',system:'Нет структуры и системности',all:'Всё вместе'},
+ oExp:{m2:'Пару месяцев',m6:'Больше 6 месяцев',y12:'1–2 года',y23:'2–3 года',y35:'3–5 лет',y5:'5+ лет'},
+ oReady:{yes:'Да, готов!',no:'Нет, пока не готов'},
+ qC:'Как с тобой связаться?', qCH:'Сюда придёт подтверждение и ссылка на созвон.', name:'Имя', email:'Email', ig:'Instagram', pick:'Выбрать время',
+ errName:'Напиши, как тебя зовут', errEmail:'Проверь email — кажется, в нём ошибка',
+ calL:'Последний шаг', calT:'Выбери удобное время', calNote:'Всё уже подставлено — выбери время и подтверди запись кнопкой «Schedule Event».', calWait:'Загружаю календарь…', calAlt:'Календарь не загрузился?', calAltL:'Открыть в новой вкладке',
+ nofitT:'Спасибо за честность 🙌', nofitP:'Наставничество — платный формат, так что созвон сейчас вряд ли будет полезен. Твой план остаётся с тобой, а в моём Telegram-боте — бесплатные гайды по тренировкам, питанию и разным ситуациям.', nofitB:'Забрать гайды',
+ doneT:'Готово, ты записан! 🎉', doneP:'Подтверждение и ссылка на созвон придут на почту. Сделай скриншот записи и напиши мне в Instagram — подготовлюсь лично под тебя.', doneB:'Написать @t1beriy'
+},
+uk:{
+ ctaTop:'Розібрати план зі мною', ctaSticky:'Записатися на безкоштовний дзвінок',
+ eyebrow:'Що далі', h:'{n}, план готовий. Тепер головне — щоб він спрацював',
+ lead:'Більшість кидає самостійний план через 3–4 тижні. Не через лінь — бо тіло змінюється, а план ні. Ось що може зламати саме твій.',
+ risksH:'Що може завадити саме тобі',
+ r:{plateau:['Плато через 3–4 тижні','Вага стане — це нормально. Важливо вчасно скоригувати калорії й навантаження, а не урізати їжу навмання.'],
+    gainPlat:['Маса перестане рости','Через місяць треба додавати калорії й міняти обсяг. Без коригувань ріст зупиняється.'],
+    newbie:['Техніка','Новачку без контролю легко робити вправи «повз м’язи» або травмуватися. Я перевіряю техніку по відео.'],
+    pain:['Твої болі: {p}','Тут потрібен індивідуальний підбір і контроль самопочуття, а не шаблон. Помилка = відкат на місяці.'],
+    sleep:['Сон менше 7 годин','Це підвищує апетит і гальмує відновлення. Розберемо, як вбудувати режим у твій графік.'],
+    lose:['Зриви ввечері й на вихідних','Найчастіша причина «стоячої» ваги. Даю стратегії на гостей, ресторани й важкі тижні.'],
+    alone:['Ти сам на сам із питаннями','Що робити, якщо пропустив тренування, захворів, поїхав? Без відповіді люди просто кидають.']},
+ vsH:'Сам на сам з планом vs зі мною',
+ self:'Сам за планом', withL:'Наставництво 1:1',
+ selfL:['План не змінюється, коли змінюється тіло','Незрозуміло, чи правильна техніка','Питання гуглиш сам','Зірвався — починаєш з понеділка'],
+ withLi:['Коригування плану щотижня','Розбір техніки по відео','Особистий чат: відповідаю на питання','Щотижневі дзвінки та звіти','Застосунки Sculpt Diary і Sculpt Nutrition'],
+ getsH:'Що ти отримаєш на безкоштовному дзвінку',
+ gets:['<b>Розберемо твій план</b> — {kcal} ккал і спліт «{split}»: що лишити, що підправити','<b>Знайдемо, що гальмує</b> саме тебе: харчування, тренування, сон чи система','<b>Покажу застосунки</b> Sculpt Diary і Sculpt Nutrition наживо','<b>Скажу чесно</b>, чи зможу допомогти. Не підходимо — просто розійдемося'],
+ howH:'Як працює наставництво',
+ how:[['Безкоштовно','Дзвінок 30 хвилин','Розбираємо твою ситуацію і вирішуємо, чи підходимо одне одному.'],['До 5 робочих днів','Твоя персональна система','Програма тренувань, харчування і доступ до застосунків під твоє тіло та графік.'],['Щотижня','Супровід до результату','Дзвінки 1:1, коригування та особистий чат — поки не навчишся тримати форму сам.']],
+ resH:'Результати учнів', before:'До', after:'Після',
+ res:[['sebastian','+7 кг м’язів','Себастіан · 8 місяців'],['vanya','Сушка без втрати м’язів','Ваня · 2,5 місяця'],['vitalik','−14 кг і рельєф','Віталік · 94 → 80 кг']],
+ appsH:'План у кишені', appsP:'На наставництві твоя програма й харчування живуть у моїх застосунках: тренування на сьогодні, таймер відпочинку, прогрес по вагах, меню під твої КБЖВ і заміна страв в один тап.',
+ bookL:'Запис на дзвінок', free:'Безкоштовно · 30 хвилин', step:'Питання {i} з {n}', back:'← Назад',
+ qBlock:'Що тебе найбільше зупиняє?', qExp:'Як довго ти вже тренуєшся?', qReady:'Готовий інвестувати у свою трансформацію?', qReadyH:'Наставництво — платний формат. Дзвінок — безкоштовний.',
+ oBlock:{food:'Не розумію, як правильно харчуватися',train:'Не розумію, як правильно тренуватися',system:'Немає структури й системності',all:'Все разом'},
+ oExp:{m2:'Кілька місяців',m6:'Більше 6 місяців',y12:'1–2 роки',y23:'2–3 роки',y35:'3–5 років',y5:'5+ років'},
+ oReady:{yes:'Так, готовий!',no:'Ні, поки не готовий'},
+ qC:'Як з тобою зв’язатися?', qCH:'Сюди прийде підтвердження і посилання на дзвінок.', name:'Ім’я', email:'Email', ig:'Instagram', pick:'Обрати час',
+ errName:'Напиши, як тебе звати', errEmail:'Перевір email — здається, в ньому помилка',
+ calL:'Останній крок', calT:'Обери зручний час', calNote:'Все вже підставлено — обери час і підтверди запис кнопкою «Schedule Event».', calWait:'Завантажую календар…', calAlt:'Календар не завантажився?', calAltL:'Відкрити в новій вкладці',
+ nofitT:'Дякую за чесність 🙌', nofitP:'Наставництво — платний формат, тож дзвінок зараз навряд чи буде корисним. Твій план лишається з тобою, а в моєму Telegram-боті — безкоштовні гайди з тренувань, харчування і різних ситуацій.', nofitB:'Забрати гайди',
+ doneT:'Готово, ти записаний! 🎉', doneP:'Підтвердження і посилання на дзвінок прийдуть на пошту. Зроби скриншот запису й напиши мені в Instagram — підготуюся особисто під тебе.', doneB:'Написати @t1beriy'
+}};
+// ответы, как их ждёт форма Calendly (точно как на основном сайте)
+var CAL_ANS={
+  goal:{muscle:'Набрать мышцы', fat:'Cжечь жир', both:'Сжечь жир и Набрать мышцы', recomp:'Рекомпозиция'},
+  block:{food:'не понимаю как питаться правильно', train:'не понимаю как тренироваться правильно', system:'у меня нету структуры/системности', all:'все вместе ^'},
+  exp:{m2:'пару месяцев', m6:'больше 6 месяцев', y12:'1-2 года', y23:'2-3 года', y35:'3-5 лет', y5:'5+ лет'},
+  ready:{yes:'Да, готов!', no:'Нет, на самом деле не готов.'}
+};
+var BK={step:'block',hist:[],ans:{}};
+
+function warmHTML(r,pr){
+  var w=W[LANG], S=L(), risks=[];
+  var pains=(A.pain||[]).filter(function(x){return x!=='none'});
+  if(A.goal==='gain') risks.push(w.r.gainPlat); else risks.push(w.r.plateau);
+  if(pains.length){var pn={back:S.pBack,knee:S.pKnee,shoulder:S.pShoulder};risks.push([fmt(w.r.pain[0],{p:pains.map(function(x){return pn[x].toLowerCase()}).join(', ')}),w.r.pain[1]])}
+  if(A.exp==='new') risks.push(w.r.newbie);
+  if(+A.sleep<=2) risks.push(w.r.sleep);
+  if(A.goal==='lose') risks.push(w.r.lose);
+  risks.push(w.r.alone);
+  risks=risks.slice(0,3);
+  var gets=w.gets.map(function(x){return fmt(x,{kcal:r.kcal.toLocaleString('ru-RU'),split:S.splits[pr.split]})});
+  return '<div class="warm dark" id="warm">'+
+   '<span class="eyebrow">'+esc(w.eyebrow)+'</span><h2 class="h2">'+esc(fmt(w.h,{n:A.name}))+'</h2><p class="lead">'+esc(w.lead)+'</p>'+
+   '<div class="wsec"><h3>'+esc(w.risksH)+'</h3><div class="risks">'+risks.map(function(x){return '<div class="risk"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>'}).join('')+'</div></div>'+
+   '<div class="wsec"><h3>'+esc(w.vsH)+'</h3><div class="vs"><div class="self"><small>'+esc(w.self)+'</small><ul>'+w.selfL.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div class="with"><small>'+esc(w.withL)+'</small><ul>'+w.withLi.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div></div>'+
+   '<div class="wsec"><h3>'+esc(w.resH)+'</h3><div class="ba">'+w.res.map(function(x){return '<div class="ba-c"><div class="ba-img"><img src="'+IMG+x[0]+'-before.webp" alt="" loading="lazy"><img src="'+IMG+x[0]+'-after.webp" alt="" loading="lazy"><span>'+esc(w.before)+'</span><span>'+esc(w.after)+'</span></div><div class="ba-t"><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></div></div>'}).join('')+'</div></div>'+
+   '<div class="wsec"><h3>'+esc(w.getsH)+'</h3><ul class="gets">'+gets.map(function(x,i){return '<li><i>'+(i+1)+'</i><span>'+x+'</span></li>'}).join('')+'</ul></div>'+
+   '<div class="wsec"><h3>'+esc(w.howH)+'</h3><div class="how">'+w.how.map(function(x){return '<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b><p>'+esc(x[2])+'</p></div>'}).join('')+'</div></div>'+
+   '<div class="wsec apps"><div class="ph2"><img src="'+IMG+'app/diary-home.webp" alt="Sculpt Diary" loading="lazy"><img src="'+IMG+'app/nutrition-day.webp" alt="Sculpt Nutrition" loading="lazy"></div><div><h3 style="font-family:var(--h);font-weight:600;font-size:clamp(19px,2vw,24px)">'+esc(w.appsH)+'</h3><p>'+esc(w.appsP)+'</p></div></div>'+
+   '<div class="book" id="book"></div>'+
+  '</div>';
+}
+
+function bindWarm(){
+  [].forEach.call(document.querySelectorAll('[data-tobook]'),function(a){a.onclick=function(e){e.preventDefault();track('plan_book_click');$('book').scrollIntoView({behavior:'smooth',block:'start'})}});
+  [].forEach.call(document.querySelectorAll('[data-w]'),function(el){el.textContent=W[LANG][el.dataset.w]});
+  BK.ans.goal={lose:'fat',gain:'muscle',recomp:'recomp',tone:'both'}[A.goal];
+  if(!BK.ans.name)BK.ans.name=A.name||'';
+  if(!BK.ans.insta&&A.contact&&!/^\+?\d/.test(A.contact))BK.ans.insta=String(A.contact).replace(/^https?:\/\/(www\.)?(instagram\.com|t\.me)\//i,'').replace(/^@+/,'').replace(/[\/?#].*$/,'').trim();
+  renderBook();
+  if(BK.step==='cal')loadCalendly();
+  warmCalendly();
+}
+
+var BK_ORDER=['block','exp','ready','contact'];
+function renderBook(){
+  var w=W[LANG], b=$('book'); if(!b)return; var st=BK.step, i=BK_ORDER.indexOf(st);
+  var h='<div class="book-h"><small>'+esc(w.bookL)+' · '+esc(w.free)+'</small>'+(BK.hist.length&&st!=='done'?'<button class="lnk" type="button" id="bkBack">'+esc(w.back)+'</button>':'')+'</div>';
+  if(i>-1) h+='<div class="bar"><i style="width:'+Math.round((i+1)/(BK_ORDER.length+1)*100)+'%"></i></div><small style="font-size:12.5px;color:var(--muted-2);font-weight:600">'+esc(fmt(w.step,{i:i+1,n:BK_ORDER.length}))+'</small>';
+  var opt=function(k,map,two){var cur=BK.ans[k];return '<div class="opts'+(two?' two':'')+'">'+Object.keys(map).map(function(v){return '<button type="button" class="opt'+(cur===v?' on':'')+'" data-bk="'+k+'" data-v="'+v+'"><span><b>'+esc(map[v])+'</b></span><span class="ck">✓</span></button>'}).join('')+'</div>'};
+  if(st==='block') h+='<h3 style="margin-top:8px">'+esc(w.qBlock)+'</h3><div style="height:8px"></div>'+opt('block',w.oBlock);
+  else if(st==='exp') h+='<h3 style="margin-top:8px">'+esc(w.qExp)+'</h3><div style="height:8px"></div>'+opt('exp',w.oExp,true);
+  else if(st==='ready') h+='<h3 style="margin-top:8px">'+esc(w.qReady)+'</h3><p class="qhint">'+esc(w.qReadyH)+'</p>'+opt('ready',w.oReady);
+  else if(st==='contact') h+='<h3 style="margin-top:8px">'+esc(w.qC)+'</h3><p class="qhint">'+esc(w.qCH)+'</p>'+
+    '<label class="fld"><span>'+esc(w.name)+'</span><input class="inp" id="bkName" autocomplete="given-name" maxlength="60" value="'+esc(BK.ans.name||'')+'"></label>'+
+    '<label class="fld"><span>'+esc(w.email)+'</span><input class="inp" id="bkEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" value="'+esc(BK.ans.email||'')+'"></label>'+
+    '<label class="fld"><span>'+esc(w.ig)+'</span><input class="inp" id="bkIg" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="@username" maxlength="80" value="'+esc(BK.ans.insta?'@'+BK.ans.insta:'')+'"></label>'+
+    '<div class="err" id="bkErr"></div><button class="btn" type="button" id="bkGo" style="max-width:520px;width:100%"><span>'+esc(w.pick)+'</span><span class="arr">→</span></button>';
+  else if(st==='cal') h+='<small style="font-size:13px;font-weight:600;color:var(--muted)">'+esc(w.calL)+'</small><h3 style="margin-top:6px">'+esc(w.calT)+'</h3><p class="qhint">'+esc(w.calNote)+'</p><div class="calbox" id="calBox"><div class="calwait"><div><i></i>'+esc(w.calWait)+'</div></div></div><p class="calalt">'+esc(w.calAlt)+' <a id="calLink" href="'+esc(calUrl())+'" target="_blank" rel="noopener">'+esc(w.calAltL)+'</a></p>';
+  else if(st==='nofit') h+='<div class="done"><h3>'+esc(w.nofitT)+'</h3><p class="qhint" style="max-width:620px">'+esc(w.nofitP)+'</p><a class="btn" href="'+esc(CFG.TELEGRAM)+'" target="_blank" rel="noopener" id="bkGuides"><span>'+esc(w.nofitB)+'</span><span class="arr">→</span></a></div>';
+  else if(st==='done') h+='<div class="done"><h3>'+esc(w.doneT)+'</h3><p class="qhint" style="max-width:620px">'+esc(w.doneP)+'</p><a class="btn" href="https://ig.me/m/t1beriy" target="_blank" rel="noopener"><span>'+esc(w.doneB)+'</span><span class="arr">→</span></a></div>';
+  b.innerHTML='<div class="scr">'+h+'</div>';
+  var back=$('bkBack'); if(back) back.onclick=function(){BK.step=BK.hist.pop()||'block';renderBook()};
+  [].forEach.call(b.querySelectorAll('[data-bk]'),function(o){o.onclick=function(){
+    var k=o.dataset.bk; BK.ans[k]=o.dataset.v; [].forEach.call(b.querySelectorAll('[data-bk]'),function(x){x.classList.toggle('on',x===o)});
+    track('book_'+k,{value:o.dataset.v});
+    setTimeout(function(){bkGo(k==='ready'?(o.dataset.v==='no'?'nofit':'contact'):BK_ORDER[BK_ORDER.indexOf(k)+1])},220)}});
+  var go=$('bkGo'); if(go){
+    var sub=function(){var n=$('bkName').value.trim(),m=$('bkEmail').value.trim(),ig=$('bkIg').value;
+      if(n.length<2){$('bkErr').textContent=w.errName;$('bkName').focus();return}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){$('bkErr').textContent=w.errEmail;$('bkEmail').focus();return}
+      BK.ans.name=n;BK.ans.email=m;BK.ans.insta=String(ig||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[\/?#].*$/,'').replace(/^@+/,'').replace(/\s+/g,'');
+      track('book_contact');sendBooking();bkGo('cal');loadCalendly()};
+    go.onclick=sub;['bkName','bkEmail','bkIg'].forEach(function(id){onEnter(id,sub)});
+  }
+  var gd=$('bkGuides'); if(gd) gd.onclick=function(){track('guides_bot')};
+}
+function bkGo(st){BK.hist.push(BK.step);BK.step=st;renderBook();var b=$('book');var r=b.getBoundingClientRect();if(r.top<0)b.scrollIntoView({behavior:'smooth',block:'start'})}
+
+function calUrl(){
+  var a=BK.ans, u=new URL(CFG.CALENDLY), pre=[];
+  var summary='goal:'+a.goal+'|block:'+a.block+'|exp:'+a.exp+'|ready:'+a.ready+'|lang:'+LANG+'|plan:'+A.goal+'/'+A.days+'x/'+A.place;
+  if(a.insta)pre.push('a4='+encodeURIComponent('@'+a.insta));
+  if(a.name)pre.push('name='+encodeURIComponent(a.name));
+  if(a.email)pre.push('email='+encodeURIComponent(a.email));
+  [['a1','goal'],['a2','block'],['a3','exp'],['a5','ready']].forEach(function(p){var v=CAL_ANS[p[1]][a[p[1]]];if(v)pre.push(p[0]+'='+encodeURIComponent(v))});
+  u.searchParams.set('hide_gdpr_banner','1');u.searchParams.set('hide_event_type_details','1');u.searchParams.set('hide_landing_page_details','1');
+  u.searchParams.set('background_color','ffffff');u.searchParams.set('text_color','0a0a0a');u.searchParams.set('primary_color','0a0a0a');
+  u.searchParams.set('utm_source','plan');u.searchParams.set('utm_medium','leadmagnet');u.searchParams.set('utm_content',summary);
+  return u.toString().replace(/\+/g,'%20')+(pre.length?'&'+pre.join('&'):'');
+}
+var calWarmed=false;
+function warmCalendly(){
+  if(calWarmed||document.getElementById('calendly-js'))return; calWarmed=true;
+  var sc=document.createElement('script');sc.id='calendly-js';sc.async=true;sc.src='https://assets.calendly.com/assets/external/widget.js';
+  sc.onload=function(){if(window.__calPending)window.__calPending()};document.head.appendChild(sc);
+}
+function loadCalendly(){
+  var url=calUrl();
+  function init(){var box=$('calBox');if(!box)return;var w=document.createElement('div');w.className='calendly-inline-widget';box.appendChild(w);
+    try{window.Calendly.initInlineWidget({url:url,parentElement:w})}catch(e){}
+    window.__calPending=null}
+  if(window.Calendly)return init();
+  window.__calPending=init; warmCalendly();
+}
+addEventListener('message',function(e){
+  if(!e.origin||e.origin.indexOf('calendly.com')===-1||!e.data||!e.data.event)return;
+  var box=$('calBox');
+  if(e.data.event==='calendly.page_height'&&box&&e.data.payload){var h=parseInt(e.data.payload.height,10);var w=box.querySelector('.calendly-inline-widget');if(w&&h>300){w.style.height=(h+4)+'px';var wt=box.querySelector('.calwait');if(wt)wt.remove()}}
+  if(e.data.event==='calendly.event_type_viewed'&&box){var wt2=box.querySelector('.calwait');if(wt2)wt2.remove()}
+  if(e.data.event==='calendly.date_and_time_selected')track('booking_time_selected');
+  if(e.data.event==='calendly.event_scheduled'){track('booking_scheduled',{source:'plan'});try{if(window.fbq)fbq('track','Schedule')}catch(_){}BK.hist=[];BK.step='done';renderBook();$('book').scrollIntoView({behavior:'smooth',block:'start'})}
+});
+function sendBooking(){
+  if(!CFG.LEAD_URL)return;
+  var a=BK.ans;
+  try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ts:new Date().toISOString(),type:'booking',name:a.name,contact:(a.insta?'@'+a.insta+' · ':'')+a.email,goal:A.goal,block:a.block,exp:a.exp,ready:a.ready,lang:LANG,page:location.href}),keepalive:true}).catch(function(){})}catch(e){}
+}
+// мобильная кнопка записи: видна, пока смотришь план, прячется у формы записи
+addEventListener('scroll',function(){var s2=$('sticky2'),b=$('book');if(!s2)return;if(!b||!document.body.classList.contains('has-res')){s2.classList.remove('show');return}
+  var res=$('result').getBoundingClientRect(),br=b.getBoundingClientRect();s2.classList.toggle('show',res.top<innerHeight*.3&&br.top>innerHeight*.9&&BK.step!=='done')},{passive:true});
+
+// восстановление готового плана при повторном визите
+(function(){
+  try{var s=localStorage.getItem('sc_answers');if(s&&localStorage.getItem('sc_done')){A=JSON.parse(s);applyLang();document.querySelectorAll('[data-i]');showResult();window.scrollTo(0,0);return}}catch(e){}
+  applyLang();
+})();
+</script>
+</body>
+</html>
