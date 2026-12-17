@@ -3,20 +3,20 @@ import datetime as dt
 import json
 import os
 import sys
-import urllib.parse
-import urllib.request
 
 GA_PROPERTY = "570638148"
 SITE = "tiberiy.online"
 
 
 def http_json(url, data=None, headers=None):
-    body = json.dumps(data).encode() if data is not None else None
-    req = urllib.request.Request(url, data=body, headers=headers or {})
-    if body is not None:
-        req.add_header("Content-Type", "application/json")
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode())
+    import requests
+    if data is None:
+        r = requests.get(url, headers=headers or {}, timeout=60)
+    else:
+        r = requests.post(url, json=data, headers=headers or {}, timeout=60)
+    if r.status_code >= 400:
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+    return r.json()
 
 
 # ---------- Google Analytics ----------
@@ -171,12 +171,13 @@ def clarity_section():
 
 
 def send(text):
+    import requests
     tok = os.environ["TG_TOKEN"].strip()
     chat = os.environ["TG_CHAT_ID"].strip()
-    data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML",
-                                   "disable_web_page_preview": "true"}).encode()
-    with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data, timeout=30) as r:
-        r.read()
+    r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=30, data={
+        "chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"})
+    if r.status_code >= 400:
+        raise RuntimeError(f"Telegram HTTP {r.status_code}: {r.text[:200]}")
 
 
 def main():
@@ -188,7 +189,10 @@ def main():
     try:
         parts += ga_section()
     except Exception as e:  # noqa: BLE001
-        errors.append(f"Google Analytics: {e}")
+        if "403" in str(e):
+            parts += ["ℹ️ Google Analytics ще підключається: цифри відвідувачів і воронки з'являться в наступних звітах."]
+        else:
+            errors.append(f"Google Analytics: {e}")
     try:
         parts += clarity_section()
     except Exception as e:  # noqa: BLE001
