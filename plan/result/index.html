@@ -845,7 +845,7 @@ var MAIN={squat:1,legpress:1,hinge:1,thrust:1,hpush:1,incline:1,vpush:1,vpull:1,
 var DAYSM={
  FB_A:['hpush','squat','hpull','lateral','curl','triceps','core'],
  FB_B:['vpull','hinge','fly','vpush','triceps2','curl2','lunge'],
- FB_C:['incline','legpress','hpull2','rear','curl','triceps','thrust']
+ FB_C:['incline','legpress','hpull2','rear','curl','triceps','legcurl']
 };
 var DAYS={
  FB_A:['squat','hpush','hpull','hinge','lateral','core','curl'],
@@ -984,10 +984,10 @@ function calc(a){
   var kcal=tdee*(1+adj);
   var floor=Math.max(bmr*1.0,m?1500:1200); if(kcal<floor)kcal=floor;
   kcal=Math.round(kcal/10)*10;
-  // референсный вес для белка/жиров: при BMI>27 — вес при BMI 25
-  var ref=bmi>27?25*Math.pow(h/100,2):w;
-  var pK={lose:2.0,gain:1.8,recomp:2.2,tone:1.6}[a.goal];
-  var P=Math.round(ref*pK);
+  // білок: 2 г на кг цільової ваги; без цілі при зайвій вазі (BMI>27) — на «суху» вагу (BMI 25)
+  var tw=+a.target||0;
+  var ref=(tw&&(a.goal==='lose'||a.goal==='gain'))?tw:(bmi>27?25*Math.pow(h/100,2):w);
+  var P=Math.round(ref*2);
   var F=Math.round(Math.max(ref*(m?0.9:1.0),kcal*(m?0.22:0.27)/9));
   var C=Math.round((kcal-P*4-F*9)/4);
   if(C<60){C=60;F=Math.round((kcal-P*4-C*4)/9)}
@@ -1030,6 +1030,10 @@ function buildProgram(a){
   var used={};
   var out=days.map(function(key,di){
     var pats=((a.sex!=='f'&&DAYSM[key])||DAYS[key]).slice();
+    // чоловікам без сідничного містка; при болях у колінах — місток замість випадів/розгинань
+    if(a.sex!=='f'){var kn=(a.pain||[]).indexOf('knee')>-1;
+      pats=pats.map(function(p){if(kn&&(p==='lunge'||p==='legext'))return 'thrust';if(!kn&&p==='thrust')return pats.indexOf('legcurl')<0?'legcurl':'legext';return p});
+      pats=pats.filter(function(p,i){return pats.indexOf(p)===i})}
     // фокус: вставить упражнения на приоритетные зоны после первых двух
     var extra=[], coreX=null;
     var isUp=key==='UP_A'||key==='UP_B'||key==='PUSH'||key==='PULL', isLo=key==='LO_A'||key==='LO_B'||key==='LEGS';
@@ -1075,7 +1079,7 @@ function finish(){
     for(var i=0;i<li.length;i++)li[i].classList.toggle('on',p>=(i+1)/(li.length+.3));
     if(p<1)requestAnimationFrame(tick);else setTimeout(goResult,350)})(t0);
 }
-var BUILD='20261217131814';
+var BUILD='20261217132144';
 function vu(u){return u?u+(u.indexOf('?')>-1?'&':'?')+'v='+BUILD:u}
 var DS=document.documentElement.dataset, RES_URL=DS.res?vu(DS.res):'#result', HOME_URL=DS.home?vu(DS.home):'', CALL_URL=DS.call?vu(DS.call):'#call';
 // свіжа версія: браузери (особливо Instagram) показують збережену копію — перевіряємо й перезавантажуємо
