@@ -130,8 +130,8 @@ body{background:var(--ink)}
 .qs b{display:block;font:700 13.5px/1.2 var(--h);color:var(--muted-2);letter-spacing:-.01em}
 .qs.on b,.qs.done b{color:var(--ink)}
 .qs small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.3}
-.me{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;max-width:660px;margin:34px auto 0;text-align:left;background:#141414;border:1px solid #2a2a2a;border-radius:24px;padding:16px}
-.me .ph{width:150px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2a3a46,#0f0f0f)}
+.me{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;max-width:660px;margin:34px auto 0;text-align:left}
+.me .ph{width:150px;aspect-ratio:4/5;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .me .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
 .me b.nm{display:block;font:800 22px/1.1 var(--h);text-transform:uppercase;letter-spacing:-.01em}
 .me p{margin:8px 0 12px;color:#cfcfcf;font-size:15px}
@@ -335,7 +335,7 @@ body.has-res .res{display:block}
   .thumbs img{width:34px;height:34px}
   .rc{width:200px}.rc .lbl b{font-size:19px}
   .qsteps{padding:16px 6px 14px}.qs .n{width:38px;height:38px;font-size:15px}.qs b{font-size:12px}.qs small{font-size:11px}
-  .me{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px}.me .ph{width:110px}.me b.nm{font-size:18px}.me p{font-size:14px}
+  .me{grid-template-columns:110px minmax(0,1fr);gap:14px}.me .ph{width:110px}.me b.nm{font-size:18px}.me p{font-size:14px}
   .chips span{font-size:12px;padding:7px 9px}
   .card{border-radius:24px}
   .qbody{padding:16px 16px 18px}
@@ -452,6 +452,16 @@ body.has-res .res{display:block}
 .calwait i{display:block;width:34px;height:34px;margin:0 auto 10px;border-radius:50%;border:3px solid var(--soft-2);border-top-color:var(--ink);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .calalt{font-size:13.5px;color:var(--muted);margin-top:12px}
+.calbox.picked{box-shadow:0 0 0 3px #8fb3cb}
+.calhint{display:flex;align-items:center;gap:12px;margin-top:12px;background:#0a0a0a;color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px;line-height:1.4;animation:hintp 1.4s ease-in-out infinite}
+.calhint[hidden]{display:none}
+.calhint span{flex:none;width:34px;height:34px;border-radius:50%;background:#8fb3cb;color:#0a0a0a;display:grid;place-items:center;font-size:20px;font-weight:800;animation:hintu 1s ease-in-out infinite}
+@keyframes hintp{50%{box-shadow:0 0 0 6px rgba(143,179,203,.35)}}
+@keyframes hintu{50%{transform:translateY(-5px)}}
+.calhelp{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted)}
+.calhelp b{color:var(--ink)}
+.calhelp div{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.calhelp a{flex:1;min-width:130px;text-align:center;border:1.5px solid var(--ink);border-radius:999px;padding:11px 14px;font-weight:700;color:var(--ink)}
 .calalt a{text-decoration:underline}
 .done{padding:10px 0}
 .done .btn{margin-top:16px}
@@ -550,7 +560,6 @@ body.has-res .res{display:block}
     <div class="me">
       <div class="ph"><img src="../img/cta.webp" alt="Тиберий" loading="lazy"></div>
       <div><b class="nm" data-i="meH">Тиберий</b><p data-i="meP">Был худым новичком без понимания, что есть и как тренироваться. 7 лет искал систему, которая работает. Теперь веду учеников онлайн 1:1.</p>
-      <div class="chips"><span data-i="me1"><em>7</em> лет в зале</span><span data-i="me2"><em>1:1</em> наставничество</span><span data-i="me3"><em>2</em> своих приложения</span></div></div>
     </div>
     <p class="legal" data-i="legal">Твои данные вижу только я и использую лишь для связи по тренировкам.</p>
   </div>
@@ -607,6 +616,7 @@ ru:{
  qJob:'Какая у тебя активность в течение дня?', qJobHint:'Без учёта тренировок', jSit:'Сидячая', jSitT:'Офис, IT, за рулём · до 5 000 шагов', jMix:'Смешанная', jMixT:'Иногда хожу пешком · 5–8 тыс. шагов', jAct:'Активная', jActT:'Много на ногах · 8–12 тыс. шагов', jPhys:'Физический труд', jPhysT:'Стройка, склад, курьер',
  qExp:'Какой у тебя опыт тренировок?', eNew:'Новичок', eNewT:'Не тренируюсь или меньше 6 месяцев', eMid:'Средний', eMidT:'6 месяцев – 2 года регулярно', eAdv:'Опытный', eAdvT:'Больше 2 лет, знаю технику',
  qPlace:'Где будешь тренироваться?', pGym:'В зале', pGymT:'Тренажёры, штанга, гантели', pDb:'Дома с гантелями', pDbT:'Гантели, резинки, скамья или стул', pBw:'Дома без инвентаря', pBwT:'Только вес тела',
+ qInvest:'Если бы я гарантировал, что ты на 100% придёшь в форму, — сколько ты готов инвестировать в месяц?', qInvestHint:'Честно. Это просто вопрос — ни к чему не обязывает', iv1:'До 100 € в месяц', iv2:'100–250 € в месяц', iv3:'250–500 € в месяц', iv4:'500 € и больше', iv0:'Пока не готов инвестировать',
  qBusy:'Насколько ты занят по жизни?', qBusyHint:'Подстрою длительность тренировок под твой график', bV:'Очень занят', bVT:'Работа или бизнес с утра до ночи', bB:'Занят, но время найду', bBT:'Плотный график, но 3 часа в неделю есть', bF:'Время есть', bFT:'Гибкий график', bU:'Нестабильно', bUT:'Командировки, смены, разъезды',
  qTried:'Что уже пробовал, чтобы это решить?', trDiet:'Диеты и ограничения в еде', trYt:'Программы с YouTube или из интернета', trGym:'Зал самостоятельно', trHome:'Тренировки дома', trCoach:'Тренер или онлайн-коуч', trNone:'Ничего серьёзного',
  qStop:'Что мешало дойти до результата?', stFood:'Срываюсь в питании', stTime:'Нет времени', stSystem:'Не знаю, что делать — каша из советов', stQuit:'Бросаю через 2–3 недели', stStuck:'Вес стоит, результата нет', stAlone:'Некому отчитываться — пропадает мотивация',
@@ -687,6 +697,7 @@ uk:{
  qJob:'Яка в тебе активність протягом дня?', qJobHint:'Без урахування тренувань', jSit:'Сидяча', jSitT:'Офіс, IT, за кермом · до 5 000 кроків', jMix:'Змішана', jMixT:'Іноді ходжу пішки · 5–8 тис. кроків', jAct:'Активна', jActT:'Багато на ногах · 8–12 тис. кроків', jPhys:'Фізична праця', jPhysT:'Будова, склад, кур’єр',
  qExp:'Який у тебе досвід тренувань?', eNew:'Новачок', eNewT:'Не тренуюся або менше 6 місяців', eMid:'Середній', eMidT:'6 місяців – 2 роки регулярно', eAdv:'Досвідчений', eAdvT:'Більше 2 років, знаю техніку',
  qPlace:'Де будеш тренуватися?', pGym:'У залі', pGymT:'Тренажери, штанга, гантелі', pDb:'Вдома з гантелями', pDbT:'Гантелі, гумки, лава або стілець', pBw:'Вдома без інвентарю', pBwT:'Лише вага тіла',
+ qInvest:'Якби я гарантував, що ти на 100% прийдеш у форму, — скільки ти готовий інвестувати на місяць?', qInvestHint:'Чесно. Це просто питання — ні до чого не зобов’язує', iv1:'До 100 € на місяць', iv2:'100–250 € на місяць', iv3:'250–500 € на місяць', iv4:'500 € і більше', iv0:'Поки не готовий інвестувати',
  qBusy:'Наскільки ти зайнятий по життю?', qBusyHint:'Підлаштую тривалість тренувань під твій графік', bV:'Дуже зайнятий', bVT:'Робота чи бізнес з ранку до ночі', bB:'Зайнятий, але час знайду', bBT:'Щільний графік, але 3 години на тиждень є', bF:'Час є', bFT:'Гнучкий графік', bU:'Нестабільно', bUT:'Відрядження, зміни, роз’їзди',
  qTried:'Що вже пробував, щоб це вирішити?', trDiet:'Дієти й обмеження в їжі', trYt:'Програми з YouTube або з інтернету', trGym:'Зал самостійно', trHome:'Тренування вдома', trCoach:'Тренер або онлайн-коуч', trNone:'Нічого серйозного',
  qStop:'Що заважало дійти до результату?', stFood:'Зриваюся в харчуванні', stTime:'Немає часу', stSystem:'Не знаю, що робити — каша з порад', stQuit:'Кидаю через 2–3 тижні', stStuck:'Вага стоїть, результату немає', stAlone:'Нема перед ким звітувати — зникає мотивація',
@@ -835,6 +846,7 @@ var Q=[
  {k:'pain',type:'multi',none:'none',opts:[['back','pBack','','🦴'],['knee','pKnee','','🦵'],['shoulder','pShoulder','','💢'],['none','pNone','','✅']]},
  {k:'focus',type:'multi',two:true,none:'none',opts:function(){var o=[['chest','fChest','','🫁'],['back','fBack','','🔙'],['shoulders','fShoulders','','🎯'],['arms','fArms','','💪'],['glutes','fGlutes','','🍑'],['legs','fLegs','','🦵'],['abs','fAbs','','🧱'],['none','fNone','','⚖️']];if(A.sex==='f'){o=[o[4],o[6],o[5],o[1],o[3],o[2],o[0],o[7]]}return o}},
  {k:'sleep',type:'one',opts:[['1','sl1','','😵'],['2','sl2','','😐'],['3','sl3','','😌'],['4','sl4','','😴']]},
+ {k:'invest',type:'one',opts:[['100','iv1','','💶'],['250','iv2','','💶'],['500','iv3','','💶'],['500+','iv4','','💎'],['none','iv0','','🙅']]},
  {k:'contact',type:'contact'}
 ];
 function visibleQ(){return Q.filter(function(q){return !q.show||q.show()})}
@@ -1028,7 +1040,7 @@ function sendLead(){
   try{localStorage.setItem('sc_answers',JSON.stringify(A))}catch(e){}
   if(!CFG.LEAD_URL)return;
   var r=calc(A);
-  var payload={ts:new Date().toISOString(),lang:LANG,name:A.name,contact:A.contact,sex:A.sex,age:A.age,height:A.height,weight:A.weight,target:A.target||'',goal:A.goal,job:A.job,busy:A.busy,tried:(A.tried||[]).join(', '),stop:(A.stop||[]).join(', '),exp:A.exp,place:A.place,days:'3',time:A.time,pain:(A.pain||[]).join(', '),focus:(A.focus||[]).join(', '),sleep:A.sleep,meals:A.meals,kcal:r.kcal,protein:r.P,fat:r.F,carbs:r.C,page:location.href,ref:document.referrer};
+  var payload={ts:new Date().toISOString(),lang:LANG,name:A.name,contact:A.contact,sex:A.sex,age:A.age,height:A.height,weight:A.weight,target:A.target||'',goal:A.goal,job:A.job,busy:A.busy,tried:(A.tried||[]).join(', '),stop:(A.stop||[]).join(', '),invest:A.invest,exp:A.exp,place:A.place,days:'3',time:A.time,pain:(A.pain||[]).join(', '),focus:(A.focus||[]).join(', '),sleep:A.sleep,meals:A.meals,kcal:r.kcal,protein:r.P,fat:r.F,carbs:r.C,page:location.href,ref:document.referrer};
   try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true}).catch(function(){})}catch(e){}
 }
 
@@ -1120,7 +1132,7 @@ function chart(ws,bs){
   s+='<circle cx="'+x(0)+'" cy="'+y(ws[0])+'" r="5" fill="#fff" stroke="#0a0a0a" stroke-width="2.5"/><circle cx="'+x(12)+'" cy="'+y(ws[12])+'" r="6" fill="#0a0a0a"/>';
   return s+'</svg>';
 }
-function restart(){try{localStorage.removeItem('sc_done');localStorage.removeItem('sc_answers')}catch(e){}if(document.body.classList.contains('resv')){if(HOME_URL)location.href=HOME_URL;else{location.hash='';location.reload()}return}setSteps(1);A={name:A.name};BK={step:'block',hist:[],ans:{}};step=0;hist=[];document.body.classList.remove('has-res');$('result').innerHTML='';try{localStorage.removeItem('sc_done')}catch(e){}render();location.hash='';document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
+function restart(){try{localStorage.removeItem('sc_done');localStorage.removeItem('sc_answers')}catch(e){}if(document.body.classList.contains('resv')){if(HOME_URL)location.href=HOME_URL;else{location.hash='';location.reload()}return}setSteps(1);A={name:A.name};BK={step:'contact',hist:[],ans:{}};step=0;hist=[];document.body.classList.remove('has-res');$('result').innerHTML='';try{localStorage.removeItem('sc_done')}catch(e){}render();location.hash='';document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
 
 /* =========================================================
    ЯЗЫК / UI
@@ -1144,7 +1156,7 @@ ru:{
  ctaTop:'Записаться на бесплатный созвон', ctaSticky:'Созвон · <s>100 €</s> <b class="fr">Бесплатно</b>',
  eyebrow:'Последний шаг', h:'{n}, план твой. Что дальше?',
  lead:'План бесплатный и остаётся с тобой. Можешь идти с ним сам. Но сначала честно посмотри, чем обычно заканчиваются оба пути.',
- vsSolo:'Сам, с планом', vsMe:'Со мной', soloN:'2 из 10', meN:'8 из 10', soloS:'доходят до 12-й недели', meS:'доходят до результата',
+ vsSolo:'Сам, с планом', vsMe:'Со мной', soloN:'2 из 10', meN:'9 из 10', soloS:'доходят до 12-й недели', meS:'доходят до результата',
  soloLi:['Первые 2–3 недели на мотивации','Завал на работе → пропуск → «начну с понедельника»','Никто не заметит, что ты пропал'],
  meLi:['Отчёт каждое воскресенье: вес, фото, тренировки','Я проверяю всё и меняю план, когда меняется тело','Пропустил — я напишу первым'],
  vsNote:'Цифры — из моего опыта ведения учеников.',
@@ -1162,7 +1174,7 @@ ru:{
  casesH:'Кейсы учеников', casesP:'Обычные ребята с работой, семьёй и плотным графиком. Отличие одно — каждую неделю они отчитывались мне. Листай →', before:'До', after:'После',
  offerL:'Созвон 1:1 · 20–30 минут', offerT:'Предлагаю созвониться на 20–30 минут', freeW:'Бесплатно', casesH2:'Люди, похожие на тебя', myH:'Мой путь', myP:'Был худым, потом «залитым» на массе. Сейчас — сухая форма. Я прошёл это сам — и знаю, как провести тебя короче.', myLb:['Худой','Залитый','Сейчас'], myCta:'Записаться на созвон', offerMeta:'',
  offerLi:['Подробно разберём твою ситуацию','Расскажу, как мы с тобой можем прийти к результату, и все условия','Всё подходит — решение за тобой. Не подходит — откажешься, а план и понимание останутся с тобой'],
- offerNote:'Беру ограниченное число учеников, поэтому сначала 4 коротких вопроса.',
+ offerNote:'Оставь контакт и выбери время — это 1 минута.', helpQ:'Не подходит ни одно время или что-то не получается?', helpA:'Напиши мне — подберём время', calHint:'Последний шаг: нажми синюю кнопку «Schedule Event» над этим блоком',
  // booking
  bookL:'Запись на созвон', free:'Бесплатно · 20–30 минут', step:'Вопрос {i} из {n}', back:'← Назад',
  qBlock:'Что тебя больше всего останавливает?', qExp:'Как долго ты уже тренируешься?', qReady:'Готов инвестировать в свою трансформацию?', qReadyH:'Наставничество — платный формат. Созвон — бесплатный.',
@@ -1179,7 +1191,7 @@ uk:{
  ctaTop:'Записатися на безкоштовний дзвінок', ctaSticky:'Дзвінок · <s>100 €</s> <b class="fr">Безкоштовно</b>',
  eyebrow:'Останній крок', h:'{n}, план твій. Що далі?',
  lead:'План безкоштовний і лишається з тобою. Можеш іти з ним сам. Але спершу чесно подивись, чим зазвичай закінчуються обидва шляхи.',
- vsSolo:'Сам, з планом', vsMe:'Зі мною', soloN:'2 з 10', meN:'8 з 10', soloS:'доходять до 12-го тижня', meS:'доходять до результату',
+ vsSolo:'Сам, з планом', vsMe:'Зі мною', soloN:'2 з 10', meN:'9 з 10', soloS:'доходять до 12-го тижня', meS:'доходять до результату',
  soloLi:['Перші 2–3 тижні на мотивації','Завал на роботі → пропуск → «почну з понеділка»','Ніхто не помітить, що ти зник'],
  meLi:['Звіт щонеділі: вага, фото, тренування','Я перевіряю все й міняю план, коли міняється тіло','Пропустив — я напишу першим'],
  vsNote:'Цифри — з мого досвіду ведення учнів.',
@@ -1197,7 +1209,7 @@ uk:{
  casesH:'Кейси учнів', casesP:'Звичайні хлопці з роботою, сім’єю і щільним графіком. Різниця одна — щотижня вони звітували мені. Гортай →', before:'До', after:'Після',
  offerL:'Дзвінок 1:1 · 20–30 хвилин', offerT:'Пропоную зідзвонитися на 20–30 хвилин', freeW:'Безкоштовно', casesH2:'Люди, схожі на тебе', myH:'Мій шлях', myP:'Був худим, потім «залитим» на масі. Зараз — суха форма. Я пройшов це сам — і знаю, як провести тебе коротше.', myLb:['Худий','Залитий','Зараз'], myCta:'Записатися на дзвінок', offerMeta:'',
  offerLi:['Детально розберемо твою ситуацію','Розповім, як ми з тобою можемо прийти до результату, і всі умови','Все підходить — рішення за тобою. Не підходить — відмовишся, а план і розуміння залишаться з тобою'],
- offerNote:'Беру обмежену кількість учнів, тому спершу 4 коротких питання.',
+ offerNote:'Залиш контакт і обери час — це 1 хвилина.', helpQ:'Не підходить жоден час або щось не виходить?', helpA:'Напиши мені — підберемо час', calHint:'Останній крок: натисни синю кнопку «Schedule Event» над цим блоком',
  bookL:'Запис на дзвінок', free:'Безкоштовно · 20–30 хвилин', step:'Питання {i} з {n}', back:'← Назад',
  qBlock:'Що тебе найбільше зупиняє?', qExp:'Як довго ти вже тренуєшся?', qReady:'Готовий інвестувати у свою трансформацію?', qReadyH:'Наставництво — платний формат. Дзвінок — безкоштовний.',
  oBlock:{food:'Не розумію, як правильно харчуватися',train:'Не розумію, як правильно тренуватися',system:'Немає структури й системності',all:'Все разом'},
@@ -1216,7 +1228,7 @@ var CAL_ANS={
   exp:{m2:'пару месяцев', m6:'больше 6 месяцев', y12:'1-2 года', y23:'2-3 года', y35:'3-5 лет', y5:'5+ лет'},
   ready:{yes:'Да, готов!', no:'Нет, на самом деле не готов.'}
 };
-var BK={step:'block',hist:[],ans:{}};
+var BK={step:'contact',hist:[],ans:{}};
 
 
 function warmHTML(r,pr){
@@ -1250,6 +1262,11 @@ function bindWarm(){
   [].forEach.call(document.querySelectorAll('[data-tobook]'),function(a){a.onclick=function(e){e.preventDefault();track('plan_book_click');($('offer')||$('book')).scrollIntoView({behavior:'smooth',block:'start'})}});
   [].forEach.call(document.querySelectorAll('[data-w]'),function(el){el.innerHTML=W[LANG][el.dataset.w]});
   BK.ans.goal={lose:'fat',gain:'muscle',recomp:'recomp',tone:'both'}[A.goal];
+  var st=A.stop||[], hf=st.indexOf('food')>-1, hs=st.indexOf('system')>-1;
+  BK.ans.block=(hf&&hs)||st.length>=3?'all':hf?'food':'system';
+  BK.ans.exp={new:'m2',mid:'y12',adv:'y23'}[A.exp]||'m6';
+  BK.ans.ready=A.invest==='none'?'no':'yes';
+  if(BK.ans.ready==='no'&&BK.step==='contact')BK.step='nofit';
   if(!BK.ans.name)BK.ans.name=A.name||'';
   if(!BK.ans.insta&&A.contact&&!/^\+?\d/.test(A.contact))BK.ans.insta=String(A.contact).replace(/^https?:\/\/(www\.)?(instagram\.com|t\.me)\//i,'').replace(/^@+/,'').replace(/[\/?#].*$/,'').trim();
   renderBook();
@@ -1257,11 +1274,11 @@ function bindWarm(){
   warmCalendly();
 }
 
-var BK_ORDER=['block','exp','ready','contact'];
+var BK_ORDER=['contact'];
 function renderBook(){
   var w=W[LANG], b=$('book'); if(!b)return; var st=BK.step, i=BK_ORDER.indexOf(st);
   var h='<div class="book-h"><small>'+esc(w.bookL)+' · '+esc(w.free)+'</small>'+(BK.hist.length&&st!=='done'?'<button class="lnk" type="button" id="bkBack">'+esc(w.back)+'</button>':'')+'</div>';
-  if(i>-1) h+='<div class="bar"><i style="width:'+Math.round((i+1)/(BK_ORDER.length+1)*100)+'%"></i></div><small style="font-size:12.5px;color:var(--muted-2);font-weight:600">'+esc(fmt(w.step,{i:i+1,n:BK_ORDER.length}))+'</small>';
+  if(i>-1&&BK_ORDER.length>1) h+='<div class="bar"><i style="width:'+Math.round((i+1)/(BK_ORDER.length+1)*100)+'%"></i></div><small style="font-size:12.5px;color:var(--muted-2);font-weight:600">'+esc(fmt(w.step,{i:i+1,n:BK_ORDER.length}))+'</small>';
   var opt=function(k,map,two){var cur=BK.ans[k];return '<div class="opts'+(two?' two':'')+'">'+Object.keys(map).map(function(v){return '<button type="button" class="opt'+(cur===v?' on':'')+'" data-bk="'+k+'" data-v="'+v+'"><span><b>'+esc(map[v])+'</b></span><span class="ck">✓</span></button>'}).join('')+'</div>'};
   if(st==='block') h+='<h3 style="margin-top:8px">'+esc(w.qBlock)+'</h3><div style="height:8px"></div>'+opt('block',w.oBlock);
   else if(st==='exp') h+='<h3 style="margin-top:8px">'+esc(w.qExp)+'</h3><div style="height:8px"></div>'+opt('exp',w.oExp,true);
@@ -1271,10 +1288,11 @@ function renderBook(){
     '<label class="fld"><span>'+esc(w.email)+'</span><input class="inp" id="bkEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" value="'+esc(BK.ans.email||'')+'"></label>'+
     '<label class="fld"><span>'+esc(w.ig)+'</span><input class="inp" id="bkIg" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="@username" maxlength="80" value="'+esc(BK.ans.insta?'@'+BK.ans.insta:'')+'"></label>'+
     '<div class="err" id="bkErr"></div><button class="btn" type="button" id="bkGo" style="max-width:520px;width:100%"><span>'+esc(w.pick)+'</span><span class="arr">→</span></button>';
-  else if(st==='cal') h+='<small style="font-size:13px;font-weight:600;color:var(--muted)">'+esc(w.calL)+'</small><h3 style="margin-top:6px">'+esc(w.calT)+'</h3><p class="qhint">'+esc(w.calNote)+'</p><div class="calbox" id="calBox"><div class="calwait"><div><i></i>'+esc(w.calWait)+'</div></div></div><p class="calalt">'+esc(w.calAlt)+' <a id="calLink" href="'+esc(calUrl())+'" target="_blank" rel="noopener">'+esc(w.calAltL)+'</a></p>';
-  else if(st==='nofit') h+='<div class="done"><h3>'+esc(w.nofitT)+'</h3><p class="qhint" style="max-width:620px">'+esc(w.nofitP)+'</p><a class="btn" href="'+esc(CFG.TELEGRAM)+'" target="_blank" rel="noopener" id="bkGuides"><span>'+esc(w.nofitB)+'</span><span class="arr">→</span></a></div>';
+  else if(st==='cal') h+='<small style="font-size:13px;font-weight:600;color:var(--muted)">'+esc(w.calL)+'</small><h3 style="margin-top:6px">'+esc(w.calT)+'</h3><p class="qhint">'+esc(w.calNote)+'</p><div class="calbox" id="calBox"><div class="calwait"><div><i></i>'+esc(w.calWait)+'</div></div></div><div class="calhint" id="calHint" hidden><span>↑</span>'+esc(w.calHint)+'</div><p class="calalt">'+esc(w.calAlt)+' <a id="calLink" href="'+esc(calUrl())+'" target="_blank" rel="noopener">'+esc(w.calAltL)+'</a></p>'+'<div class="calhelp"><p>'+esc(w.helpQ)+' <b>'+esc(w.helpA)+'</b></p><div><a href="https://t.me/t1beriy" target="_blank" rel="noopener" data-help="tg">Telegram</a><a href="https://ig.me/m/t1beriy" target="_blank" rel="noopener" data-help="ig">Instagram</a></div></div>';
+  else if(st==='nofit') h+='<div class="done"><h3>'+esc(w.nofitT)+'</h3><p class="qhint" style="max-width:620px">'+esc(w.nofitP)+'</p><a class="btn" href="'+esc(CFG.TELEGRAM)+'" target="_blank" rel="noopener" id="bkGuides"><span>'+esc(w.nofitB)+'</span><span class="arr">→</span></a>'+'<div class="calhelp"><p>'+esc(w.helpQ)+' <b>'+esc(w.helpA)+'</b></p><div><a href="https://t.me/t1beriy" target="_blank" rel="noopener" data-help="tg">Telegram</a><a href="https://ig.me/m/t1beriy" target="_blank" rel="noopener" data-help="ig">Instagram</a></div></div>'+'</div>';
   else if(st==='done') h+='<div class="done"><h3>'+esc(w.doneT)+'</h3><p class="qhint" style="max-width:620px">'+esc(w.doneP)+'</p><a class="btn" href="https://ig.me/m/t1beriy" target="_blank" rel="noopener"><span>'+esc(w.doneB)+'</span><span class="arr">→</span></a></div>';
   b.innerHTML='<div class="scr">'+h+'</div>';
+  [].forEach.call(b.querySelectorAll('[data-help]'),function(a){a.onclick=function(){track('booking_help',{via:a.dataset.help})}});
   var back=$('bkBack'); if(back) back.onclick=function(){BK.step=BK.hist.pop()||'block';renderBook()};
   [].forEach.call(b.querySelectorAll('[data-bk]'),function(o){o.onclick=function(){
     var k=o.dataset.bk; BK.ans[k]=o.dataset.v; [].forEach.call(b.querySelectorAll('[data-bk]'),function(x){x.classList.toggle('on',x===o)});
@@ -1294,14 +1312,14 @@ function bkGo(st){BK.hist.push(BK.step);BK.step=st;renderBook();var b=$('book');
 
 function calUrl(){
   var a=BK.ans, u=new URL(CFG.CALENDLY), pre=[];
-  var summary='goal:'+a.goal+'|block:'+a.block+'|exp:'+a.exp+'|ready:'+a.ready+'|lang:'+LANG+'|plan:'+A.goal+'/'+A.days+'x/'+A.place;
+  var summary='invest:'+(A.invest||'')+'|busy:'+(A.busy||'')+'|stop:'+(A.stop||[]).join(',')+'|tried:'+(A.tried||[]).join(',')+'|goal:'+A.goal+'|exp:'+A.exp+'|'+A.weight+'kg|'+A.place+'|'+LANG;
   if(a.insta)pre.push('a4='+encodeURIComponent('@'+a.insta));
   if(a.name)pre.push('name='+encodeURIComponent(a.name));
   if(a.email)pre.push('email='+encodeURIComponent(a.email));
   [['a1','goal'],['a2','block'],['a3','exp'],['a5','ready']].forEach(function(p){var v=CAL_ANS[p[1]][a[p[1]]];if(v)pre.push(p[0]+'='+encodeURIComponent(v))});
   u.searchParams.set('hide_gdpr_banner','1');u.searchParams.set('hide_event_type_details','1');u.searchParams.set('hide_landing_page_details','1');
   u.searchParams.set('background_color','ffffff');u.searchParams.set('text_color','0a0a0a');u.searchParams.set('primary_color','0a0a0a');
-  u.searchParams.set('utm_source','plan');u.searchParams.set('utm_medium','leadmagnet');u.searchParams.set('utm_content',summary);
+  u.searchParams.set('utm_source','plan');u.searchParams.set('utm_term','invest_'+(A.invest||''));u.searchParams.set('utm_medium','leadmagnet');u.searchParams.set('utm_content',summary);
   return u.toString().replace(/\+/g,'%20')+(pre.length?'&'+pre.join('&'):'');
 }
 var calWarmed=false;
@@ -1321,15 +1339,16 @@ function loadCalendly(){
 addEventListener('message',function(e){
   if(!e.origin||e.origin.indexOf('calendly.com')===-1||!e.data||!e.data.event)return;
   var box=$('calBox');
-  if(e.data.event==='calendly.page_height'&&box&&e.data.payload){var h=parseInt(e.data.payload.height,10);var w=box.querySelector('.calendly-inline-widget');if(w&&h>300){w.style.height=(h+4)+'px';var wt=box.querySelector('.calwait');if(wt)wt.remove()}}
+  if(e.data.event==='calendly.page_height'&&box&&e.data.payload){var h=parseInt(e.data.payload.height,10);var w=box.querySelector('.calendly-inline-widget');if(w&&h>300){w.style.height=(h+4)+'px';if(window.__calPicked&&Date.now()-window.__calPicked<6000)setTimeout(calToButton,120);var wt=box.querySelector('.calwait');if(wt)wt.remove()}}
   if(e.data.event==='calendly.event_type_viewed'&&box){var wt2=box.querySelector('.calwait');if(wt2)wt2.remove()}
-  if(e.data.event==='calendly.date_and_time_selected')track('booking_time_selected');
+  if(e.data.event==='calendly.date_and_time_selected'){track('booking_time_selected');window.__calPicked=Date.now();var hn=$('calHint');if(hn)hn.hidden=false;if(box)box.classList.add('picked');setTimeout(calToButton,900);setTimeout(calToButton,2200)}
   if(e.data.event==='calendly.event_scheduled'){track('booking_scheduled',{source:'plan'});try{if(window.fbq)fbq('track','Schedule')}catch(_){}BK.hist=[];BK.step='done';renderBook();$('book').scrollIntoView({behavior:'smooth',block:'start'})}
 });
+function calToButton(){var hn=$('calHint');if(!hn||hn.hidden)return;var r=hn.getBoundingClientRect();window.scrollTo({top:Math.max(0,r.bottom+scrollY-innerHeight+(innerWidth<700?110:40)),behavior:'smooth'})}
 function sendBooking(){
   if(!CFG.LEAD_URL)return;
   var a=BK.ans;
-  try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ts:new Date().toISOString(),type:'booking',name:a.name,contact:(a.insta?'@'+a.insta+' · ':'')+a.email,goal:A.goal,block:a.block,exp:a.exp,ready:a.ready,lang:LANG,page:location.href}),keepalive:true}).catch(function(){})}catch(e){}
+  try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ts:new Date().toISOString(),type:'booking',name:a.name,contact:(a.insta?'@'+a.insta+' · ':'')+a.email,goal:A.goal,invest:A.invest,busy:A.busy,stop:(A.stop||[]).join(', '),tried:(A.tried||[]).join(', '),block:a.block,exp:a.exp,ready:a.ready,lang:LANG,page:location.href}),keepalive:true}).catch(function(){})}catch(e){}
 }
 // мобильная кнопка записи: видна, пока смотришь план, прячется у формы записи
 addEventListener('scroll',function(){var s2=$('sticky2'),b=$('book');if(!s2)return;if(!b||!document.body.classList.contains('has-res')){s2.classList.remove('show');return}
