@@ -305,6 +305,19 @@ body.has-res .res{display:block}
 .whyl i{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#0a0a0a;font-style:normal;font-weight:700;font-size:14px;display:grid;place-items:center}
 .whyl b{display:block;font-size:16.5px;color:#fff}.whyl span{display:block;margin-top:4px;font-size:14.5px;color:#b5b5b5;line-height:1.45}
 .whyf{margin-top:16px;font-size:14.5px;color:#cfcfcf}
+.svm{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media (min-width:700px){.svm{align-items:center}}
+.svb{background:#fff;color:#0a0a0a;width:100%;max-width:440px;border-radius:22px;padding:18px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.svh{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px}.svh b{font-family:var(--h);font-size:19px}
+.svx{border:0;background:#f1f1ef;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:#0a0a0a}
+.svo{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid #e7e7e5;background:#fff;border-radius:16px;padding:14px;margin-top:8px;cursor:pointer;color:#0a0a0a;font:inherit}
+.svo:active{background:#f4f4f2}.svo i{font-style:normal;font-size:22px;width:40px;height:40px;border-radius:12px;background:#f4f4f2;display:grid;place-items:center;flex:none}
+.svo b{display:block;font-size:15.5px}.svo small{display:block;font-size:13px;color:#707070;margin-top:2px}
+.svmsg{margin:12px 4px 0;font-size:14px;line-height:1.45;color:#0a0a0a;background:#f4f4f2;border-radius:12px;padding:12px}
+.svta{display:block;width:100%;height:160px;margin-top:8px;border:1px solid #ddd;border-radius:10px;padding:10px;font:13px/1.4 var(--b);color:#0a0a0a}
+.svauto{margin:12px 4px 0;font-size:12.5px;color:#8a8a8a}
+body.svopen{overflow:hidden}
+@media print{.svm{display:none!important}}
 .ctab{margin-top:clamp(32px,4vw,44px);text-align:center}
 .ctab .btn.big{width:100%;max-width:520px;justify-content:space-between;gap:10px;background:#fff;color:#0a0a0a;font-size:15px;padding:16px 16px 16px 20px}
 .ctab .btn.big .arr{background:#0a0a0a;color:#fff}
@@ -653,7 +666,7 @@ ru:{
  fact2:'<b>Факт:</b> сон меньше 6 часов повышает аппетит и замедляет восстановление мышц. Учту это в плане.',
  loadH:'Собираю твой план…', l1:'Считаю базовый обмен и расход энергии', l2:'Подбираю калории и БЖУ под цель', l3:'Собираю сплит под твой график', l4:'Убираю упражнения, опасные для травм', l5:'Строю прогноз на 3 месяца',
  // result
- resEyebrow:'Твой персональный план', resH:'{n}, вот твой план', pdf:'Сохранить PDF', again:'Пройти заново',
+ resEyebrow:'Твой персональный план', resH:'{n}, вот твой план', pdf:'Сохранить план', svT:'Сохранить план', svCopy:'Скопировать текстом', svCopyS:'Вставь в заметки или отправь себе в Telegram', svShare:'Отправить себе', svShareS:'Telegram, WhatsApp, заметки, почта', svPdf:'Скачать PDF', svPdfS:'Работает в обычном браузере', svInApp:'В браузере Instagram PDF не скачивается. Нажми ⋯ вверху → «Открыть в браузере» — там сработает. Или просто скопируй план текстом.', svDone:'Скопировано ✓ Вставь в заметки или отправь себе', svManual:'Выдели текст ниже и скопируй:', svClose:'Закрыть', svLink:'Открыть план снова:', svAuto:'План также сохранён на этом телефоне — он откроется на tiberiy.online.', txRest:'отдых', txKg:'≈ {w} кг', again:'Пройти заново',
  hooksH:'Что тебя тормозит — и как план это решает', triedL:'Ты уже пробовал: {l}. Это не сработало не потому, что ты слабый: там не было системы под тебя и контроля.', triedNone:'Ты стартуешь почти с нуля — это плюс: не придётся переучиваться.',
  hk:{food:['Срываешься в питании','Никаких диет: ешь привычную еду в норме {kcal} ккал. Срыв — не провал, а просто следующий приём пищи по плану.'],time:['Нет времени','3 тренировки по ~{t} минут и отдельный вариант на заваленную неделю — он ниже.'],system:['Каша из советов','Всё расписано: что есть, какие упражнения, сколько подходов и что делать каждую неделю.'],quit:['Бросаешь через 2–3 недели','Первые 2 недели — без ломки жизни. Задача — втянуться, а не сгореть на старте.'],stuck:['Вес стоит','Чёткое правило: среднее за 2 недели не двигается → корректируем калории. Без гадания.'],alone:['Некому отчитываться','Это решается только контролем. Как — в конце плана.']},
  trTap:'Нажми на день, чтобы открыть тренировку', exN:'{n} упражнений',
@@ -733,7 +746,7 @@ uk:{
  fact1:'<b>Факт:</b> 3 тренування на тиждень за планом дають більше, ніж 6 хаотичних. Важлива система, а не кількість.',
  fact2:'<b>Факт:</b> сон менше 6 годин підвищує апетит і сповільнює відновлення м’язів. Врахую це в плані.',
  loadH:'Збираю твій план…', l1:'Рахую базовий обмін і витрату енергії', l2:'Підбираю калорії та БЖВ під ціль', l3:'Збираю спліт під твій графік', l4:'Прибираю вправи, небезпечні для травм', l5:'Будую прогноз на 3 місяці',
- resEyebrow:'Твій персональний план', resH:'{n}, ось твій план', pdf:'Зберегти PDF', again:'Пройти знову',
+ resEyebrow:'Твій персональний план', resH:'{n}, ось твій план', pdf:'Зберегти план', svT:'Зберегти план', svCopy:'Скопіювати текстом', svCopyS:'Встав у нотатки або надішли собі в Telegram', svShare:'Надіслати собі', svShareS:'Telegram, WhatsApp, нотатки, пошта', svPdf:'Завантажити PDF', svPdfS:'Працює у звичайному браузері', svInApp:'У браузері Instagram PDF не завантажується. Натисни ⋯ вгорі → «Відкрити в браузері» — там спрацює. Або просто скопіюй план текстом.', svDone:'Скопійовано ✓ Встав у нотатки або надішли собі', svManual:'Виділи текст нижче і скопіюй:', svClose:'Закрити', svLink:'Відкрити план знову:', svAuto:'План також збережений на цьому телефоні — він відкриється на tiberiy.online.', txRest:'відпочинок', txKg:'≈ {w} кг', again:'Пройти знову',
  hooksH:'Що тебе гальмує — і як план це вирішує', triedL:'Ти вже пробував: {l}. Це не спрацювало не тому, що ти слабкий: там не було системи під тебе й контролю.', triedNone:'Ти стартуєш майже з нуля — це плюс: не доведеться переучуватися.',
  hk:{food:['Зриваєшся в харчуванні','Жодних дієт: їж звичну їжу в нормі {kcal} ккал. Зрив — не провал, а просто наступний прийом їжі за планом.'],time:['Немає часу','3 тренування по ~{t} хвилин і окремий варіант на завалений тиждень — він нижче.'],system:['Каша з порад','Усе розписано: що їсти, які вправи, скільки підходів і що робити щотижня.'],quit:['Кидаєш через 2–3 тижні','Перші 2 тижні — без ламання життя. Завдання — втягнутися, а не згоріти на старті.'],stuck:['Вага стоїть','Чітке правило: середнє за 2 тижні не рухається → коригуємо калорії. Без гадання.'],alone:['Нема перед ким звітувати','Це вирішується лише контролем. Як — наприкінці плану.']},
  trTap:'Натисни на день, щоб відкрити тренування', exN:'{n} вправ',
@@ -1051,7 +1064,7 @@ function finish(){
     for(var i=0;i<li.length;i++)li[i].classList.toggle('on',p>=(i+1)/(li.length+.3));
     if(p<1)requestAnimationFrame(tick);else setTimeout(goResult,350)})(t0);
 }
-var BUILD='20261217120024';
+var BUILD='20261217120932';
 function vu(u){return u?u+(u.indexOf('?')>-1?'&':'?')+'v='+BUILD:u}
 var DS=document.documentElement.dataset, RES_URL=DS.res?vu(DS.res):'#result', HOME_URL=DS.home?vu(DS.home):'', CALL_URL=DS.call?vu(DS.call):'#call';
 // свіжа версія: браузери (особливо Instagram) показують збережену копію — перевіряємо й перезавантажуємо
@@ -1132,7 +1145,7 @@ function showResult(){
    warmHTML(r,pr);
 
   var res=$('result'); res.innerHTML=html; document.body.classList.add('has-res'); setSteps(2);
-  $('bPdf').onclick=function(){track('plan_pdf');window.print()};
+  $('bPdf').onclick=function(){track('plan_save_open');openSave()};
   $('bAgain').onclick=function(){restart()};
   bindWarm();
   [].forEach.call(res.querySelectorAll('.acd-h'),function(h){h.onclick=function(){var o=h.parentNode.classList.toggle('open');h.setAttribute('aria-expanded',o);h.querySelector('.pl').textContent=o?'−':'+'}});
@@ -1143,6 +1156,54 @@ function showResult(){
   try{localStorage.setItem('sc_done','1')}catch(e){}
   window.scrollTo({top:res.offsetTop-10,behavior:'smooth'});
   track('plan_view');
+}
+function planLink(){try{var o={};['name','sex','goal','age','height','weight','target','job','busy','exp','place','tried','stop','pain','sleep','days','time'].forEach(function(k){if(A[k]!=null&&A[k]!=='')o[k]=A[k]});var b=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'');return 'https://tiberiy.online/plan/result/#p='+b}catch(e){return 'https://tiberiy.online/'}}
+function planText(){
+  var r=calc(A), pr=buildProgram(A), S=L(), W2=W[LANG], g=A.goal, strip=function(x){return String(x).replace(/<[^>]+>/g,'')};
+  var tp={t:pr.time,kcal:r.kcal.toLocaleString('ru-RU'),p:r.P,s:r.steps}, RL=S.rule;
+  var rules=[RL.food,fmt(RL.prot,{p:r.P}),RL.weigh,RL.fix[g],fmt(RL.move,{s:r.steps})];
+  var stKg=[r.weeks[2],r.weeks[6],r.weeks[12]], L2=[];
+  L2.push(fmt(S.resH,{n:A.name}).toUpperCase(),'Sculpt Club by Тиберий','');
+  L2.push('🍽 '+S.sec[0].toUpperCase());
+  L2.push(S.kcal+': '+r.kcal.toLocaleString('ru-RU')+' '+S.kcalU);
+  L2.push(S.prot+' '+r.P+' '+S.g+' · '+S.fat+' '+r.F+' '+S.g+' · '+S.carb+' '+r.C+' '+S.g,'');
+  L2.push(S.rulesH+':');rules.forEach(function(x,i){L2.push((i+1)+'. '+strip(x))});L2.push('');
+  L2.push('🏋️ '+S.sec[1].toUpperCase()+' — '+S.splits[pr.split]);
+  pr.days.forEach(function(day,i){L2.push('');L2.push(S.wk[day.day]+' · '+fmt(S.dayN,{i:i+1})+' · '+S.dayT[day.key]+' (~'+pr.time+' '+S.min+')');
+    day.ex.forEach(function(e,j){L2.push((j+1)+'. '+e.name[LANG]+' — '+e.sets+' · '+S.txRest+' '+e.rest.replace('мин',S.min))})});
+  L2.push('');L2.push('• '+S.progTip);L2.push('• '+S.tip.warm);(A.pain||[]).forEach(function(p){if(S.tip[p])L2.push('• '+S.tip[p])});L2.push('');
+  L2.push('📈 '+S.sec[2].toUpperCase()+' — '+S.wkH);
+  S.st.forEach(function(x,i){L2.push(x[0]+': '+x[1]+' — '+x[2]+((g==='lose'||g==='gain')?' ('+fmt(S.txKg,{w:fmtKg(stKg[i])})+')':''))});
+  L2.push('');L2.push(S.wkTabs[0]+':');S.wkNorm.forEach(function(x){L2.push('• '+fmt(x,tp))});
+  L2.push('');L2.push(S.wkTabs[1]+':');S.wkBusy.forEach(function(x){L2.push('• '+fmt(x,tp))});
+  L2.push('');L2.push(S.svLink+' '+planLink());
+  L2.push(W2.offerT+': tiberiy.online');
+  return L2.join('\n');
+}
+function inApp(){return /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat/i.test(navigator.userAgent)}
+function copyText(t){
+  var ok=false;try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');document.body.removeChild(ta)}catch(e){}
+  if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t).then(function(){return true},function(){return ok})}
+  return Promise.resolve(ok)}
+function openSave(){
+  var S=L(), old=$('svm'); if(old)old.remove();
+  var canShare=!!navigator.share, ia=inApp();
+  var m=document.createElement('div'); m.id='svm'; m.className='svm';
+  m.innerHTML='<div class="svb" role="dialog" aria-modal="true"><div class="svh"><b>'+esc(S.svT)+'</b><button type="button" class="svx" aria-label="'+esc(S.svClose)+'">×</button></div>'+
+   '<button type="button" class="svo" data-sv="copy"><i>📋</i><span><b>'+esc(S.svCopy)+'</b><small>'+esc(S.svCopyS)+'</small></span></button>'+
+   (canShare?'<button type="button" class="svo" data-sv="share"><i>📤</i><span><b>'+esc(S.svShare)+'</b><small>'+esc(S.svShareS)+'</small></span></button>':'')+
+   '<button type="button" class="svo" data-sv="pdf"><i>📄</i><span><b>'+esc(S.svPdf)+'</b><small>'+esc(S.svPdfS)+'</small></span></button>'+
+   '<p class="svmsg" id="svMsg" hidden></p><p class="svauto">'+esc(S.svAuto)+'</p></div>';
+  document.body.appendChild(m); document.body.classList.add('svopen');
+  var close=function(){m.remove();document.body.classList.remove('svopen')};
+  m.onclick=function(e){if(e.target===m)close()}; m.querySelector('.svx').onclick=close;
+  var msg=function(h){var x=$('svMsg');x.innerHTML=h;x.hidden=false};
+  [].forEach.call(m.querySelectorAll('[data-sv]'),function(b){b.onclick=function(){
+    var k=b.dataset.sv, t=planText(); track('plan_save',{via:k});
+    if(k==='copy'){copyText(t).then(function(ok){if(ok)msg(esc(S.svDone));else msg(esc(S.svManual)+'<textarea class="svta" readonly>'+esc(t)+'</textarea>')})}
+    else if(k==='share'){navigator.share({title:fmt(S.resH,{n:A.name}),text:t}).catch(function(){})}
+    else if(k==='pdf'){if(ia){msg(esc(S.svInApp))}else{close();setTimeout(function(){window.print()},150)}}
+  }});
 }
 function fmtKg(x){return String(Math.round(x*10)/10).replace('.',',')}
 function chart(ws,bs){
@@ -1431,6 +1492,7 @@ function setSteps(n){[1,2,3].forEach(function(i){var e=$('qs'+i);if(e)e.classNam
 
 // восстановление готового плана при повторном визите
 (function(){
+  try{var hp=location.hash.match(/^#p=([A-Za-z0-9+\/]+)/);if(hp){var pa=JSON.parse(decodeURIComponent(escape(atob(hp[1]))));if(pa&&pa.goal&&pa.weight){localStorage.setItem('sc_answers',JSON.stringify(pa));localStorage.setItem('sc_done','1')}history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
   var saved=null;try{var s=localStorage.getItem('sc_answers');if(s&&localStorage.getItem('sc_done'))saved=JSON.parse(s)}catch(e){}
   addEventListener('hashchange',function(){if(!HOME_URL&&(document.body.classList.contains('resv')||document.body.classList.contains('callv')||location.hash==='#call'))location.reload()});
   if(isCallPage()){ if(saved){A=saved;if(!A.time)A.time='60';openCall();return} if(HOME_URL){location.replace(HOME_URL);return} location.hash=''; }
