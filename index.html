@@ -130,9 +130,9 @@ body{background:var(--ink)}
 .qs b{display:block;font:700 13.5px/1.2 var(--h);color:var(--muted-2);letter-spacing:-.01em}
 .qs.on b,.qs.done b{color:var(--ink)}
 .qs small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.3}
-.me{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;max-width:660px;margin:34px auto 0;text-align:left}
-.me .ph{width:150px;aspect-ratio:4/5;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.me .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.me{padding-bottom:calc(36px + env(safe-area-inset-bottom));display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;max-width:660px;margin:34px auto 0;text-align:left}
+.me .mph{width:150px;aspect-ratio:4/5;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.me .mph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
 .me b.nm{display:block;font:800 22px/1.1 var(--h);text-transform:uppercase;letter-spacing:-.01em}
 .me p{margin:8px 0 12px;color:#cfcfcf;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -348,7 +348,7 @@ body.has-res .res{display:block}
   .thumbs img{width:34px;height:34px}
   .rc{width:200px}.rc .lbl b{font-size:19px}
   .qsteps{padding:16px 6px 14px}.qs .n{width:38px;height:38px;font-size:15px}.qs b{font-size:12px}.qs small{font-size:11px}
-  .me{grid-template-columns:110px minmax(0,1fr);gap:14px}.me .ph{width:110px}.me b.nm{font-size:18px}.me p{font-size:14px}
+  .me{grid-template-columns:110px minmax(0,1fr);gap:14px}.me .mph{width:110px}.me b.nm{font-size:18px}.me p{font-size:14px}
   .chips span{font-size:12px;padding:7px 9px}
   .card{border-radius:24px}
   .qbody{padding:16px 16px 18px}
@@ -571,10 +571,9 @@ body.has-res .res{display:block}
       <div class="qbody" id="qbody"></div>
     </div>
     <div class="me">
-      <div class="ph"><img src="img/cta.webp" alt="Тиберий" loading="lazy"></div>
+      <div class="mph"><img src="img/cta.webp" alt="Тиберий" loading="lazy"></div>
       <div><b class="nm" data-i="meH">Тиберий</b><p data-i="meP">Был худым новичком без понимания, что есть и как тренироваться. 7 лет искал систему, которая работает. Теперь веду учеников онлайн 1:1.</p>
     </div>
-    <p class="legal" data-i="legal">Твои данные вижу только я и использую лишь для связи по тренировкам.</p>
   </div>
 </div>
 
