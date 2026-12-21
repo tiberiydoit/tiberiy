@@ -7,7 +7,7 @@
 <title>Персональный план тренировок и КБЖУ — Sculpt Club by Тиберий</title>
 <meta name="claude:search" content="Одностраничный лид-магнит фитнес-тренера: короткая анкета по одному вопросу на экран, после которой человек получает персональную программу тренировок на 3 месяца и норму калорий и БЖУ. Чёрно-белый минималистичный дизайн с переключателем RU/UA. Похоже на онбординг-квиз фитнес-приложения или калькулятор КБЖУ.">
 <meta name="description" content="Бесплатно за 2 минуты: персональная программа тренировок и норма КБЖУ под твоё тело, цель, график и инвентарь.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#060607">
 <meta property="og:title" content="Персональный план тренировок и КБЖУ — бесплатно за 2 минуты">
 <meta property="og:description" content="Ответь на короткую анкету — и получи программу тренировок и норму калорий и БЖУ под себя.">
 <meta property="og:image" content="https://tiberiy.online/img/cta.webp">
@@ -23,7 +23,7 @@
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu7v4zmphs");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&family=Unbounded:wght@500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Michroma&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#fff; --ink:#0a0a0a; --ink-2:#1c1c1c; --muted:#505050; --muted-2:#8a8a8a;
@@ -534,13 +534,120 @@ body.svopen{overflow:hidden}
   .upsell ul{color:#333}
 }
 </style>
+<style>
+/* ===== тёмный стиль (как /group) ===== */
+:root{--bg:#060607;--ink:#f5f5f7;--ink-2:#d6d6db;--muted:#a1a1a8;--muted-2:#6d6d74;--line:rgba(255,255,255,.1);--soft:#141417;--soft-2:#1d1d22;
+  --card:#0f0f12;--blue:#3b82f6;--blue2:#6aa3ff;--h:'Inter Tight',system-ui,sans-serif;--b:'Inter Tight',system-ui,-apple-system,sans-serif}
+body,.app{background:var(--bg)}
+.app::before{background:radial-gradient(closest-side,rgba(59,130,246,.18),transparent 70%)}
+.h1,.h2,.h3{letter-spacing:-.035em;font-weight:600}
+.h1,.dark .h1,.dark .h2{font-weight:700;letter-spacing:-.045em}
+.lead{color:var(--muted)}
+.dark{background:#0d0d0f;color:var(--ink)}
+.out{color:#08080a}.dark .out{color:#08080a}
+/* brand */
+.brand{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;overflow:hidden;font-family:'Michroma',sans-serif;font-size:11px;letter-spacing:.18em;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.pill b{background:linear-gradient(180deg,#5a7a90 0%,#14212c 40%,#04070a 60%,#4a6070 100%);color:#fff;padding:8px 10px 8px 13px;font-weight:400}
+.pill i{font-style:normal;background:#fff;color:#08080a;padding:8px 13px 8px 10px}
+.brand small{font-size:13px;color:var(--muted);font-weight:500}
+.lang{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.lang button[aria-pressed="true"]{color:#08080a}
+/* hero */
+.hero-h{font-weight:700;letter-spacing:-.045em;line-height:1.02;font-size:clamp(32px,6.4vw,62px)}
+.hero-h em{background:linear-gradient(180deg,#dbe8ff,#6aa3ff);-webkit-background-clip:text;background-clip:text}
+.badge{font-family:var(--b);font-weight:600;letter-spacing:.12em;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+.cap{font-family:var(--b);font-weight:600}
+.thumbs img{border-color:var(--bg)}
+.rc{background:var(--card);border-color:var(--line)}
+.rc .lbl b{font-family:var(--b);font-weight:700;letter-spacing:-.04em}
+.me b.nm{font-family:var(--b);font-weight:700;letter-spacing:-.03em}
+.chips span{font-family:var(--b);font-weight:600;background:var(--soft);border-color:var(--line)}
+/* buttons: белая пилюля */
+.btn,.dark .btn,.btn.inv,.btn.inv2{background:#fff;color:#08080a;border-color:#fff;box-shadow:0 10px 40px -12px rgba(255,255,255,.35)}
+.btn .arr,.dark .btn .arr,.btn.inv .arr,.btn.inv2 .arr{background:#08080a;color:#fff}
+.btn:hover,.dark .btn:hover,.btn.inv:hover{background:transparent;color:#fff;border-color:#fff}
+.btn:hover .arr,.dark .btn:hover .arr,.btn.inv:hover .arr{background:#fff;color:#08080a}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(255,255,255,.25);box-shadow:none}
+.btn.ghost:hover{background:#fff;color:#08080a}
+/* quiz card */
+.card{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 40px 120px -40px rgba(59,130,246,.35),0 30px 60px -30px rgba(0,0,0,.8)}
+.qsteps{background:#0b0b0e;border-bottom:1px dashed var(--line)}
+.qs .n{background:var(--card);border-color:var(--line);font-family:var(--b)}
+.qs b{font-family:var(--b);font-weight:600}
+.qs.on .n{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 6px rgba(59,130,246,.18)}
+.bar i{background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.opt{background:var(--soft);border-color:var(--line)}
+.opt:hover{border-color:rgba(255,255,255,.35)}
+.opt .ic{background:var(--soft-2)}
+.opt.on{border-color:var(--blue);background:rgba(59,130,246,.1)}
+.opt.on .ck{background:var(--blue);border-color:var(--blue);color:#fff}
+.inp{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.inp:focus{border-color:var(--blue)}
+.inp::placeholder{color:var(--muted-2)}
+.qbody h3{font-family:var(--b);font-weight:600;letter-spacing:-.03em}
+.lsteps li.on i{background:var(--blue);border-color:var(--blue);color:#fff}
+.err{color:#ff6b61}
+/* result */
+.res{background:var(--bg)}
+.callv .res{background:var(--bg)}
+.blk{background:var(--card);border-color:var(--line)}
+.k{background:var(--soft)}
+.k.main{background:linear-gradient(165deg,#1b2b47 0%,#0f1626 55%,#0d0d0f 100%);color:#fff;box-shadow:inset 0 0 0 1px rgba(106,163,255,.28)}
+.k.main small{color:var(--blue2)}.k.main em{color:#c9c9cf}
+.k b,.mini b,.ph b,.day-h b,.acd-h b,.sg b,.rh,.wsec>h3,.of-top h3,.book h3,.accq,.accl b,.risk b,.how b,.ba-t b,.vc b,.vs2 b,.price s,.price b,.svh b{font-family:var(--b)}
+.c-p{background:#f5f5f7}.c-f{background:var(--blue2)}.c-c{background:#4a4a52}
+.lg2 .ln{border-top-color:#f5f5f7}
+.wd.on{background:var(--blue);color:#dbe8ff}.wd.on b{color:#fff}
+.acd-h .dw{background:var(--blue);color:#fff;font-family:var(--b)}
+.acd.open .pl{background:#fff;color:#08080a;border-color:#fff}
+.sg>i{background:rgba(59,130,246,.15);color:var(--blue2);font-family:var(--b)}
+.sg em{background:#fff;color:#08080a;font-family:var(--b)}
+.rules li::before{background:#fff;color:#08080a;font-family:var(--b)}
+.of-li li::before{background:var(--blue);color:#fff}
+.hmin span{background:var(--soft-2);color:var(--ink)}
+.wkt{background:var(--soft-2)}.wkt button.on{background:#fff;color:#08080a}
+.vs .with{color:#08080a}
+.gets li i,.whyl i{color:#08080a}
+.ba-img span{color:#08080a}
+.ba-c,.risk,.gets li,.whyl li{background:var(--card);border-color:var(--line)}
+.vs .self{background:var(--card);border-color:var(--line)}
+.vs2 .v.yes{background:linear-gradient(165deg,#1b2b47,#0f1626);border-color:rgba(106,163,255,.3)}
+.vs2 .yes small,.accl i,.vc.vme small,.sno{color:var(--blue2)}
+.vc{background:var(--card);border-color:var(--line)}
+.vc.vme{background:linear-gradient(165deg,#1b2b47 0%,#0f1626 55%,#0d0d0f 100%);border-color:rgba(106,163,255,.35)}
+.vc.vme li::before{color:var(--blue2)}
+.acc{background:linear-gradient(165deg,#132036,#0d0d0f 65%);border-color:rgba(106,163,255,.25)}
+.fr{background:linear-gradient(90deg,#dbe8ff,#6aa3ff);color:#08080a;box-shadow:0 0 18px rgba(59,130,246,.6)}
+@keyframes glow{50%{box-shadow:0 0 28px rgba(59,130,246,.9)}}
+.offer,.book{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.offer{background:linear-gradient(165deg,#1b2b47 0%,#0f1626 45%,#0f0f12 100%);box-shadow:inset 0 0 0 1px rgba(106,163,255,.28)}
+.offer+.book{border-top:1px dashed var(--line)}
+.calbox{background:var(--soft)}
+.calbox.picked{box-shadow:0 0 0 3px var(--blue)}
+.calhint{background:var(--blue)}.calhint span{background:#fff;color:#08080a}
+@keyframes hintp{50%{box-shadow:0 0 0 6px rgba(59,130,246,.35)}}
+.calhelp a{border-color:rgba(255,255,255,.3)}
+.upsell{box-shadow:inset 0 0 0 1px var(--line)}
+/* share modal */
+.svb{background:#111114;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.6)}
+.svx{background:var(--soft-2);color:var(--ink)}
+.svo{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.svo:active{background:var(--soft-2)}.svo i{background:var(--soft-2)}.svo small{color:var(--muted)}
+.svmsg{background:var(--soft-2);color:var(--ink)}
+.svta{background:var(--soft);color:var(--ink);border-color:var(--line)}
+@media (max-width:420px){.brand small{display:none}}
+.callv .offer{border-radius:24px 24px 0 0;padding:24px 20px 18px}
+.callv .offer+.book{border-radius:0 0 24px 24px;padding:20px 20px 26px}
+@media print{body,.res{background:#fff;color:#000}.blk{background:#fff}}
+</style>
 </head>
 <body>
 
 <div class="app" id="top">
   <img class="bgcoach" src="../../img/cta.webp" alt="" width="604" height="1300" fetchpriority="high">
   <header class="topbar">
-    <a href="https://tiberiy.online" class="logo">Sculpt Club<small data-i="by">by Тиберий</small></a>
+    <a href="https://tiberiy.online" class="brand"><span class="pill"><b>SCULPT</b><i>CLUB</i></span><small data-i="by">by Тиберий</small></a>
     <div class="lang" role="group" aria-label="Язык / Мова">
       <button type="button" data-lang="ru" aria-pressed="true">RU</button>
       <button type="button" data-lang="uk" aria-pressed="false">UA</button>
@@ -600,7 +707,7 @@ body.svopen{overflow:hidden}
     </div>
     <div class="me">
       <div class="mph"><img src="../../img/cta.webp" alt="Тиберий" loading="lazy"></div>
-      <div><b class="nm" data-i="meH">Тиберий</b><p data-i="meP">Был худым новичком без понимания, что есть и как тренироваться. 7 лет искал систему, которая работает. Теперь веду учеников онлайн 1:1.</p>
+      <div><b class="nm" data-i="meH">Тиберий</b><p data-i="meP">Был худым новичком без понимания, что есть и как тренироваться. Почти 8 лет искал систему, которая работает. Теперь веду учеников онлайн 1:1.</p>
     </div>
   </div>
 </div>
@@ -630,7 +737,7 @@ ru:{
  heroLead:'Пройди тест за 2 минуты и забери персональную программу тренировок и КБЖУ на 3 месяца. Если подходишь — разберу её с тобой лично на созвоне. <b>Бесплатно.</b>',
  proof:'Мои ученики: <b>+10 кг мышц</b>, <b>−12 кг</b>, первый пресс в жизни', resCap:'Результаты моих учеников',
  sk1:'диеты',sk2:'YouTube',sk3:'советы из зала',sk4:'кардио',sk5:'СИСТЕМА',sk6:'ты сейчас',sk7:'ты через 3 мес.',sk8:'план на 3 месяца',
- meH:'Тиберий', meP:'Был худым новичком без понимания, что есть и как тренироваться. 7 лет искал систему, которая работает. Теперь веду учеников онлайн 1:1.', me1:'<em>7</em> лет в зале', me2:'<em>1:1</em> наставничество', me3:'<em>2</em> своих приложения', legal:'Твои данные вижу только я и использую лишь для связи по тренировкам.',
+ meH:'Тиберий', meP:'Был худым новичком без понимания, что есть и как тренироваться. Почти 8 лет искал систему, которая работает. Теперь веду учеников онлайн 1:1.', me1:'<em>7</em> лет в зале', me2:'<em>1:1</em> наставничество', me3:'<em>2</em> своих приложения', legal:'Твои данные вижу только я и использую лишь для связи по тренировкам.',
  heroCta:'Собрать мой план', heroNote:'План сразу на экране',
  tick1:'Программа на 3 месяца: упражнения, подходы, повторы, отдых',
  tick2:'Калории, белки, жиры, углеводы — с раскладкой по приёмам пищи',
@@ -712,7 +819,7 @@ uk:{
  heroLead:'Пройди тест за 2 хвилини і забирай персональну програму тренувань і КБЖВ на 3 місяці. Якщо підходиш — розберу її з тобою особисто на дзвінку. <b>Безкоштовно.</b>',
  proof:'Мої учні: <b>+10 кг м’язів</b>, <b>−12 кг</b>, перший прес у житті', resCap:'Результати моїх учнів',
  sk1:'дієти',sk2:'YouTube',sk3:'поради із залу',sk4:'кардіо',sk5:'СИСТЕМА',sk6:'ти зараз',sk7:'ти через 3 міс.',sk8:'план на 3 місяці',
- meH:'Тиберій', meP:'Був худим новачком без розуміння, що їсти і як тренуватися. 7 років шукав систему, яка працює. Тепер веду учнів онлайн 1:1.', me1:'<em>7</em> років у залі', me2:'<em>1:1</em> наставництво', me3:'<em>2</em> власні застосунки', legal:'Твої дані бачу лише я і використовую тільки для зв’язку щодо тренувань.',
+ meH:'Тиберій', meP:'Був худим новачком без розуміння, що їсти і як тренуватися. Майже 8 років шукав систему, яка працює. Тепер веду учнів онлайн 1:1.', me1:'<em>7</em> років у залі', me2:'<em>1:1</em> наставництво', me3:'<em>2</em> власні застосунки', legal:'Твої дані бачу лише я і використовую тільки для зв’язку щодо тренувань.',
  heroCta:'Зібрати мій план', heroNote:'План одразу на екрані',
  tick1:'Програма на 3 місяці: вправи, підходи, повтори, відпочинок',
  tick2:'Калорії, білки, жири, вуглеводи — з розкладкою по прийомах їжі',
@@ -883,7 +990,7 @@ var SRC=(function(){try{var q=new URLSearchParams(location.search),s=q.get('utm_
   if(!s&&document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname)s=/instagram/.test(h)?'instagram':/facebook|fb\./.test(h)?'facebook':/t\.me|telegram/.test(h)?'telegram':/tiktok/.test(h)?'tiktok':/google/.test(h)?'google':h}
   if(!s&&/Instagram/i.test(navigator.userAgent))s='instagram';
   var old=localStorage.getItem('sc_src');if(old)return old;if(s)localStorage.setItem('sc_src',s);return s}catch(e){return ''}})();
-function post(o){if(!CFG.LEAD_URL)return;o.vid=VID;o.src=SRC;
+function post(o){if(!CFG.LEAD_URL||/^(localhost|127\.)/.test(location.hostname))return;o.vid=VID;o.src=SRC;
   try{fetch(CFG.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
 function lab(k,v){var q=null;Q.forEach(function(x){if(x.k===k)q=x});if(!q||!q.opts)return v||'';
   var one=function(c){var o=q.opts.filter(function(x){return x[0]===c})[0];return o?(T.uk[o[1]]||c):c};
@@ -1085,7 +1192,7 @@ function finish(){
   A.days='3'; A.time={vbusy:'45',unst:'45',busy:'60',free:'75'}[A.busy]||'60';
   $('qbar').style.width='100%';$('qback').disabled=true;$('qcnt').textContent='';
   var C=2*Math.PI*52;
-  $('qbody').innerHTML='<div class="scr load"><div class="ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#f4f4f2" stroke-width="8"/><circle id="rc" cx="60" cy="60" r="52" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg><b id="rp">0%</b></div><h3>'+esc(t('loadH'))+'</h3><ul class="lsteps">'+['l1','l2','l3','l4','l5'].map(function(k){return '<li><i>✓</i>'+esc(t(k))+'</li>'}).join('')+'</ul></div>';
+  $('qbody').innerHTML='<div class="scr load"><div class="ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#1d1d22" stroke-width="8"/><circle id="rc" cx="60" cy="60" r="52" fill="none" stroke="#3b82f6" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg><b id="rp">0%</b></div><h3>'+esc(t('loadH'))+'</h3><ul class="lsteps">'+['l1','l2','l3','l4','l5'].map(function(k){return '<li><i>✓</i>'+esc(t(k))+'</li>'}).join('')+'</ul></div>';
   sendLead();
   track('quiz_complete',{goal:A.goal,sex:A.sex,days:A.days,place:A.place});
   var p=0, li=document.querySelectorAll('.lsteps li'), dur=4200, t0=performance.now();
@@ -1093,7 +1200,7 @@ function finish(){
     for(var i=0;i<li.length;i++)li[i].classList.toggle('on',p>=(i+1)/(li.length+.3));
     if(p<1)requestAnimationFrame(tick);else setTimeout(goResult,350)})(t0);
 }
-var BUILD='20261217144030';
+var BUILD='20261221180000';
 function vu(u){return u?u+(u.indexOf('?')>-1?'&':'?')+'v='+BUILD:u}
 var DS=document.documentElement.dataset, RES_URL=DS.res?vu(DS.res):'#result', HOME_URL=DS.home?vu(DS.home):'', CALL_URL=DS.call?vu(DS.call):'#call';
 // свіжа версія: браузери (особливо Instagram) показують збережену копію — перевіряємо й перезавантажуємо
@@ -1266,11 +1373,11 @@ function chart(ws,bs){
   var pts=ws.map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1)});
   var area='M'+pts[0]+' L'+pts.join(' L')+' L'+x(12)+','+(H-pb)+' L'+x(0)+','+(H-pb)+'Z';
   var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(t('fcH'))+'"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3cb" stop-opacity=".35"/><stop offset="1" stop-color="#8fb3cb" stop-opacity="0"/></linearGradient></defs>';
-  for(var k=0;k<=3;k++){var v=mn+(mx-mn)*k/3;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#ececea"/><text x="'+(pl-6)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" fill="#8a8a8a">'+Math.round(v)+'</text>'}
+  for(var k=0;k<=3;k++){var v=mn+(mx-mn)*k/3;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="rgba(255,255,255,.07)"/><text x="'+(pl-6)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" fill="#8a8a8a">'+Math.round(v)+'</text>'}
   [0,4,8,12].forEach(function(i){s+='<text x="'+x(i)+'" y="'+(H-8)+'" font-size="11" text-anchor="middle" fill="#8a8a8a">'+(i===0?t('now'):(LANG==='uk'?'тиж. ':'нед. ')+i)+'</text>'});
   if(bs){s+='<polyline points="'+bs.map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1)}).join(' ')+'" fill="none" stroke="#9a9a9a" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round"/><circle cx="'+x(12)+'" cy="'+y(bs[12])+'" r="4.5" fill="#fff" stroke="#9a9a9a" stroke-width="2"/>'}
-  s+='<path d="'+area+'" fill="url(#ga)"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-  s+='<circle cx="'+x(0)+'" cy="'+y(ws[0])+'" r="5" fill="#fff" stroke="#0a0a0a" stroke-width="2.5"/><circle cx="'+x(12)+'" cy="'+y(ws[12])+'" r="6" fill="#0a0a0a"/>';
+  s+='<path d="'+area+'" fill="url(#ga)"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#f5f5f7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<circle cx="'+x(0)+'" cy="'+y(ws[0])+'" r="5" fill="#060607" stroke="#f5f5f7" stroke-width="2.5"/><circle cx="'+x(12)+'" cy="'+y(ws[12])+'" r="6" fill="#f5f5f7"/>';
   return s+'</svg>';
 }
 function restart(){try{localStorage.removeItem('sc_done');localStorage.removeItem('sc_answers')}catch(e){}if(document.body.classList.contains('resv')){if(HOME_URL)location.href=HOME_URL;else{location.hash='';location.reload()}return}setSteps(1);A={name:A.name};BK={step:'contact',hist:[],ans:{}};step=0;hist=[];document.body.classList.remove('has-res');$('result').innerHTML='';try{localStorage.removeItem('sc_done')}catch(e){}render();location.hash='';document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
@@ -1535,8 +1642,8 @@ var CASES=[
   uk:{s:['−9 кг','за 3 місяці'],t:'−9 кг: суха «підсмажена» форма',m:'Ваня · 3 місяці',p:'Робота на будівництві, важкий графік. Але чітко дотримувався вказівок — і за 3 місяці із «залитої» форми прийшов у суху.'}},
  {imgs:['f1','f2'], ru:{s:['6 недель','минус жир'],t:'Минус жир за 6 недель',m:'Леонид · старт 88 кг',p:'Семья, работа — всё непросто. Простая система и выполнение указаний: вес ушёл за счёт жира, а мышцы остались.'},
   uk:{s:['6 тижнів','мінус жир'],t:'Мінус жир за 6 тижнів',m:'Леонід · старт 88 кг',p:'Сім’я, робота — все непросто. Проста система і виконання вказівок: вага пішла за рахунок жиру, а м’язи лишилися.'}},
- {imgs:['k1','k2','k3'], lb:{ru:['Худой','Залитый','Сейчас'],uk:['Худий','Залитий','Зараз']}, ru:{s:['Мой путь','Тиберий'],t:'Мой путь: был и худым, и залитым',m:'Тиберий · 7 лет',p:'Прошёл обе крайности сам. Поэтому знаю, как выйти из каждой — без лишних лет проб и ошибок.'},
-  uk:{s:['Мій шлях','Тиберій'],t:'Мій шлях: був і худим, і залитим',m:'Тиберій · 7 років',p:'Пройшов обидві крайнощі сам. Тому знаю, як вийти з кожної — без зайвих років спроб і помилок.'}}
+ {imgs:['k1','k2','k3'], lb:{ru:['Худой','Залитый','Сейчас'],uk:['Худий','Залитий','Зараз']}, ru:{s:['Мой путь','Тиберий'],t:'Мой путь: был и худым, и залитым',m:'Тиберий · почти 8 лет',p:'Прошёл обе крайности сам. Поэтому знаю, как выйти из каждой — без лишних лет проб и ошибок.'},
+  uk:{s:['Мій шлях','Тиберій'],t:'Мій шлях: був і худим, і залитим',m:'Тиберій · майже 8 років',p:'Пройшов обидві крайнощі сам. Тому знаю, як вийти з кожної — без зайвих років спроб і помилок.'}}
 ];
 /* стрічка результатов + шаги 1-2-3 */
 (function(){
