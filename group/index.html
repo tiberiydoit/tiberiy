@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Групповое наставничество — Sculpt Club by Тиберий</title>
+<meta name="description" content="Групповое наставничество Тиберия: система тренировок и питания под тебя, еженедельные отчёты и корректировки, групповые созвоны, комьюнити и приложения Sculpt Diary и Sculpt Nutrition. 99 € в месяц.">
+<meta name="theme-color" content="#060607">
+<meta property="og:title" content="Групповое наставничество — Sculpt Club by Тиберий">
+<meta property="og:description" content="Хватит готовиться. Система под тебя, поддержка каждую неделю и люди рядом. 99 € в месяц.">
+<meta property="og:image" content="https://tiberiy.online/img/c-k3.webp">
+<link rel="canonical" href="https://tiberiy.online/group/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- Google Analytics (тот же контейнер, что на tiberiy.online) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVBGMLRN"></script>
+<script>window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
+<!-- Microsoft Clarity -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu7v4zmphs");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060607; --bg2:#0d0d0f; --card:#111114; --card2:#17171b; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --ink:#f5f5f7; --mut:#a1a1a8; --mut2:#6d6d74; --blue:#3b82f6; --blue2:#6aa3ff;
+  --r:24px; --pad:clamp(18px,5vw,64px); --max:1200px; --ease:cubic-bezier(.2,.7,.2,1);
+  --f:'Inter Tight',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto;-webkit-user-drag:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(32px,5.2vw,68px)}
+h3{font-size:clamp(19px,1.8vw,23px);letter-spacing:-.02em;line-height:1.15}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:620px}
+.dim{color:var(--mut2)}
+.sec{padding:clamp(80px,12vw,150px) 0}
+.sec-head{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,64px);max-width:820px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:58px;padding:0 28px;border-radius:999px;background:#fff;color:#08080a;font-weight:600;font-size:17px;letter-spacing:-.01em;transition:transform .25s var(--ease),box-shadow .25s var(--ease);box-shadow:0 10px 40px -10px rgba(255,255,255,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px -12px rgba(255,255,255,.5)}
+.btn svg{width:20px;height:20px}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.sm{height:42px;padding:0 18px;font-size:15px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,box-shadow .3s}
+.top.sc{background:rgba(6,6,7,.72);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;overflow:hidden;font-family:'Michroma',var(--f);font-size:11px;letter-spacing:.18em;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.pill b{background:linear-gradient(180deg,#5a7a90 0%,#14212c 40%,#04070a 60%,#4a6070 100%);color:#fff;padding:8px 10px 8px 13px;font-weight:400}
+.pill i{font-style:normal;background:#fff;color:#08080a;padding:8px 13px 8px 10px}
+.brand small{font-size:13px;color:var(--mut);font-weight:500}
+.nav{display:flex;align-items:center;gap:26px;font-size:15px;color:var(--mut)}
+.nav a:hover{color:var(--ink)}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2);padding:3px}
+.lang button{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;color:var(--mut)}
+.lang button.on{background:#fff;color:#08080a}
+@media (max-width:860px){.nav{display:none}.brand small{display:none}}
+@media (max-width:420px){.top .btn.sm{display:none}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 clamp(48px,7vw,90px);overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{position:absolute;right:0;top:0;height:100%;width:min(62vw,820px);object-fit:cover;object-position:50% 18%;opacity:.92;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(0deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%);filter:grayscale(.15) contrast(1.05)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,rgba(6,6,7,0) 45%),radial-gradient(60% 50% at 75% 30%,rgba(59,130,246,.10),transparent 70%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(52px,10.5vw,148px);font-weight:700;letter-spacing:-.055em;line-height:.9;margin:22px 0 26px}
+.hero h1 span{display:block}
+.hero h1 .o{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.hero .lead{color:#c9c9cf;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
+.price-chip{display:inline-flex;align-items:baseline;gap:6px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line2);font-weight:600}
+.price-chip b{font-size:22px;letter-spacing:-.02em}
+.price-chip span{color:var(--mut);font-size:14px;font-weight:500}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.facts div{display:flex;align-items:center;gap:9px}
+.facts i{width:7px;height:7px;border-radius:50%;background:var(--blue2);box-shadow:0 0 12px var(--blue)}
+@media (max-width:760px){
+  .hero{align-items:flex-end}
+  .hero-bg img{width:100%;height:78%;object-position:50% 10%;-webkit-mask-image:linear-gradient(0deg,transparent 4%,#000 60%);mask-image:linear-gradient(0deg,transparent 4%,#000 60%);opacity:.75}
+}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg2)}
+.marq-t{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite;font-size:clamp(20px,2.6vw,30px);font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.marq-t span{display:flex;align-items:center;gap:46px}
+.marq-t span::after{content:"✦";color:var(--blue2);font-size:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* manifesto */
+.mani p{font-size:clamp(28px,4.4vw,58px);font-weight:600;letter-spacing:-.04em;line-height:1.1;max-width:1050px}
+.mani p .w{color:rgba(245,245,247,.16);transition:color .5s}
+.mani p .w.on{color:var(--ink)}
+.mani .sign{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--mut);font-size:15px}
+.mani .sign img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+
+/* inside grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{position:relative;background:var(--card);border-radius:var(--r);padding:28px 26px 30px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line2)}
+.card .n{font-size:13px;font-weight:600;color:var(--mut2);letter-spacing:.06em}
+.card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);margin:22px 0 22px}
+.card .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--mut);font-size:15.5px;margin-top:10px}
+.card.big{grid-column:span 2;background:linear-gradient(160deg,#16243a 0%,#0e1522 45%,var(--card) 100%)}
+.card.big::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.35),transparent 70%)}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:1fr;gap:10px}.card.big{grid-column:auto}.card{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:20px 20px 22px}.card .n{display:none}.card .ic{grid-row:span 2;margin:0;width:44px;height:44px}.card h3{align-self:center}.card p{margin-top:6px;font-size:15px}}
+
+/* week */
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:var(--r);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.day{padding:30px 24px 34px;border-right:1px solid var(--line);position:relative;background:var(--bg2)}
+.day:last-child{border-right:0;background:linear-gradient(180deg,#132036,#0d0d0f)}
+.day .d{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2)}
+.day h3{margin:16px 0 10px}
+.day p{color:var(--mut);font-size:15px}
+.day .k{position:absolute;right:20px;top:24px;font-size:42px;font-weight:700;letter-spacing:-.05em;color:rgba(255,255,255,.06)}
+.loop{margin-top:18px;color:var(--mut);font-size:15px;display:flex;align-items:center;gap:10px}
+.loop svg{width:18px;height:18px;stroke:var(--blue2);fill:none;stroke-width:2}
+@media (max-width:900px){.week{grid-template-columns:1fr}.day{border-right:0;border-bottom:1px solid var(--line)}.day:last-child{border-bottom:0}}
+
+/* apps */
+.apps{background:radial-gradient(70% 60% at 50% 0%,rgba(59,130,246,.10),transparent 70%),var(--bg)}
+.apps .sculpt{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(900px,120vw);opacity:.12;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 90%);mask-image:linear-gradient(180deg,#000 30%,transparent 90%)}
+.tabs{display:inline-flex;padding:4px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2);background:rgba(255,255,255,.03);margin-bottom:34px}
+.tabs button{padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.tabs button.on{background:#fff;color:#08080a}
+.tabs .m{font-family:'Michroma',var(--f);font-size:10px;letter-spacing:.18em}
+.showcase{display:grid;grid-template-columns:1fr 360px 1fr;gap:clamp(20px,4vw,60px);align-items:center}
+.feat{display:grid;gap:10px}
+.feat button{text-align:left;padding:18px 20px;border-radius:18px;transition:background .25s,box-shadow .25s;color:var(--mut)}
+.feat button b{display:block;color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.015em;margin-bottom:4px;opacity:.55;transition:opacity .25s}
+.feat button span{font-size:14.5px;line-height:1.45;display:block}
+.feat button.on{background:var(--card2);box-shadow:inset 0 0 0 1px var(--line2)}
+.feat button.on b{opacity:1}
+.phone{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:640/1387;border-radius:46px;padding:10px;background:linear-gradient(160deg,#2a2a30,#0b0b0d 40%,#1c1c21);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 120px -30px rgba(59,130,246,.45),0 30px 60px -20px rgba(0,0,0,.8)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#000}
+.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.phone .scr img.on{opacity:1;transform:none}
+.dots{display:none;justify-content:center;gap:8px;margin-top:18px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:background .2s,width .2s}
+.dots i.on{background:#fff;width:22px;border-radius:4px}
+.appnote{margin-top:40px;text-align:center;color:var(--mut2);font-size:14px}
+@media (max-width:980px){
+  .showcase{grid-template-columns:1fr}
+  .feat{display:none}
+  .phone{max-width:290px}
+  .dots{display:flex}
+  .mcap{display:block!important;text-align:center;margin:18px auto 0;max-width:420px}
+}
+.mcap{display:none}
+.mcap b{display:block;font-size:18px;letter-spacing:-.02em}
+.mcap span{color:var(--mut);font-size:15px}
+
+/* results */
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rcard{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);text-align:left;transition:transform .35s var(--ease),box-shadow .35s;display:flex;flex-direction:column}
+.rcard:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line2)}
+.rcard .pr{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000}
+.rcard .pr div{position:relative;aspect-ratio:3/4;overflow:hidden}
+.rcard .pr img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.rcard:hover .pr img{transform:scale(1.04)}
+.rcard .pr small{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);padding:4px 8px;border-radius:999px}
+.rcard .tx{padding:16px 16px 18px;display:grid;gap:4px;flex:1}
+.rcard .tx b{font-size:22px;letter-spacing:-.03em;font-weight:700}
+.rcard .tx span{color:var(--mut);font-size:14px}
+.rcard .tx em{font-style:normal;margin-top:8px;font-size:13px;color:var(--blue2);font-weight:600}
+.res-note{margin-top:22px;color:var(--mut2);font-size:14px}
+@media (max-width:1000px){.res-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.res-grid{grid-template-columns:repeat(2,1fr);gap:10px}.rcard .tx b{font-size:18px}}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.modal.open{display:flex}
+.mbox{position:relative;width:min(980px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--card);border-radius:28px;box-shadow:inset 0 0 0 1px var(--line2);display:grid;grid-template-columns:1.25fr 1fr}
+.mimgs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:#000;min-height:100%}
+.mimgs figure{position:relative}
+.mimgs img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.mimgs figcaption{position:absolute;left:16px;bottom:16px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:999px}
+.mtx{padding:34px 30px;display:flex;flex-direction:column;gap:14px}
+.mtx .s{font-size:44px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.mtx h3{font-size:24px}
+.mtx .m{color:var(--blue2);font-weight:600;font-size:14px}
+.mtx p{color:#c9c9cf}
+.mnav{margin-top:auto;display:flex;gap:10px;padding-top:12px}
+.mnav button{flex:1;height:48px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2);font-weight:600}
+.mnav button:hover{background:rgba(255,255,255,.06)}
+.mclose{position:absolute;right:14px;top:14px;z-index:3;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px var(--line2);font-size:22px;line-height:1}
+@media (max-width:760px){.mbox{grid-template-columns:1fr}.mtx{padding:24px 22px}.mtx .s{font-size:36px}}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.about .ph{position:relative;border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.about .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.about .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,7,.7),transparent 45%)}
+.about .ph span{position:absolute;left:22px;bottom:20px;z-index:2;font-weight:600;font-size:15px}
+.about .ph span small{display:block;color:var(--mut);font-weight:500;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.stats div{padding:20px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.stats b{display:block;font-size:30px;font-weight:700;letter-spacing:-.04em}
+.stats span{color:var(--mut);font-size:13.5px;line-height:1.35;display:block;margin-top:4px}
+.about p+p{margin-top:16px}
+@media (max-width:860px){.about{grid-template-columns:1fr}.about .ph{max-width:460px}}
+
+/* fit */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fit > div{border-radius:var(--r);padding:34px 30px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.fit .yes{background:linear-gradient(160deg,#142035,var(--card) 60%)}
+.fit h3{margin-bottom:22px}
+.fit ul{list-style:none;display:grid;gap:14px}
+.fit li{display:flex;gap:12px;color:#d3d3d8}
+.fit li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;margin-top:1px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.fit .no li{color:var(--mut)}
+.fit .no li::before{background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a8' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/11px no-repeat}
+@media (max-width:760px){.fit{grid-template-columns:1fr}}
+
+/* price */
+.price{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:stretch}
+.pcard{border-radius:30px;padding:clamp(28px,4vw,48px);background:linear-gradient(165deg,#1b2b47 0%,#0f1626 40%,#0d0d0f 100%);box-shadow:inset 0 0 0 1px rgba(106,163,255,.28),0 40px 120px -40px rgba(59,130,246,.5);position:relative;overflow:hidden}
+.pcard .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);margin-bottom:18px}
+.pcard .num{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.pcard .num b{font-size:clamp(72px,10vw,120px);font-weight:700;letter-spacing:-.06em;line-height:.9}
+.pcard .num span{font-size:20px;color:var(--mut);font-weight:500}
+.pcard ul{list-style:none;display:grid;gap:12px;margin:28px 0 34px}
+.pcard li{display:flex;gap:12px;color:#dcdce2;font-size:16px}
+.pcard li::before{content:"";flex:0 0 20px;height:20px;margin-top:2px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.pcard .btn{width:100%}
+.pcard .after{margin-top:16px;color:var(--mut);font-size:14px;text-align:center}
+.pside{display:grid;gap:14px}
+.pside > div{border-radius:24px;padding:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.pside h3{margin-bottom:10px}
+.pside p{color:var(--mut);font-size:15.5px}
+.pside a.lnk{display:inline-flex;margin-top:14px;font-weight:600;color:var(--blue2)}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:14px}
+.steps li{counter-increment:s;display:flex;gap:14px;color:#d3d3d8;font-size:15.5px}
+.steps li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.08)}
+@media (max-width:900px){.price{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:clamp(18px,2vw,21px);font-weight:600;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;font-weight:300;color:var(--mut);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mut);padding:0 0 24px;max-width:720px}
+
+/* final */
+.final{text-align:center;overflow:hidden;padding:clamp(110px,16vw,200px) 0}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 100%,rgba(59,130,246,.28),transparent 70%)}
+.final h2{font-size:clamp(60px,13vw,190px);letter-spacing:-.065em;line-height:.88;font-weight:700}
+.final .lead{margin:28px auto 40px;color:#c9c9cf}
+.final .wrap{position:relative}
+
+footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + env(safe-area-inset-bottom));color:var(--mut2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a:hover{color:var(--ink)}
+
+/* sticky mobile cta */
+.mcta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;transform:translateY(140%);transition:transform .4s var(--ease)}
+.mcta.show{transform:none}
+.mcta .btn{width:100%;box-shadow:0 18px 50px -10px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.2)}
+@media (max-width:760px){.mcta{display:block}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marq-t{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Sculpt Club">
+      <span class="pill"><b>SCULPT</b><i>CLUB</i></span>
+      <small data-i="brandSub">Группа</small>
+    </a>
+    <nav class="nav">
+      <a href="#inside" data-i="navInside">Что внутри</a>
+      <a href="#apps" data-i="navApps">Приложения</a>
+      <a href="#results" data-i="navRes">Результаты</a>
+      <a href="#price" data-i="navPrice">Цена</a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Язык">
+        <button type="button" data-lang="ru" class="on">RU</button>
+        <button type="button" data-lang="uk">UA</button>
+      </div>
+      <a class="btn sm apply" href="#" data-src="header" data-i="hdrCta">Заявка</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="../img/c-k3.webp" alt="" fetchpriority="high"></div>
+  <div class="wrap">
+    <span class="eyebrow" data-i="heroEye">Групповое наставничество · Тиберий</span>
+    <h1><span data-i="heroH1a">Хватит</span><span data-i="heroH1b">готовиться.</span><span class="o" data-i="heroH1c">Пора пахать.</span></h1>
+    <p class="lead" data-i="heroLead">Система тренировок и питания под тебя, моя поддержка каждую неделю и команда людей, которые тоже взялись за работу.</p>
+    <div class="hero-cta">
+      <a class="btn apply" href="#" data-src="hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaApply">Подать заявку</span></a>
+      <span class="price-chip"><b>99 €</b><span data-i="perMonth">в месяц</span></span>
+    </div>
+    <div class="facts">
+      <div><i></i><span data-i="f1">Система под тебя</span></div>
+      <div><i></i><span data-i="f2">Отчёт и корректировка каждую неделю</span></div>
+      <div><i></i><span data-i="f3">Групповые созвоны</span></div>
+      <div><i></i><span data-i="f4">Sculpt Diary + Sculpt Nutrition</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-t" id="marq"></div></div>
+
+<!-- MANIFESTO -->
+<section class="sec mani">
+  <div class="wrap">
+    <span class="eyebrow rv" data-i="maniEye">Что это</span>
+    <p id="mani" data-i="maniText" style="margin-top:26px">Это не чат с мотивашками и не PDF, который ты откроешь один раз. Это система, контроль и люди рядом. Ты делаешь работу. Я слежу, чтобы она давала результат.</p>
+    <div class="sign rv"><img src="../img/c-k3.webp" alt=""><span data-i="maniSign">Тиберий · 7 лет в тренировках, наставник</span></div>
+  </div>
+</section>
+
+<!-- INSIDE -->
+<section class="sec" id="inside" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i="inEye">Что внутри</span>
+      <h2 class="rv" data-i="inH">Всё, чтобы ты наконец дошёл до результата.</h2>
+    </div>
+    <div class="grid">
+      <div class="card big rv"><span class="n">01</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 12 3 7M12 12l9-5M12 12v10"/></svg></div><h3 data-i="c1t">Система под тебя</h3><p data-i="c1p">Тренировки и питание под твою цель, график, опыт и место, где ты тренируешься. Не шаблон из интернета, а план, который подходит именно тебе.</p></div>
+      <div class="card rv"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 15l3-3 2 2 4-5"/></svg></div><h3 data-i="c2t">Отчёт каждую неделю</h3><p data-i="c2p">Вес, замеры, фото и самочувствие. Сразу видно, что работает.</p></div>
+      <div class="card rv"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg></div><h3 data-i="c3t">Корректировка от меня</h3><p data-i="c3p">Смотрю твой отчёт и подправляю план: калории, нагрузку, упражнения.</p></div>
+      <div class="card rv"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></div><h3 data-i="c4t">Групповые созвоны</h3><p data-i="c4p">Каждую неделю вживую со мной: вопросы, техника, срывы, прогресс.</p></div>
+      <div class="card rv"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3 data-i="c5t">Моя поддержка</h3><p data-i="c5p">Пишешь вопрос и получаешь ответ от меня, а не от бота.</p></div>
+      <div class="card rv"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M3 19c.8-3.3 3.2-5 6-5s5.2 1.7 6 5M15 14.6c2.6-.4 4.6.9 5.5 3.9"/></svg></div><h3 data-i="c6t">Комьюнити</h3><p data-i="c6p">Люди с той же целью. Сложно сливаться, когда рядом все пашут.</p></div>
+      <div class="card rv"><span class="n">07</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div><h3 data-i="c7t">Техника и знания</h3><p data-i="c7p">Видео техники упражнений в приложении и материалы по питанию, восстановлению и режиму.</p></div>
+      <div class="card rv"><span class="n">08</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div><h3 data-i="c8t">Два приложения</h3><p data-i="c8p">Sculpt Diary для тренировок и Sculpt Nutrition для питания. Всё в телефоне.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i="wkEye">Ритм</span>
+      <h2 class="rv" data-i="wkH">Так выглядит неделя в группе.</h2>
+    </div>
+    <div class="week rv">
+      <div class="day"><span class="k">01</span><span class="d" data-i="w1d">Старт недели</span><h3 data-i="w1t">План уже ждёт</h3><p data-i="w1p">Открываешь приложение: тренировки и питание на неделю уже там.</p></div>
+      <div class="day"><span class="k">02</span><span class="d" data-i="w2d">Каждый день</span><h3 data-i="w2t">Работа</h3><p data-i="w2p">Тренировка в Sculpt Diary, еда по Sculpt Nutrition. Каждый подход записан.</p></div>
+      <div class="day"><span class="k">03</span><span class="d" data-i="w3d">Раз в неделю</span><h3 data-i="w3t">Созвон группы</h3><p data-i="w3p">Разбираем вопросы, технику и прогресс. Вживую, со мной.</p></div>
+      <div class="day"><span class="k">04</span><span class="d" data-i="w4d">Конец недели</span><h3 data-i="w4t">Отчёт</h3><p data-i="w4p">Вес, замеры, фото, самочувствие. Честно, как есть.</p></div>
+      <div class="day"><span class="k">05</span><span class="d" data-i="w5d">Дальше</span><h3 data-i="w5t">Корректировка</h3><p data-i="w5p">Я смотрю отчёт и подправляю план на следующую неделю.</p></div>
+    </div>
+    <div class="loop rv"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span data-i="wkLoop">И так каждую неделю, пока не придёшь к цели.</span></div>
+  </div>
+</section>
+
+<!-- APPS -->
+<section class="sec apps" id="apps">
+  <img class="sculpt" src="img/sculpture.webp" alt="" loading="lazy">
+  <div class="wrap" style="position:relative">
+    <div class="sec-head" style="margin-inline:auto;text-align:center;justify-items:center">
+      <span class="eyebrow rv" data-i="apEye">Приложения</span>
+      <h2 class="rv" data-i="apH">Весь план в телефоне. На уровне, которого ты не ждёшь.</h2>
+      <p class="lead rv" data-i="apLead">Ты не теряешься между тетрадкой, таблицами и чатом. Тренировки, питание, прогресс и связь со мной в двух приложениях.</p>
+    </div>
+    <div style="text-align:center" class="rv">
+      <div class="tabs" role="tablist">
+        <button type="button" class="on" data-app="diary"><span class="m">SCULPT</span> Diary</button>
+        <button type="button" data-app="nutri"><span class="m">SCULPT</span> Nutrition</button>
+      </div>
+    </div>
+    <div class="showcase rv">
+      <div class="feat" id="featL"></div>
+      <div>
+        <div class="phone"><div class="scr" id="scr"></div></div>
+        <div class="dots" id="dots"></div>
+        <div class="mcap" id="mcap"></div>
+      </div>
+      <div class="feat" id="featR"></div>
+    </div>
+    <p class="appnote" data-i="apNote">Доступ к обоим приложениям входит в групповое наставничество.</p>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i="rsEye">Результаты</span>
+      <h2 class="rv" data-i="rsH">Люди, которые уже взялись за работу.</h2>
+      <p class="lead rv" data-i="rsLead">Нажми на карточку, чтобы открыть фото и историю целиком.</p>
+    </div>
+    <div class="res-grid" id="resGrid"></div>
+    <p class="res-note" data-i="rsNote">Это результаты моих подопечных по наставничеству. В группе та же система, те же отчёты и корректировки.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap about">
+    <div class="ph rv"><img src="../img/c-k3.webp" alt="Тиберий" loading="lazy"><span><span data-i="abName">Тиберий</span><small data-i="abRole">Наставник, автор Sculpt Diary и Sculpt Nutrition</small></span></div>
+    <div>
+      <span class="eyebrow rv" data-i="abEye">Кто ведёт</span>
+      <h2 class="rv" style="margin:18px 0 26px" data-i="abH">Я прошёл этот путь сам.</h2>
+      <p class="lead rv" data-i="abP1">Был и худым, и «залитым». Знаю, как выйти из каждой крайности, без лишних лет проб и ошибок.</p>
+      <p class="lead rv" data-i="abP2">Я сделал свои приложения, чтобы мои люди не держали план в голове. Теперь эту систему получает вся группа.</p>
+      <div class="stats rv">
+        <div><b>7</b><span data-i="st1">лет в тренировках</span></div>
+        <div><b>1:1</b><span data-i="st2">наставничество, из которого выросла группа</span></div>
+        <div><b>2</b><span data-i="st3">своих приложения</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i="ftEye">Для кого</span>
+      <h2 class="rv" data-i="ftH">Группа для тех, кто готов работать.</h2>
+    </div>
+    <div class="fit">
+      <div class="yes rv"><h3 data-i="ftY">Тебе сюда, если</h3><ul>
+        <li data-i="y1">Надоело начинать с понедельника и бросать через две недели</li>
+        <li data-i="y2">Готов тренироваться и отчитываться каждую неделю</li>
+        <li data-i="y3">Нужна система и люди рядом, а не очередная программа</li>
+        <li data-i="y4">Хочешь вести дело со мной, но 1:1 пока не по карману</li>
+      </ul></div>
+      <div class="no rv"><h3 data-i="ftN">Не твоё, если</h3><ul>
+        <li data-i="n1">Ждёшь волшебную таблетку и результат за неделю</li>
+        <li data-i="n2">Не готов присылать отчёты и делать работу</li>
+        <li data-i="n3">Хочешь, чтобы всё сделали за тебя</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="sec" id="price" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i="prEye">Цена</span>
+      <h2 class="rv" data-i="prH">Одна цена. Всё включено.</h2>
+    </div>
+    <div class="price">
+      <div class="pcard rv">
+        <span class="tag" data-i="prTag">Групповое наставничество</span>
+        <div class="num"><b>99 €</b><span data-i="perMonth">в месяц</span></div>
+        <ul>
+          <li data-i="p1">Индивидуальная система тренировок и питания</li>
+          <li data-i="p2">Еженедельные отчёты и корректировки от меня</li>
+          <li data-i="p3">Групповой созвон каждую неделю</li>
+          <li data-i="p4">Моя поддержка и ответы на вопросы</li>
+          <li data-i="p5">Комьюнити людей с той же целью</li>
+          <li data-i="p6">Видео техники и материалы</li>
+          <li data-i="p7">Доступ к Sculpt Diary и Sculpt Nutrition</li>
+        </ul>
+        <a class="btn apply" href="#" data-src="price"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaTg">Подать заявку в Telegram</span></a>
+        <p class="after" data-i="prAfter">Отвечаю лично. Расскажу, как зайти в группу.</p>
+      </div>
+      <div class="pside">
+        <div class="rv"><h3 data-i="hwH">Как попасть в группу</h3><ol class="steps">
+          <li data-i="hw1">Нажимаешь «Подать заявку» и пишешь мне в Telegram</li>
+          <li data-i="hw2">Я отвечаю и задаю пару вопросов о твоей цели</li>
+          <li data-i="hw3">Получаешь доступ к группе и приложениям, и мы начинаем</li>
+        </ol></div>
+        <div class="rv"><h3 data-i="ooH">Нужен полный 1:1?</h3><p data-i="ooP">Если хочешь, чтобы я вёл только тебя лично, есть персональное наставничество.</p><a class="lnk" href="../" data-i="ooL">Узнать про 1:1 →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i="fqEye">Вопросы</span>
+      <h2 class="rv" data-i="fqH">Коротко о главном.</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary data-i="q1">Чем группа отличается от 1:1?</summary><p data-i="a1">В 1:1 я веду только тебя и на связи плотнее. В группе у тебя тоже своя система, еженедельные отчёты и корректировки, но созвоны общие и рядом люди с той же целью. Поэтому и цена ниже.</p></details>
+      <details><summary data-i="q2">Подойдёт, если я новичок?</summary><p data-i="a2">Да. Система строится под твой уровень. Технику смотришь в приложении и разбираешь на созвонах.</p></details>
+      <details><summary data-i="q3">Нужен зал?</summary><p data-i="a3">Система подстраивается под то, где ты тренируешься и какой инвентарь у тебя есть.</p></details>
+      <details><summary data-i="q4">Что входит в 99 €?</summary><p data-i="a4">Всё из списка выше: система, отчёты и корректировки, созвоны, поддержка, комьюнити, материалы и оба приложения.</p></details>
+      <details><summary data-i="q5">Как попасть в группу?</summary><p data-i="a5">Нажми «Подать заявку» и напиши мне в Telegram. Я отвечу лично и расскажу следующие шаги.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <h2 class="rv"><span data-i="fnH1">Пора</span><br><span data-i="fnH2">пахать.</span></h2>
+    <p class="lead rv" data-i="fnLead">Ты уже знаешь, что делать. Не хватало системы и людей рядом. Теперь они есть.</p>
+    <a class="btn apply rv" href="#" data-src="final"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaTg">Подать заявку в Telegram</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sculpt Club · <span data-i="ftBy">by Тиберий</span></span>
+    <nav>
+      <a href="../" data-i="ftMain">Наставничество 1:1</a>
+      <a href="../privacy.html" data-i="ftPriv">Конфиденциальность</a>
+      <a href="../terms.html" data-i="ftTerms">Условия</a>
+      <a href="https://t.me/t1beriy" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta"><a class="btn apply" href="#" data-src="sticky"><span data-i="ctaSticky">Подать заявку · 99 €/мес</span></a></div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="mbox" role="dialog" aria-modal="true">
+    <button class="mclose" id="mclose" type="button" aria-label="Закрыть">×</button>
+    <div class="mimgs" id="mimgs"></div>
+    <div class="mtx">
+      <div class="s" id="ms"></div>
+      <h3 id="mt"></h3>
+      <div class="m" id="mm"></div>
+      <p id="mp"></p>
+      <div class="mnav"><button type="button" id="mprev">←</button><button type="button" id="mnext">→</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var TG='t1beriy';
+var LANG='ru';
+try{LANG=localStorage.getItem('sc_lang')||(/^uk/.test(navigator.language)?'uk':'ru')}catch(e){}
+
+function track(name,params){try{
+  if(window.gtag)window.gtag('event',name,params||{});
+  else if(window.dataLayer)window.dataLayer.push(Object.assign({event:name},params||{}));
+  if(window.clarity)window.clarity('event',name);
+}catch(e){}}
+
+/* ---------- тексты UA (RU лежат прямо в HTML) ---------- */
+var UK={
+ brandSub:'Група',navInside:'Що всередині',navApps:'Застосунки',navRes:'Результати',navPrice:'Ціна',hdrCta:'Заявка',
+ heroEye:'Групове наставництво · Тиберій',heroH1a:'Досить',heroH1b:'готуватися.',heroH1c:'Час пахати.',
+ heroLead:'Система тренувань і харчування під тебе, моя підтримка щотижня і команда людей, які теж узялися до роботи.',
+ ctaApply:'Подати заявку',perMonth:'на місяць',
+ f1:'Система під тебе',f2:'Звіт і корекція щотижня',f3:'Групові дзвінки',f4:'Sculpt Diary + Sculpt Nutrition',
+ maniEye:'Що це',maniText:'Це не чат із мотивашками і не PDF, який ти відкриєш один раз. Це система, контроль і люди поруч. Ти робиш роботу. Я стежу, щоб вона давала результат.',
+ maniSign:'Тиберій · 7 років у тренуваннях, наставник',
+ inEye:'Що всередині',inH:'Усе, щоб ти нарешті дійшов до результату.',
+ c1t:'Система під тебе',c1p:'Тренування і харчування під твою ціль, графік, досвід і місце, де ти тренуєшся. Не шаблон з інтернету, а план, який підходить саме тобі.',
+ c2t:'Звіт щотижня',c2p:'Вага, заміри, фото і самопочуття. Одразу видно, що працює.',
+ c3t:'Корекція від мене',c3p:'Дивлюся твій звіт і підправляю план: калорії, навантаження, вправи.',
+ c4t:'Групові дзвінки',c4p:'Щотижня наживо зі мною: питання, техніка, зриви, прогрес.',
+ c5t:'Моя підтримка',c5p:'Пишеш питання і отримуєш відповідь від мене, а не від бота.',
+ c6t:'Ком’юніті',c6p:'Люди з тією ж ціллю. Важко злитися, коли поруч усі пашуть.',
+ c7t:'Техніка і знання',c7p:'Відео техніки вправ у застосунку і матеріали про харчування, відновлення і режим.',
+ c8t:'Два застосунки',c8p:'Sculpt Diary для тренувань і Sculpt Nutrition для харчування. Усе в телефоні.',
+ wkEye:'Ритм',wkH:'Так виглядає тиждень у групі.',
+ w1d:'Старт тижня',w1t:'План уже чекає',w1p:'Відкриваєш застосунок: тренування і харчування на тиждень уже там.',
+ w2d:'Щодня',w2t:'Робота',w2p:'Тренування в Sculpt Diary, їжа за Sculpt Nutrition. Кожен підхід записаний.',
+ w3d:'Раз на тиждень',w3t:'Дзвінок групи',w3p:'Розбираємо питання, техніку і прогрес. Наживо, зі мною.',
+ w4d:'Кінець тижня',w4t:'Звіт',w4p:'Вага, заміри, фото, самопочуття. Чесно, як є.',
+ w5d:'Далі',w5t:'Корекція',w5p:'Я дивлюся звіт і підправляю план на наступний тиждень.',
+ wkLoop:'І так щотижня, поки не дійдеш до цілі.',
+ apEye:'Застосунки',apH:'Увесь план у телефоні. На рівні, якого ти не чекаєш.',
+ apLead:'Ти не губишся між зошитом, таблицями і чатом. Тренування, харчування, прогрес і зв’язок зі мною у двох застосунках.',
+ apNote:'Доступ до обох застосунків входить у групове наставництво.',
+ rsEye:'Результати',rsH:'Люди, які вже взялися до роботи.',rsLead:'Натисни на картку, щоб відкрити фото та історію повністю.',
+ rsNote:'Це результати моїх підопічних з наставництва. У групі та сама система, ті самі звіти й корекції.',
+ abName:'Тиберій',abRole:'Наставник, автор Sculpt Diary і Sculpt Nutrition',abEye:'Хто веде',abH:'Я пройшов цей шлях сам.',
+ abP1:'Був і худим, і «залитим». Знаю, як вийти з кожної крайності, без зайвих років спроб і помилок.',
+ abP2:'Я зробив свої застосунки, щоб мої люди не тримали план у голові. Тепер цю систему отримує вся група.',
+ st1:'років у тренуваннях',st2:'наставництво, з якого виросла група',st3:'власні застосунки',
+ ftEye:'Для кого',ftH:'Група для тих, хто готовий працювати.',ftY:'Тобі сюди, якщо',ftN:'Не твоє, якщо',
+ y1:'Набридло починати з понеділка і кидати через два тижні',y2:'Готовий тренуватися і звітувати щотижня',y3:'Потрібна система і люди поруч, а не чергова програма',y4:'Хочеш працювати зі мною, але 1:1 поки не по кишені',
+ n1:'Чекаєш чарівну пігулку і результат за тиждень',n2:'Не готовий надсилати звіти і робити роботу',n3:'Хочеш, щоб усе зробили за тебе',
+ prEye:'Ціна',prH:'Одна ціна. Усе включено.',prTag:'Групове наставництво',
+ p1:'Індивідуальна система тренувань і харчування',p2:'Щотижневі звіти і корекції від мене',p3:'Груповий дзвінок щотижня',p4:'Моя підтримка і відповіді на питання',p5:'Ком’юніті людей з тією ж ціллю',p6:'Відео техніки і матеріали',p7:'Доступ до Sculpt Diary і Sculpt Nutrition',
+ ctaTg:'Подати заявку в Telegram',prAfter:'Відповідаю особисто. Розповім, як зайти в групу.',
+ hwH:'Як потрапити в групу',hw1:'Натискаєш «Подати заявку» і пишеш мені в Telegram',hw2:'Я відповідаю і ставлю кілька питань про твою ціль',hw3:'Отримуєш доступ до групи і застосунків, і ми починаємо',
+ ooH:'Потрібен повний 1:1?',ooP:'Якщо хочеш, щоб я вів тільки тебе особисто, є персональне наставництво.',ooL:'Дізнатися про 1:1 →',
+ fqEye:'Питання',fqH:'Коротко про головне.',
+ q1:'Чим група відрізняється від 1:1?',a1:'В 1:1 я веду тільки тебе і на зв’язку щільніше. У групі в тебе теж своя система, щотижневі звіти й корекції, але дзвінки спільні і поруч люди з тією ж ціллю. Тому й ціна нижча.',
+ q2:'Підійде, якщо я новачок?',a2:'Так. Система будується під твій рівень. Техніку дивишся в застосунку і розбираєш на дзвінках.',
+ q3:'Потрібен зал?',a3:'Система підлаштовується під те, де ти тренуєшся і який інвентар у тебе є.',
+ q4:'Що входить у 99 €?',a4:'Усе зі списку вище: система, звіти й корекції, дзвінки, підтримка, ком’юніті, матеріали і обидва застосунки.',
+ q5:'Як потрапити в групу?',a5:'Натисни «Подати заявку» і напиши мені в Telegram. Я відповім особисто і розповім наступні кроки.',
+ fnH1:'Час',fnH2:'пахати.',fnLead:'Ти вже знаєш, що робити. Бракувало системи і людей поруч. Тепер вони є.',
+ ftBy:'by Тиберій',ftMain:'Наставництво 1:1',ftPriv:'Конфіденційність',ftTerms:'Умови',ctaSticky:'Подати заявку · 99 €/міс'
+};
+var MSG={ru:'Привет, Тиберий! Хочу в групповое наставничество 💪',uk:'Привіт, Тиберію! Хочу в групове наставництво 💪'};
+var MARQ={ru:['Система','Отчёты','Корректировки','Созвоны','Комьюнити','Sculpt Diary','Sculpt Nutrition','Работа'],
+          uk:['Система','Звіти','Корекції','Дзвінки','Ком’юніті','Sculpt Diary','Sculpt Nutrition','Робота']};
+var TX={ru:{before:'до',after:'после',more:'Открыть историю →'},uk:{before:'до',after:'після',more:'Відкрити історію →'}};
+
+/* ---------- приложения ---------- */
+var APPS={
+ diary:[
+  {img:{ru:'../img/app/diary-home.webp'},ru:['План уже ждёт','Открываешь приложение: сегодняшняя тренировка сверху. Одно касание, и начали.'],uk:['План уже чекає','Відкриваєш застосунок: сьогоднішнє тренування зверху. Один дотик, і почали.']},
+  {img:{ru:'../img/app/diary-exercise.webp'},ru:['Видео техники','Каждое упражнение с анимацией и мышцами. Смотришь, как двигаться, прямо в зале.'],uk:['Відео техніки','Кожна вправа з анімацією і м’язами. Дивишся, як рухатися, просто в залі.']},
+  {img:{ru:'img/app-sets-ru.webp',uk:'img/app-sets-uk.webp'},ru:['Отметь подход','Цифры с прошлого раза уже вписаны. Отметил подход, и пошёл таймер отдыха.'],uk:['Відміть підхід','Цифри з минулого разу вже вписані. Відмітив підхід, і пішов таймер відпочинку.']},
+  {img:{ru:'img/app-records-ru.webp',uk:'img/app-records-uk.webp'},ru:['Личные рекорды','Каждый рекорд на виду. Видно, как ты становишься сильнее.'],uk:['Особисті рекорди','Кожен рекорд на виду. Видно, як ти стаєш сильнішим.']},
+  {img:{ru:'img/app-muscles-ru.webp',uk:'img/app-muscles-uk.webp'},ru:['Карта тела','Тридцать дней подходов на теле. Что осталось серым, то следующее.'],uk:['Карта тіла','Тридцять днів підходів на тілі. Що лишилося сірим, те наступне.']}
+ ],
+ nutri:[
+  {img:{ru:'../img/app/nutrition-day.webp'},ru:['Твоя норма на день','Калории, белки, жиры и углеводы под тебя. Видно, сколько уже съел.'],uk:['Твоя норма на день','Калорії, білки, жири і вуглеводи під тебе. Видно, скільки вже з’їв.']},
+  {img:{ru:'../img/app/nutrition-meal.webp'},ru:['Готовые приёмы пищи','Рецепты с граммовками уже под твою норму. Не нравится блюдо, меняешь в одно касание.'],uk:['Готові прийоми їжі','Рецепти з грамовками вже під твою норму. Не подобається страва, міняєш одним дотиком.']},
+  {img:{ru:'../img/app/nutrition-week.webp'},ru:['Меню на неделю','План еды на несколько дней вперёд, список покупок и заготовки.'],uk:['Меню на тиждень','План їжі на кілька днів уперед, список покупок і заготовки.']}
+ ]
+};
+var app='diary',idx=0,timer=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function drawApp(){
+  var L=APPS[app],scr=$('scr');
+  scr.innerHTML=L.map(function(s,i){return '<img src="'+(s.img[LANG]||s.img.ru)+'" alt="'+esc(s[LANG][0])+'"'+(i===idx?' class="on"':'')+(i?' loading="lazy"':'')+'>'}).join('');
+  var half=Math.ceil(L.length/2),btn=function(s,i){return '<button type="button" data-k="'+i+'"'+(i===idx?' class="on"':'')+'><b>'+esc(s[LANG][0])+'</b><span>'+esc(s[LANG][1])+'</span></button>'};
+  $('featL').innerHTML=L.slice(0,half).map(function(s,i){return btn(s,i)}).join('');
+  $('featR').innerHTML=L.slice(half).map(function(s,i){return btn(s,i+half)}).join('');
+  $('dots').innerHTML=L.map(function(s,i){return '<i'+(i===idx?' class="on"':'')+'></i>'}).join('');
+  $('mcap').innerHTML='<b>'+esc(L[idx][LANG][0])+'</b><span>'+esc(L[idx][LANG][1])+'</span>';
+  [].forEach.call(document.querySelectorAll('.feat button'),function(b){b.onclick=function(){go(+b.dataset.k,true)}});
+}
+function go(i,user){
+  var L=APPS[app];idx=(i+L.length)%L.length;
+  [].forEach.call($('scr').children,function(im,k){im.classList.toggle('on',k===idx)});
+  [].forEach.call(document.querySelectorAll('.feat button'),function(b){b.classList.toggle('on',+b.dataset.k===idx)});
+  [].forEach.call($('dots').children,function(d,k){d.classList.toggle('on',k===idx)});
+  $('mcap').innerHTML='<b>'+esc(L[idx][LANG][0])+'</b><span>'+esc(L[idx][LANG][1])+'</span>';
+  if(user){restart();track('group_app_screen',{app:app,screen:idx})}
+}
+function restart(){clearInterval(timer);timer=setInterval(function(){go(idx+1)},3800)}
+[].forEach.call(document.querySelectorAll('[data-app]'),function(b){b.onclick=function(){
+  app=b.dataset.app;idx=0;[].forEach.call(document.querySelectorAll('[data-app]'),function(x){x.classList.toggle('on',x===b)});drawApp();restart();track('group_app_tab',{app:app})}});
+(function(){var sx=0,el=document.querySelector('.phone');el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(idx+(dx<0?1:-1),true)},{passive:true});
+  el.addEventListener('click',function(){go(idx+1,true)})})();
+
+/* ---------- кейсы (те же, что на главной) ---------- */
+var CASES=[
+ {imgs:['h1','h2'], ru:{s:'+10 кг',s2:'натурально',t:'Рекомпозиция, потом набор',m:'Себастиан · 73 → 83 кг',p:'Тренировался несколько лет, а формы так и не увидел: skinny fat. Сначала сожгли жир, потом пошли в набор. Мне часто пишут, что он «химик». Нет: результат полностью натуральный.'},
+  uk:{s:'+10 кг',s2:'натурально',t:'Рекомпозиція, потім набір',m:'Себастіан · 73 → 83 кг',p:'Тренувався кілька років, а форми так і не побачив: skinny fat. Спершу спалили жир, потім пішли в набір. Мені часто пишуть, що він «хімік». Ні: результат повністю натуральний.'}},
+ {imgs:['e1','e2'], ru:{s:'−12 кг',s2:'первый пресс',t:'−12 кг и первый пресс в жизни',m:'Виталик · 93 → 81 → 83 кг',p:'Работал по 14 часов, иногда успевал только 1–2 тренировки в неделю. Но делал максимум из возможного: −12 кг жира, затем +2 кг мышц. Впервые в жизни увидел свой пресс.'},
+  uk:{s:'−12 кг',s2:'перший прес',t:'−12 кг і перший прес у житті',m:'Віталік · 93 → 81 → 83 кг',p:'Працював по 14 годин, інколи встигав лише 1–2 тренування на тиждень. Але робив максимум із можливого: −12 кг жиру, потім +2 кг м’язів. Вперше в житті побачив свій прес.'}},
+ {imgs:['m1','m2'], ru:{s:'−10 кг',s2:'с нуля',t:'−10 кг с полного нуля',m:'Миша · ел всё, что хотел',p:'Почти без опыта, технику ставили с нуля. Ел всё, что хотел, и ни в чём себе сильно не отказывал. Итог: около −10 кг и наконец-то пресс. Сам пишет: «Наверное, сейчас мои пищевые привычки лучшие за всю жизнь».'},
+  uk:{s:'−10 кг',s2:'з нуля',t:'−10 кг з повного нуля',m:'Міша · їв усе, що хотів',p:'Майже без досвіду, техніку ставили з нуля. Їв усе, що хотів, і ні в чому собі сильно не відмовляв. Підсумок: близько −10 кг і нарешті прес. Сам пише: «Мабуть, зараз мої харчові звички найкращі за все життя».'}},
+ {imgs:['d1','d2'], ru:{s:'С нуля',s2:'трансформация',t:'С абсолютного нуля',m:'Коля · 0 опыта тренировок',p:'Ни дня в зале до этого. Поставили технику с нуля, сожгли лишний жир и параллельно набрали мышцы. Полная рекомпозиция.'},
+  uk:{s:'З нуля',s2:'трансформація',t:'З абсолютного нуля',m:'Коля · 0 досвіду тренувань',p:'Жодного дня в залі до цього. Поставили техніку з нуля, спалили зайвий жир і паралельно набрали м’язи. Повна рекомпозиція.'}},
+ {imgs:['j1','j2'], ru:{s:'+8 кг',s2:'и суше',t:'Долгосрочный прорыв в массе',m:'Костя · 72 → 80 кг',p:'Стал суше и при этом сильно прибавил в мышцах, силовые выросли максимально. Работаем на постоянной основе: настоящая машина.'},
+  uk:{s:'+8 кг',s2:'і сухіше',t:'Довгостроковий прорив у масі',m:'Костя · 72 → 80 кг',p:'Став сухішим і водночас сильно додав у м’язах, силові виросли максимально. Працюємо на постійній основі: справжня машина.'}},
+ {imgs:['g1','g2'], ru:{s:'−9 кг',s2:'за 3 месяца',t:'−9 кг: сухая «поджаренная» форма',m:'Ваня · 3 месяца',p:'Работа на стройке, тяжёлый график. Но чётко соблюдал указания и за 3 месяца из «залитой» формы пришёл в сухую.'},
+  uk:{s:'−9 кг',s2:'за 3 місяці',t:'−9 кг: суха «підсмажена» форма',m:'Ваня · 3 місяці',p:'Робота на будівництві, важкий графік. Але чітко дотримувався вказівок і за 3 місяці із «залитої» форми прийшов у суху.'}},
+ {imgs:['l1','l2'], ru:{s:'+7 кг',s2:'за 2 месяца',t:'+7 кг за 2 месяца',m:'Макс · отзыв',p:'«Очень хороший план тренировок и питания. За 2 месяца набрал ±7 кг и сильно горжусь собой, но это точно ещё не финиш».'},
+  uk:{s:'+7 кг',s2:'за 2 місяці',t:'+7 кг за 2 місяці',m:'Макс · відгук',p:'«Дуже хороший план тренувань і харчування. За 2 місяці набрав ±7 кг і сильно пишаюся собою, але це точно ще не фініш».'}},
+ {imgs:['i1','i2'], ru:{s:'−6 кг',s2:'сухая форма',t:'Из «залитой» формы в сухую',m:'Ярослав · ~3 месяца',p:'Максимально просушились: около −6 кг, рельеф и пресс. Дальше пошли в набор.'},
+  uk:{s:'−6 кг',s2:'суха форма',t:'Із «залитої» форми в суху',m:'Ярослав · ~3 місяці',p:'Максимально просушилися: близько −6 кг, рельєф і прес. Далі пішли в набір.'}},
+ {imgs:['f1','f2'], ru:{s:'6 недель',s2:'минус жир',t:'Минус жир за 6 недель',m:'Леонид · старт 88 кг',p:'Семья, работа, всё непросто. Простая система и выполнение указаний: вес ушёл за счёт жира, а мышцы остались.'},
+  uk:{s:'6 тижнів',s2:'мінус жир',t:'Мінус жир за 6 тижнів',m:'Леонід · старт 88 кг',p:'Сім’я, робота, усе непросто. Проста система і виконання вказівок: вага пішла за рахунок жиру, а м’язи лишилися.'}},
+ {imgs:['a1','a2'], ru:{s:'3 месяца',s2:'рекомпозиция',t:'Из skinny fat в сухую форму',m:'~3 месяца',p:'Раньше тренировался, потом забросил. Вернули мышцы, убрали жир, сделали рельефнее и суше.'},
+  uk:{s:'3 місяці',s2:'рекомпозиція',t:'Зі skinny fat у суху форму',m:'~3 місяці',p:'Раніше тренувався, потім закинув. Повернули м’язи, прибрали жир, зробили рельєфнішим і сухішим.'}},
+ {imgs:['b1','b2'], ru:{s:'Тот же вес',s2:'другое тело',t:'Вес почти тот же, тело другое',m:'3 месяца по плану',p:'Просто 3 месяца следовал плану. Вес почти не изменился, а тело стало чётче, рельефнее, и появилась уверенность.'},
+  uk:{s:'Та сама вага',s2:'інше тіло',t:'Вага майже та сама, тіло інше',m:'3 місяці за планом',p:'Просто 3 місяці слідував плану. Вага майже не змінилася, а тіло стало чіткішим, рельєфнішим, і з’явилася впевненість.'}},
+ {imgs:['c1','c2'], ru:{s:'−5 кг',s2:'+ мышцы',t:'−5 кг и одновременно мышцы',m:'Рекомпозиция',p:'Сбрасывали вес и в это же время набирали мышцы.'},
+  uk:{s:'−5 кг',s2:'+ м’язи',t:'−5 кг і водночас м’язи',m:'Рекомпозиція',p:'Скидали вагу і в цей самий час набирали м’язи.'}},
+ {imgs:['n1','n2'], ru:{s:'1 месяц',s2:'режим',t:'Форма изменилась за 1 месяц',m:'1 месяц работы',p:'Настроили режим питания и тренировок, вошли в ритм, и уже через месяц форма изменилась до неузнаваемости.'},
+  uk:{s:'1 місяць',s2:'режим',t:'Форма змінилась за 1 місяць',m:'1 місяць роботи',p:'Налаштували режим харчування і тренувань, увійшли в ритм, і вже за місяць форма змінилась до невпізнання.'}},
+ {imgs:['k1','k2','k3'], lb:{ru:['Худой','Залитый','Сейчас'],uk:['Худий','Залитий','Зараз']}, ru:{s:'Мой путь',s2:'Тиберий',t:'Мой путь: был и худым, и залитым',m:'Тиберий · 7 лет',p:'Прошёл обе крайности сам. Поэтому знаю, как выйти из каждой, без лишних лет проб и ошибок.'},
+  uk:{s:'Мій шлях',s2:'Тиберій',t:'Мій шлях: був і худим, і залитим',m:'Тиберій · 7 років',p:'Пройшов обидві крайнощі сам. Тому знаю, як вийти з кожної, без зайвих років спроб і помилок.'}}
+];
+var IMG='../img/c-';
+function drawCases(){
+  var T=TX[LANG];
+  $('resGrid').innerHTML=CASES.map(function(c,i){var x=c[LANG];var a=c.imgs[0],b=c.imgs[c.imgs.length-1];
+    var la=c.lb?c.lb[LANG][0]:T.before,lb=c.lb?c.lb[LANG][c.imgs.length-1]:T.after;
+    return '<button type="button" class="rcard rv in" data-c="'+i+'"><div class="pr"><div><img src="'+IMG+a+'.webp" alt="" loading="lazy"><small>'+esc(la)+'</small></div><div><img src="'+IMG+b+'.webp" alt="" loading="lazy"><small>'+esc(lb)+'</small></div></div><div class="tx"><b>'+esc(x.s)+'</b><span>'+esc(x.s2)+' · '+esc(x.m)+'</span><em>'+esc(T.more)+'</em></div></button>'}).join('');
+  [].forEach.call(document.querySelectorAll('.rcard'),function(b){b.onclick=function(){openCase(+b.dataset.c)}});
+}
+var cur=0;
+function openCase(i){cur=(i+CASES.length)%CASES.length;var c=CASES[cur],x=c[LANG],T=TX[LANG];
+  $('mimgs').innerHTML=c.imgs.map(function(k,j){var l=c.lb?c.lb[LANG][j]:(j===0?T.before:T.after);return '<figure><img src="'+IMG+k+'.webp" alt=""><figcaption>'+esc(l)+'</figcaption></figure>'}).join('');
+  $('ms').textContent=x.s;$('mt').textContent=x.t;$('mm').textContent=x.m;$('mp').textContent=x.p;
+  $('modal').classList.add('open');$('modal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  track('group_case_open',{case:c.imgs[0]});
+}
+function closeCase(){$('modal').classList.remove('open');$('modal').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+$('mclose').onclick=closeCase;$('mprev').onclick=function(){openCase(cur-1)};$('mnext').onclick=function(){openCase(cur+1)};
+$('modal').addEventListener('click',function(e){if(e.target===this)closeCase()});
+document.addEventListener('keydown',function(e){if(!$('modal').classList.contains('open'))return;if(e.key==='Escape')closeCase();if(e.key==='ArrowRight')openCase(cur+1);if(e.key==='ArrowLeft')openCase(cur-1)});
+(function(){var sx=0,el=$('mimgs');el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)openCase(cur+(dx<0?1:-1))},{passive:true})})();
+
+/* ---------- манифест: слова подсвечиваются при скролле ---------- */
+function drawMani(){var p=$('mani');p.innerHTML=p.textContent.split(' ').map(function(w){return '<span class="w">'+esc(w)+'</span>'}).join(' ');paintMani()}
+function paintMani(){var p=$('mani');if(!p)return;var r=p.getBoundingClientRect(),vh=innerHeight;
+  var k=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));var ws=p.querySelectorAll('.w'),n=Math.round(k*ws.length);
+  for(var i=0;i<ws.length;i++)ws[i].classList.toggle('on',i<n)}
+
+/* ---------- язык ---------- */
+var RU={};[].forEach.call(document.querySelectorAll('[data-i]'),function(e){if(!(e.dataset.i in RU))RU[e.dataset.i]=e.textContent});
+function applyLang(){
+  document.documentElement.lang=LANG==='uk'?'uk':'ru';
+  document.title=LANG==='uk'?'Групове наставництво — Sculpt Club by Тиберій':'Групповое наставничество — Sculpt Club by Тиберий';
+  [].forEach.call(document.querySelectorAll('[data-i]'),function(e){var k=e.dataset.i;e.textContent=(LANG==='uk'&&UK[k])?UK[k]:RU[k]});
+  [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.classList.toggle('on',b.dataset.lang===LANG)});
+  var href='https://t.me/'+TG+'?text='+encodeURIComponent(MSG[LANG]);
+  [].forEach.call(document.querySelectorAll('.apply'),function(a){a.href=href;a.target='_blank';a.rel='noopener'});
+  var m=MARQ[LANG].map(function(w){return '<span>'+esc(w)+'</span>'}).join('');$('marq').innerHTML=m+m;
+  drawMani();drawApp();drawCases();
+}
+[].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.onclick=function(){LANG=b.dataset.lang;try{localStorage.setItem('sc_lang',LANG)}catch(e){}applyLang();track('lang_pick_'+LANG,{page:'group'})}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.apply');if(a)track('group_apply',{place:a.dataset.src||''})});
+
+/* ---------- скролл ---------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+[].forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)});
+var top=$('top'),mcta=$('mcta'),fin=document.querySelector('.final'),pc=document.querySelector('.pcard'),seen={};
+function onScroll(){top.classList.toggle('sc',scrollY>20);paintMani();
+  var hide=[fin,pc].some(function(el){var r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
+  mcta.classList.toggle('show',scrollY>innerHeight*.7&&!hide);
+  ['inside','apps','results','price'].forEach(function(id){if(seen[id])return;var r=$(id).getBoundingClientRect();if(r.top<innerHeight*.5){seen[id]=1;track('group_view_'+id)}});
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+applyLang();restart();onScroll();
+})();
+</script>
+</body>
+</html>
