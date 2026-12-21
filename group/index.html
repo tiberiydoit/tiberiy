@@ -18,6 +18,7 @@
 <script>window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
 <!-- Microsoft Clarity -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu7v4zmphs");</script>
+<script>if(Date.now()<Date.parse('2026-12-26T00:00:00+02:00'))document.documentElement.classList.add('promo')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Michroma&display=swap" rel="stylesheet">
@@ -110,6 +111,16 @@ h3{font-size:clamp(19px,1.8vw,23px);letter-spacing:-.02em;line-height:1.15}
 .mani .sign img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%}
 
 
+/* promo */
+html:not(.promo) .if-promo{display:none!important}
+html.promo .no-promo{display:none!important}
+.price-chip s{color:var(--mut2);font-size:16px;font-weight:500}
+.promo-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em}
+.promo-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.25}}
+.hero .promo-badge{margin-top:16px}
+.pcard .num s{font-size:clamp(28px,3.4vw,40px);color:var(--mut2);font-weight:600;letter-spacing:-.04em;align-self:center}
+.pcard .promo-badge{margin-bottom:22px}
 /* why */
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .pil{position:relative;border-radius:var(--r);padding:34px 28px 36px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
@@ -233,7 +244,7 @@ h3{font-size:clamp(19px,1.8vw,23px);letter-spacing:-.02em;line-height:1.15}
 .about .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,7,.7),transparent 45%)}
 .about .ph span{position:absolute;left:22px;bottom:20px;z-index:2;font-weight:600;font-size:15px}
 .about .ph span small{display:block;color:var(--mut);font-weight:500;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.stats{display:grid;grid-template-columns:minmax(0,220px);gap:12px;margin-top:34px}
 .stats div{padding:20px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .stats b{display:block;font-size:30px;font-weight:700;letter-spacing:-.04em}
 .stats span{color:var(--mut);font-size:13.5px;line-height:1.35;display:block;margin-top:4px}
@@ -341,8 +352,9 @@ footer a:hover{color:var(--ink)}
     <p class="lead" data-i="heroLead">Дело никогда не было в плане. Тебе не хватало системы, ответственности и людей рядом. Здесь у тебя будет всё это.</p>
     <div class="hero-cta">
       <a class="btn apply" href="#" data-src="hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaApply">Подать заявку</span></a>
-      <span class="price-chip"><b>99 €</b><span data-i="perMonth">в месяц</span></span>
+      <span class="price-chip"><s class="if-promo">99 €</s><b class="if-promo">79 €</b><b class="no-promo">99 €</b><span data-i="perMonth">в месяц</span></span>
     </div>
+    <div class="if-promo"><span class="promo-badge" data-i="promo">Скидка 20% до 25 декабря</span></div>
     <div class="facts">
       <div><i></i><span data-i="f1">Система, а не очередная программа</span></div>
       <div><i></i><span data-i="f2">Ответственность каждую неделю</span></div>
@@ -359,7 +371,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <span class="eyebrow rv" data-i="maniEye">Что это</span>
     <p id="mani" data-i="maniText" style="margin-top:26px">Это не очередная программа и не чат с мотивашками. Это система, ответственность и люди рядом. Ты делаешь работу. Группа не даёт слиться. Я слежу, чтобы работа давала результат.</p>
-    <div class="sign rv"><img src="img/coach-face.webp" alt=""><span data-i="maniSign">Тиберий · 7 лет в тренировках, наставник</span></div>
+    <div class="sign rv"><img src="img/coach-face.webp" alt=""><span data-i="maniSign">Тиберий · почти 8 лет в тренировках, наставник</span></div>
   </div>
 </section>
 
@@ -481,11 +493,8 @@ footer a:hover{color:var(--ink)}
       <span class="eyebrow rv" data-i="abEye">Кто ведёт</span>
       <h2 class="rv" style="margin:18px 0 26px" data-i="abH">Я прошёл этот путь сам.</h2>
       <p class="lead rv" data-i="abP1">Был и худым, и «залитым». Знаю, как выйти из каждой крайности, без лишних лет проб и ошибок.</p>
-      <p class="lead rv" data-i="abP2">Я сделал свои приложения, чтобы мои люди не держали план в голове. Теперь эту систему получает вся группа.</p>
       <div class="stats rv">
-        <div><b>7</b><span data-i="st1">лет в тренировках</span></div>
-        <div><b>1:1</b><span data-i="st2">наставничество, из которого выросла группа</span></div>
-        <div><b>2</b><span data-i="st3">своих приложения</span></div>
+        <div><b>~8</b><span data-i="st1">лет в тренировках</span></div>
       </div>
     </div>
   </div>
@@ -524,7 +533,8 @@ footer a:hover{color:var(--ink)}
     <div class="price">
       <div class="pcard rv">
         <span class="tag" data-i="prTag">Групповое наставничество</span>
-        <div class="num"><b>99 €</b><span data-i="perMonth">в месяц</span></div>
+        <div class="if-promo"><span class="promo-badge" data-i="promo">Скидка 20% до 25 декабря</span></div>
+        <div class="num"><s class="if-promo">99 €</s><b class="if-promo">79 €</b><b class="no-promo">99 €</b><span data-i="perMonth">в месяц</span></div>
         <ul>
           <li data-i="p1">Индивидуальная система тренировок и питания</li>
           <li data-i="p2">Еженедельные отчёты и корректировки от меня</li>
@@ -561,7 +571,7 @@ footer a:hover{color:var(--ink)}
       <details><summary data-i="q1">Чем группа отличается от 1:1?</summary><p data-i="a1">В 1:1 я веду только тебя и на связи плотнее. В группе у тебя тоже своя система, еженедельные отчёты и корректировки, но созвоны общие и рядом люди с той же целью. Поэтому и цена ниже.</p></details>
       <details><summary data-i="q2">Подойдёт, если я новичок?</summary><p data-i="a2">Да. Система строится под твой уровень. Технику смотришь в приложении и разбираешь на созвонах.</p></details>
       <details><summary data-i="q3">Нужен зал?</summary><p data-i="a3">Система подстраивается под то, где ты тренируешься и какой инвентарь у тебя есть.</p></details>
-      <details><summary data-i="q4">Что входит в 99 €?</summary><p data-i="a4">Всё из списка выше: система, отчёты и корректировки, созвоны, поддержка, комьюнити, материалы и оба приложения.</p></details>
+      <details><summary data-i="q4">Что входит в стоимость?</summary><p data-i="a4">Всё из списка выше: система, отчёты и корректировки, созвоны, поддержка, комьюнити, материалы и оба приложения.</p></details>
       <details><summary data-i="q5">Как попасть в группу?</summary><p data-i="a5">Нажми «Подать заявку» и напиши мне в Telegram. Я отвечу лично и расскажу следующие шаги.</p></details>
     </div>
   </div>
@@ -589,7 +599,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </footer>
 
-<div class="mcta" id="mcta"><a class="btn apply" href="#" data-src="sticky"><span data-i="ctaSticky">Подать заявку · 99 €/мес</span></a></div>
+<div class="mcta" id="mcta"><a class="btn apply" href="#" data-src="sticky"><span class="if-promo" data-i="ctaStickyP">Подать заявку · 79 €/мес</span><span class="no-promo" data-i="ctaSticky">Подать заявку · 99 €/мес</span></a></div>
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="mbox" role="dialog" aria-modal="true">
@@ -626,7 +636,7 @@ var UK={
  ctaApply:'Подати заявку',perMonth:'на місяць',
  f1:'Система, а не чергова програма',f2:'Відповідальність щотижня',f3:'Ком’юніті і дзвінки',f4:'Sculpt Diary + Sculpt Nutrition',
  maniEye:'Що це',maniText:'Це не чергова програма і не чат із мотивашками. Це система, відповідальність і люди поруч. Ти робиш роботу. Група не дає злитися. Я стежу, щоб робота давала результат.',
- maniSign:'Тиберій · 7 років у тренуваннях, наставник',
+ maniSign:'Тиберій · майже 8 років у тренуваннях, наставник',
  inEye:'Що всередині',inH:'Що тримає тебе в роботі.',
  c1t:'Система під тебе',c1p:'Тренування і харчування під твою ціль, графік, досвід і місце, де ти тренуєшся. Не шаблон з інтернету, а план, який підходить саме тобі.',
  c2t:'Звіт щотижня',c2p:'Вага, заміри, фото і самопочуття. Одразу видно, що працює.',
@@ -650,8 +660,7 @@ var UK={
  rsNote:'Це результати моїх підопічних з наставництва. У групі та сама система, ті самі звіти й корекції.',
  abName:'Тиберій',abRole:'Наставник, автор Sculpt Diary і Sculpt Nutrition',abEye:'Хто веде',abH:'Я пройшов цей шлях сам.',
  abP1:'Був і худим, і «залитим». Знаю, як вийти з кожної крайності, без зайвих років спроб і помилок.',
- abP2:'Я зробив свої застосунки, щоб мої люди не тримали план у голові. Тепер цю систему отримує вся група.',
- st1:'років у тренуваннях',st2:'наставництво, з якого виросла група',st3:'власні застосунки',
+ st1:'років у тренуваннях',
  ftEye:'Для кого',ftH:'Група для тих, хто готовий працювати.',ftY:'Тобі сюди, якщо',ftN:'Не твоє, якщо',
  y1:'Набридло починати з понеділка і кидати через два тижні',y2:'Готовий тренуватися і звітувати щотижня',y3:'Зрозумів, що справа не в програмі, а в системі й оточенні',y4:'Хочеш працювати зі мною, але 1:1 поки не по кишені',
  n1:'Чекаєш чарівну пігулку і результат за тиждень',n2:'Не готовий надсилати звіти і робити роботу',n3:'Хочеш, щоб усе зробили за тебе',
@@ -664,7 +673,7 @@ var UK={
  q1:'Чим група відрізняється від 1:1?',a1:'В 1:1 я веду тільки тебе і на зв’язку щільніше. У групі в тебе теж своя система, щотижневі звіти й корекції, але дзвінки спільні і поруч люди з тією ж ціллю. Тому й ціна нижча.',
  q2:'Підійде, якщо я новачок?',a2:'Так. Система будується під твій рівень. Техніку дивишся в застосунку і розбираєш на дзвінках.',
  q3:'Потрібен зал?',a3:'Система підлаштовується під те, де ти тренуєшся і який інвентар у тебе є.',
- q4:'Що входить у 99 €?',a4:'Усе зі списку вище: система, звіти й корекції, дзвінки, підтримка, ком’юніті, матеріали і обидва застосунки.',
+ q4:'Що входить у вартість?',a4:'Усе зі списку вище: система, звіти й корекції, дзвінки, підтримка, ком’юніті, матеріали і обидва застосунки.',
  q5:'Як потрапити в групу?',a5:'Натисни «Подати заявку» і напиши мені в Telegram. Я відповім особисто і розповім наступні кроки.',
  whyEye:'Чому раніше не виходило',whyH:'Справа була не в плані.',
  whyLead:'Ти шукав ідеальну програму. Новий план, новий понеділок, і за пару тижнів усе знову сходило нанівець. Не тому що план був поганий. Ти був сам: без системи, без відповідальності, без людей поруч.',
@@ -676,9 +685,10 @@ var UK={
  whyOut:'У групі ти працюватимеш більше, ніж будь-коли працював сам. У цьому й різниця.',
  q0:'Я вже пробував програми. Чим це відрізняється?',a0:'Програма каже, що робити. Але ти й так це приблизно знав. Бракувало того, що змушує робити: системи зі звітами й корекціями щотижня, відповідальності переді мною і групою та людей поруч, які теж пашуть. Оце і є група.',
  fnH1:'Час',fnH2:'пахати.',fnLead:'План у тебе вже був. Бракувало системи, відповідальності й людей поруч. Тепер у тебе буде все.',
- ftBy:'by Тиберій',ftMain:'Наставництво 1:1',ftPriv:'Конфіденційність',ftTerms:'Умови',ctaSticky:'Подати заявку · 99 €/міс'
+ ftBy:'by Тиберій',ftMain:'Наставництво 1:1',ftPriv:'Конфіденційність',ftTerms:'Умови',ctaSticky:'Подати заявку · 99 €/міс',ctaStickyP:'Подати заявку · 79 €/міс',promo:'Знижка 20% до 25 грудня'
 };
 var MSG={ru:'Привет, Тиберий! Хочу в групповое наставничество 💪',uk:'Привіт, Тиберію! Хочу в групове наставництво 💪'};
+if(document.documentElement.classList.contains('promo'))MSG={ru:'Привет, Тиберий! Хочу в групповое наставничество по скидке 💪',uk:'Привіт, Тиберію! Хочу в групове наставництво за знижкою 💪'};
 var MARQ={ru:['Система','Ответственность','Комьюнити','Отчёты','Корректировки','Созвоны','Работа'],
           uk:['Система','Відповідальність','Ком’юніті','Звіти','Корекції','Дзвінки','Робота']};
 var TX={ru:{before:'до',after:'после',more:'Открыть историю →'},uk:{before:'до',after:'після',more:'Відкрити історію →'}};
@@ -753,8 +763,8 @@ var CASES=[
   uk:{s:'−5 кг',s2:'+ м’язи',t:'−5 кг і водночас м’язи',m:'Рекомпозиція',p:'Скидали вагу і в цей самий час набирали м’язи.'}},
  {imgs:['n1','n2'], ru:{s:'1 месяц',s2:'режим',t:'Форма изменилась за 1 месяц',m:'1 месяц работы',p:'Настроили режим питания и тренировок, вошли в ритм, и уже через месяц форма изменилась до неузнаваемости.'},
   uk:{s:'1 місяць',s2:'режим',t:'Форма змінилась за 1 місяць',m:'1 місяць роботи',p:'Налаштували режим харчування і тренувань, увійшли в ритм, і вже за місяць форма змінилась до невпізнання.'}},
- {imgs:['k1','k2','k3'], lb:{ru:['Худой','Залитый','Сейчас'],uk:['Худий','Залитий','Зараз']}, ru:{s:'Мой путь',s2:'Тиберий',t:'Мой путь: был и худым, и залитым',m:'Тиберий · 7 лет',p:'Прошёл обе крайности сам. Поэтому знаю, как выйти из каждой, без лишних лет проб и ошибок.'},
-  uk:{s:'Мій шлях',s2:'Тиберій',t:'Мій шлях: був і худим, і залитим',m:'Тиберій · 7 років',p:'Пройшов обидві крайнощі сам. Тому знаю, як вийти з кожної, без зайвих років спроб і помилок.'}}
+ {imgs:['k1','k2','k3'], lb:{ru:['Худой','Залитый','Сейчас'],uk:['Худий','Залитий','Зараз']}, ru:{s:'Мой путь',s2:'Тиберий',t:'Мой путь: был и худым, и залитым',m:'Тиберий · почти 8 лет',p:'Прошёл обе крайности сам. Поэтому знаю, как выйти из каждой, без лишних лет проб и ошибок.'},
+  uk:{s:'Мій шлях',s2:'Тиберій',t:'Мій шлях: був і худим, і залитим',m:'Тиберій · майже 8 років',p:'Пройшов обидві крайнощі сам. Тому знаю, як вийти з кожної, без зайвих років спроб і помилок.'}}
 ];
 var IMG='../img/c-';
 function drawCases(){
