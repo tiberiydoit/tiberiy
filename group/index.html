@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Групповое наставничество — Sculpt Club by Тиберий</title>
-<meta name="description" content="Групповое наставничество Тиберия: система тренировок и питания под тебя, еженедельные отчёты и корректировки, групповые созвоны, комьюнити и приложения Sculpt Diary и Sculpt Nutrition. 99 € в месяц.">
+<meta name="description" content="Дело было не в плане. Групповое наставничество Тиберия: система под тебя, ответственность каждую неделю и комьюнити людей, которые пашут вместе с тобой. 99 € в месяц.">
 <meta name="theme-color" content="#060607">
 <meta property="og:title" content="Групповое наставничество — Sculpt Club by Тиберий">
-<meta property="og:description" content="Хватит готовиться. Система под тебя, поддержка каждую неделю и люди рядом. 99 € в месяц.">
-<meta property="og:image" content="https://tiberiy.online/img/c-k3.webp">
+<meta property="og:description" content="Дело было не в плане. Система, ответственность и люди рядом. 99 € в месяц.">
+<meta property="og:image" content="https://tiberiy.online/group/img/coach.webp">
 <link rel="canonical" href="https://tiberiy.online/group/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
@@ -76,7 +76,7 @@ h3{font-size:clamp(19px,1.8vw,23px);letter-spacing:-.02em;line-height:1.15}
 /* hero */
 .hero{min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 clamp(48px,7vw,90px);overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg img{position:absolute;right:0;top:0;height:100%;width:min(62vw,820px);object-fit:cover;object-position:50% 18%;opacity:.92;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(0deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%);filter:grayscale(.15) contrast(1.05)}
+.hero-bg img{position:absolute;right:0;top:0;height:100%;width:min(62vw,820px);object-fit:cover;object-position:50% 22%;opacity:.95;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(0deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%);filter:grayscale(.15) contrast(1.05)}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,rgba(6,6,7,0) 45%),radial-gradient(60% 50% at 75% 30%,rgba(59,130,246,.10),transparent 70%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero h1{font-size:clamp(52px,10.5vw,148px);font-weight:700;letter-spacing:-.055em;line-height:.9;margin:22px 0 26px}
@@ -108,6 +108,29 @@ h3{font-size:clamp(19px,1.8vw,23px);letter-spacing:-.02em;line-height:1.15}
 .mani p .w.on{color:var(--ink)}
 .mani .sign{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--mut);font-size:15px}
 .mani .sign img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+
+
+/* why */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pil{position:relative;border-radius:var(--r);padding:34px 28px 36px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.pil:nth-child(2){background:linear-gradient(160deg,#16243a 0%,#0e1522 50%,var(--card) 100%);box-shadow:inset 0 0 0 1px rgba(106,163,255,.25)}
+.pil .k{display:block;font-size:64px;font-weight:700;letter-spacing:-.06em;line-height:1;color:rgba(255,255,255,.08);margin-bottom:26px}
+.pil h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.04em}
+.pil p{color:var(--mut);margin-top:12px;font-size:16px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.vs > div{border-radius:var(--r);padding:30px 28px}
+.vs .alone{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.vs .team{background:#fff;color:#08080a}
+.vs h3{margin-bottom:20px;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.vs .alone h3{color:var(--mut2)}
+.vs ul{list-style:none;display:grid;gap:14px}
+.vs li{display:flex;gap:12px;font-size:16.5px;line-height:1.4}
+.vs .alone li{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+.vs .alone li::before{content:"×";flex:0 0 18px;color:var(--mut2)}
+.vs .team li{font-weight:500}
+.vs .team li::before{content:"→";flex:0 0 18px;color:var(--blue)}
+.why-out{margin-top:40px;font-size:clamp(22px,2.8vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.2;max-width:860px}
+@media (max-width:860px){.pillars,.vs{grid-template-columns:1fr}.pil .k{font-size:48px;margin-bottom:16px}}
 
 /* inside grid */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -206,7 +229,7 @@ h3{font-size:clamp(19px,1.8vw,23px);letter-spacing:-.02em;line-height:1.15}
 /* about */
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
 .about .ph{position:relative;border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
-.about .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.about .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
 .about .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,7,.7),transparent 45%)}
 .about .ph span{position:absolute;left:22px;bottom:20px;z-index:2;font-weight:600;font-size:15px}
 .about .ph span small{display:block;color:var(--mut);font-weight:500;font-size:13px}
@@ -311,19 +334,19 @@ footer a:hover{color:var(--ink)}
 <main>
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"><img src="../img/c-k3.webp" alt="" fetchpriority="high"></div>
+  <div class="hero-bg"><img src="img/coach.webp" alt="" fetchpriority="high"></div>
   <div class="wrap">
     <span class="eyebrow" data-i="heroEye">Групповое наставничество · Тиберий</span>
     <h1><span data-i="heroH1a">Хватит</span><span data-i="heroH1b">готовиться.</span><span class="o" data-i="heroH1c">Пора пахать.</span></h1>
-    <p class="lead" data-i="heroLead">Система тренировок и питания под тебя, моя поддержка каждую неделю и команда людей, которые тоже взялись за работу.</p>
+    <p class="lead" data-i="heroLead">Дело никогда не было в плане. Тебе не хватало системы, ответственности и людей рядом. Здесь у тебя будет всё это.</p>
     <div class="hero-cta">
       <a class="btn apply" href="#" data-src="hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaApply">Подать заявку</span></a>
       <span class="price-chip"><b>99 €</b><span data-i="perMonth">в месяц</span></span>
     </div>
     <div class="facts">
-      <div><i></i><span data-i="f1">Система под тебя</span></div>
-      <div><i></i><span data-i="f2">Отчёт и корректировка каждую неделю</span></div>
-      <div><i></i><span data-i="f3">Групповые созвоны</span></div>
+      <div><i></i><span data-i="f1">Система, а не очередная программа</span></div>
+      <div><i></i><span data-i="f2">Ответственность каждую неделю</span></div>
+      <div><i></i><span data-i="f3">Комьюнити и созвоны</span></div>
       <div><i></i><span data-i="f4">Sculpt Diary + Sculpt Nutrition</span></div>
     </div>
   </div>
@@ -335,8 +358,39 @@ footer a:hover{color:var(--ink)}
 <section class="sec mani">
   <div class="wrap">
     <span class="eyebrow rv" data-i="maniEye">Что это</span>
-    <p id="mani" data-i="maniText" style="margin-top:26px">Это не чат с мотивашками и не PDF, который ты откроешь один раз. Это система, контроль и люди рядом. Ты делаешь работу. Я слежу, чтобы она давала результат.</p>
-    <div class="sign rv"><img src="../img/c-k3.webp" alt=""><span data-i="maniSign">Тиберий · 7 лет в тренировках, наставник</span></div>
+    <p id="mani" data-i="maniText" style="margin-top:26px">Это не очередная программа и не чат с мотивашками. Это система, ответственность и люди рядом. Ты делаешь работу. Группа не даёт слиться. Я слежу, чтобы работа давала результат.</p>
+    <div class="sign rv"><img src="img/coach-face.webp" alt=""><span data-i="maniSign">Тиберий · 7 лет в тренировках, наставник</span></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec why" id="why" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i="whyEye">Почему раньше не получалось</span>
+      <h2 class="rv" data-i="whyH">Дело было не в плане.</h2>
+      <p class="lead rv" data-i="whyLead">Ты искал идеальную программу. Новый план, новый понедельник, и через пару недель всё снова сходило на нет. Не потому что план был плохой. Ты был один: без системы, без ответственности, без людей рядом.</p>
+    </div>
+    <div class="pillars">
+      <div class="pil rv"><span class="k">01</span><h3 data-i="pl1t">Система</h3><p data-i="pl1p">Не план на бумаге, а цикл: план, работа, отчёт, корректировка. Каждую неделю. Он держит тебя, даже когда мотивация ушла.</p></div>
+      <div class="pil rv"><span class="k">02</span><h3 data-i="pl2t">Ответственность</h3><p data-i="pl2p">Каждую неделю ты отчитываешься мне и группе. Пропустить тренировку становится сложнее, чем сходить на неё.</p></div>
+      <div class="pil rv"><span class="k">03</span><h3 data-i="pl3t">Окружение</h3><p data-i="pl3p">Люди, которые пашут рядом с тобой. Созвоны, чат, общие цели. Когда работают все, работаешь и ты.</p></div>
+    </div>
+    <div class="vs rv">
+      <div class="alone"><h3 data-i="vsA">Один</h3><ul>
+        <li data-i="va1">Ищешь волшебный план</li>
+        <li data-i="va2">Сорвался, и никто не заметил</li>
+        <li data-i="va3">Мотивация закончилась, и всё встало</li>
+        <li data-i="va4">Сомневаешься, правильно ли делаешь</li>
+      </ul></div>
+      <div class="team"><h3 data-i="vsB">В группе</h3><ul>
+        <li data-i="vb1">Работаешь по системе, которая подстраивается под тебя</li>
+        <li data-i="vb2">Пропустил отчёт, и это сразу видно мне и группе</li>
+        <li data-i="vb3">Плохая неделя, но рядом люди, которые тянут вперёд</li>
+        <li data-i="vb4">Вопросы разбираем на созвоне, и ты знаешь, что делать</li>
+      </ul></div>
+    </div>
+    <p class="why-out rv" data-i="whyOut">В группе ты будешь работать больше, чем когда-либо работал один. В этом и разница.</p>
   </div>
 </section>
 
@@ -345,7 +399,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow rv" data-i="inEye">Что внутри</span>
-      <h2 class="rv" data-i="inH">Всё, чтобы ты наконец дошёл до результата.</h2>
+      <h2 class="rv" data-i="inH">Что держит тебя в работе.</h2>
     </div>
     <div class="grid">
       <div class="card big rv"><span class="n">01</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 12 3 7M12 12l9-5M12 12v10"/></svg></div><h3 data-i="c1t">Система под тебя</h3><p data-i="c1p">Тренировки и питание под твою цель, график, опыт и место, где ты тренируешься. Не шаблон из интернета, а план, который подходит именно тебе.</p></div>
@@ -422,7 +476,7 @@ footer a:hover{color:var(--ink)}
 <!-- ABOUT -->
 <section class="sec" style="padding-top:0">
   <div class="wrap about">
-    <div class="ph rv"><img src="../img/c-k3.webp" alt="Тиберий" loading="lazy"><span><span data-i="abName">Тиберий</span><small data-i="abRole">Наставник, автор Sculpt Diary и Sculpt Nutrition</small></span></div>
+    <div class="ph rv"><img src="img/coach.webp" alt="Тиберий" loading="lazy"><span><span data-i="abName">Тиберий</span><small data-i="abRole">Наставник, автор Sculpt Diary и Sculpt Nutrition</small></span></div>
     <div>
       <span class="eyebrow rv" data-i="abEye">Кто ведёт</span>
       <h2 class="rv" style="margin:18px 0 26px" data-i="abH">Я прошёл этот путь сам.</h2>
@@ -448,7 +502,7 @@ footer a:hover{color:var(--ink)}
       <div class="yes rv"><h3 data-i="ftY">Тебе сюда, если</h3><ul>
         <li data-i="y1">Надоело начинать с понедельника и бросать через две недели</li>
         <li data-i="y2">Готов тренироваться и отчитываться каждую неделю</li>
-        <li data-i="y3">Нужна система и люди рядом, а не очередная программа</li>
+        <li data-i="y3">Понял, что дело не в программе, а в системе и окружении</li>
         <li data-i="y4">Хочешь вести дело со мной, но 1:1 пока не по карману</li>
       </ul></div>
       <div class="no rv"><h3 data-i="ftN">Не твоё, если</h3><ul>
@@ -503,6 +557,7 @@ footer a:hover{color:var(--ink)}
       <h2 class="rv" data-i="fqH">Коротко о главном.</h2>
     </div>
     <div class="faq rv">
+      <details><summary data-i="q0">Я уже пробовал программы. Чем это отличается?</summary><p data-i="a0">Программа говорит, что делать. Но ты и так это примерно знал. Не хватало того, что заставляет делать: системы с отчётами и корректировками каждую неделю, ответственности передо мной и группой и людей рядом, которые тоже пашут. Вот это и есть группа.</p></details>
       <details><summary data-i="q1">Чем группа отличается от 1:1?</summary><p data-i="a1">В 1:1 я веду только тебя и на связи плотнее. В группе у тебя тоже своя система, еженедельные отчёты и корректировки, но созвоны общие и рядом люди с той же целью. Поэтому и цена ниже.</p></details>
       <details><summary data-i="q2">Подойдёт, если я новичок?</summary><p data-i="a2">Да. Система строится под твой уровень. Технику смотришь в приложении и разбираешь на созвонах.</p></details>
       <details><summary data-i="q3">Нужен зал?</summary><p data-i="a3">Система подстраивается под то, где ты тренируешься и какой инвентарь у тебя есть.</p></details>
@@ -516,7 +571,7 @@ footer a:hover{color:var(--ink)}
 <section class="final">
   <div class="wrap">
     <h2 class="rv"><span data-i="fnH1">Пора</span><br><span data-i="fnH2">пахать.</span></h2>
-    <p class="lead rv" data-i="fnLead">Ты уже знаешь, что делать. Не хватало системы и людей рядом. Теперь они есть.</p>
+    <p class="lead rv" data-i="fnLead">План у тебя уже был. Не хватало системы, ответственности и людей рядом. Теперь у тебя будет всё.</p>
     <a class="btn apply rv" href="#" data-src="final"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaTg">Подать заявку в Telegram</span></a>
   </div>
 </section>
@@ -567,12 +622,12 @@ function track(name,params){try{
 var UK={
  brandSub:'Група',navInside:'Що всередині',navApps:'Застосунки',navRes:'Результати',navPrice:'Ціна',hdrCta:'Заявка',
  heroEye:'Групове наставництво · Тиберій',heroH1a:'Досить',heroH1b:'готуватися.',heroH1c:'Час пахати.',
- heroLead:'Система тренувань і харчування під тебе, моя підтримка щотижня і команда людей, які теж узялися до роботи.',
+ heroLead:'Справа ніколи не була в плані. Тобі бракувало системи, відповідальності й людей поруч. Тут у тебе буде все це.',
  ctaApply:'Подати заявку',perMonth:'на місяць',
- f1:'Система під тебе',f2:'Звіт і корекція щотижня',f3:'Групові дзвінки',f4:'Sculpt Diary + Sculpt Nutrition',
- maniEye:'Що це',maniText:'Це не чат із мотивашками і не PDF, який ти відкриєш один раз. Це система, контроль і люди поруч. Ти робиш роботу. Я стежу, щоб вона давала результат.',
+ f1:'Система, а не чергова програма',f2:'Відповідальність щотижня',f3:'Ком’юніті і дзвінки',f4:'Sculpt Diary + Sculpt Nutrition',
+ maniEye:'Що це',maniText:'Це не чергова програма і не чат із мотивашками. Це система, відповідальність і люди поруч. Ти робиш роботу. Група не дає злитися. Я стежу, щоб робота давала результат.',
  maniSign:'Тиберій · 7 років у тренуваннях, наставник',
- inEye:'Що всередині',inH:'Усе, щоб ти нарешті дійшов до результату.',
+ inEye:'Що всередині',inH:'Що тримає тебе в роботі.',
  c1t:'Система під тебе',c1p:'Тренування і харчування під твою ціль, графік, досвід і місце, де ти тренуєшся. Не шаблон з інтернету, а план, який підходить саме тобі.',
  c2t:'Звіт щотижня',c2p:'Вага, заміри, фото і самопочуття. Одразу видно, що працює.',
  c3t:'Корекція від мене',c3p:'Дивлюся твій звіт і підправляю план: калорії, навантаження, вправи.',
@@ -598,7 +653,7 @@ var UK={
  abP2:'Я зробив свої застосунки, щоб мої люди не тримали план у голові. Тепер цю систему отримує вся група.',
  st1:'років у тренуваннях',st2:'наставництво, з якого виросла група',st3:'власні застосунки',
  ftEye:'Для кого',ftH:'Група для тих, хто готовий працювати.',ftY:'Тобі сюди, якщо',ftN:'Не твоє, якщо',
- y1:'Набридло починати з понеділка і кидати через два тижні',y2:'Готовий тренуватися і звітувати щотижня',y3:'Потрібна система і люди поруч, а не чергова програма',y4:'Хочеш працювати зі мною, але 1:1 поки не по кишені',
+ y1:'Набридло починати з понеділка і кидати через два тижні',y2:'Готовий тренуватися і звітувати щотижня',y3:'Зрозумів, що справа не в програмі, а в системі й оточенні',y4:'Хочеш працювати зі мною, але 1:1 поки не по кишені',
  n1:'Чекаєш чарівну пігулку і результат за тиждень',n2:'Не готовий надсилати звіти і робити роботу',n3:'Хочеш, щоб усе зробили за тебе',
  prEye:'Ціна',prH:'Одна ціна. Усе включено.',prTag:'Групове наставництво',
  p1:'Індивідуальна система тренувань і харчування',p2:'Щотижневі звіти і корекції від мене',p3:'Груповий дзвінок щотижня',p4:'Моя підтримка і відповіді на питання',p5:'Ком’юніті людей з тією ж ціллю',p6:'Відео техніки і матеріали',p7:'Доступ до Sculpt Diary і Sculpt Nutrition',
@@ -611,12 +666,21 @@ var UK={
  q3:'Потрібен зал?',a3:'Система підлаштовується під те, де ти тренуєшся і який інвентар у тебе є.',
  q4:'Що входить у 99 €?',a4:'Усе зі списку вище: система, звіти й корекції, дзвінки, підтримка, ком’юніті, матеріали і обидва застосунки.',
  q5:'Як потрапити в групу?',a5:'Натисни «Подати заявку» і напиши мені в Telegram. Я відповім особисто і розповім наступні кроки.',
- fnH1:'Час',fnH2:'пахати.',fnLead:'Ти вже знаєш, що робити. Бракувало системи і людей поруч. Тепер вони є.',
+ whyEye:'Чому раніше не виходило',whyH:'Справа була не в плані.',
+ whyLead:'Ти шукав ідеальну програму. Новий план, новий понеділок, і за пару тижнів усе знову сходило нанівець. Не тому що план був поганий. Ти був сам: без системи, без відповідальності, без людей поруч.',
+ pl1t:'Система',pl1p:'Не план на папері, а цикл: план, робота, звіт, корекція. Щотижня. Він тримає тебе, навіть коли мотивація пішла.',
+ pl2t:'Відповідальність',pl2p:'Щотижня ти звітуєш мені й групі. Пропустити тренування стає складніше, ніж сходити на нього.',
+ pl3t:'Оточення',pl3p:'Люди, які пашуть поруч із тобою. Дзвінки, чат, спільні цілі. Коли працюють усі, працюєш і ти.',
+ vsA:'Сам',va1:'Шукаєш чарівний план',va2:'Зірвався, і ніхто не помітив',va3:'Мотивація скінчилася, і все стало',va4:'Сумніваєшся, чи правильно робиш',
+ vsB:'У групі',vb1:'Працюєш за системою, яка підлаштовується під тебе',vb2:'Пропустив звіт, і це одразу видно мені й групі',vb3:'Поганий тиждень, але поруч люди, які тягнуть уперед',vb4:'Питання розбираємо на дзвінку, і ти знаєш, що робити',
+ whyOut:'У групі ти працюватимеш більше, ніж будь-коли працював сам. У цьому й різниця.',
+ q0:'Я вже пробував програми. Чим це відрізняється?',a0:'Програма каже, що робити. Але ти й так це приблизно знав. Бракувало того, що змушує робити: системи зі звітами й корекціями щотижня, відповідальності переді мною і групою та людей поруч, які теж пашуть. Оце і є група.',
+ fnH1:'Час',fnH2:'пахати.',fnLead:'План у тебе вже був. Бракувало системи, відповідальності й людей поруч. Тепер у тебе буде все.',
  ftBy:'by Тиберій',ftMain:'Наставництво 1:1',ftPriv:'Конфіденційність',ftTerms:'Умови',ctaSticky:'Подати заявку · 99 €/міс'
 };
 var MSG={ru:'Привет, Тиберий! Хочу в групповое наставничество 💪',uk:'Привіт, Тиберію! Хочу в групове наставництво 💪'};
-var MARQ={ru:['Система','Отчёты','Корректировки','Созвоны','Комьюнити','Sculpt Diary','Sculpt Nutrition','Работа'],
-          uk:['Система','Звіти','Корекції','Дзвінки','Ком’юніті','Sculpt Diary','Sculpt Nutrition','Робота']};
+var MARQ={ru:['Система','Ответственность','Комьюнити','Отчёты','Корректировки','Созвоны','Работа'],
+          uk:['Система','Відповідальність','Ком’юніті','Звіти','Корекції','Дзвінки','Робота']};
 var TX={ru:{before:'до',after:'после',more:'Открыть историю →'},uk:{before:'до',after:'після',more:'Відкрити історію →'}};
 
 /* ---------- приложения ---------- */
