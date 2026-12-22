@@ -107,8 +107,8 @@ h3{font-size:clamp(19px,1.8vw,23px);letter-spacing:-.02em;line-height:1.15}
 .mani p{font-size:clamp(28px,4.4vw,58px);font-weight:600;letter-spacing:-.04em;line-height:1.1;max-width:1050px}
 .mani p .w{color:rgba(245,245,247,.16);transition:color .5s}
 .mani p .w.on{color:var(--ink)}
-.mani .sign{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--mut);font-size:15px}
-.mani .sign img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.mani .sign,.life .sign{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--mut);font-size:15px}
+.mani .sign img,.life .sign img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%}
 
 
 /* promo */
@@ -140,13 +140,37 @@ html.promo .no-promo{display:none!important}
 .vs .alone li::before{content:"×";flex:0 0 18px;color:var(--mut2)}
 .vs .team li{font-weight:500}
 .vs .team li::before{content:"→";flex:0 0 18px;color:var(--blue)}
+.pillars.four{grid-template-columns:repeat(4,1fr)}
+.pillars.four .pil:nth-child(2){background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.pillars.four .pil:nth-child(4){background:linear-gradient(160deg,#16243a 0%,#0e1522 50%,var(--card) 100%);box-shadow:inset 0 0 0 1px rgba(106,163,255,.25)}
+.pillars.four .pil h3{font-size:clamp(24px,2.2vw,30px)}
+.life{margin-top:14px;border-radius:var(--r);padding:clamp(30px,4vw,48px);background:linear-gradient(160deg,#16243a 0%,#0e1522 55%,var(--card) 100%);box-shadow:inset 0 0 0 1px rgba(106,163,255,.25);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.life h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;margin-bottom:18px}
+.life p{color:#c9ccd4;font-size:clamp(16px,1.4vw,18.5px);line-height:1.5;max-width:760px}
+.life p+p{margin-top:12px;color:var(--ink);font-weight:500}
+.life .sign{margin:0;white-space:nowrap}
+@media (max-width:1100px){.pillars.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.life{grid-template-columns:1fr}.life .sign{white-space:normal}}
+@media (max-width:620px){.pillars.four{grid-template-columns:1fr}}
+/* живые карточки: подсветка при наведении и касании */
+.lt{position:relative;isolation:isolate;transition:translate .4s var(--ease),box-shadow .4s var(--ease),opacity .9s var(--ease),transform .9s var(--ease)}
+.lt::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s var(--ease);
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(59,130,246,.26),transparent 70%),linear-gradient(160deg,rgba(30,60,115,.38),rgba(15,22,38,.15) 55%,transparent)}
+.lt:hover,.lt.lit{translate:0 -5px;box-shadow:inset 0 0 0 1px rgba(106,163,255,.5),0 26px 70px -30px rgba(59,130,246,.6)}
+.lt:hover::before,.lt.lit::before{opacity:1}
+.day.lt:hover,.day.lt.lit{translate:none}
+.lt:hover .k,.lt.lit .k,.lt:hover .n,.lt.lit .n{color:rgba(106,163,255,.45);transition:color .4s}
+.lt .k,.lt .n{transition:color .4s}
+.lt:hover .ic,.lt.lit .ic{box-shadow:0 0 0 1px rgba(106,163,255,.5),0 0 30px -4px rgba(59,130,246,.7)}
+.vs .team.lt::before{background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(59,130,246,.14),transparent 70%)}
+@media (prefers-reduced-motion:reduce){.lt:hover,.lt.lit{translate:none}}
 .why-out{margin-top:40px;font-size:clamp(22px,2.8vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.2;max-width:860px}
 @media (max-width:860px){.pillars,.vs{grid-template-columns:1fr}.pil .k{font-size:48px;margin-bottom:16px}}
 
 /* inside grid */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{position:relative;background:var(--card);border-radius:var(--r);padding:28px 26px 30px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
-.card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line2)}
+.card:hover{box-shadow:inset 0 0 0 1px var(--line2)}
 .card .n{font-size:13px;font-weight:600;color:var(--mut2);letter-spacing:.06em}
 .card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);margin:22px 0 22px}
 .card .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -183,6 +207,7 @@ html.promo .no-promo{display:none!important}
 .feat button.on{background:var(--card2);box-shadow:inset 0 0 0 1px var(--line2)}
 .feat button.on b{opacity:1}
 .phone{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:640/1387;border-radius:46px;padding:10px;background:linear-gradient(160deg,#2a2a30,#0b0b0d 40%,#1c1c21);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 120px -30px rgba(59,130,246,.45),0 30px 60px -20px rgba(0,0,0,.8)}
+.phone.wide{aspect-ratio:720/1191;max-width:400px}
 .phone .scr{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#000}
 .phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .5s var(--ease),transform .6s var(--ease)}
 .phone .scr img.on{opacity:1;transform:none}
@@ -193,7 +218,7 @@ html.promo .no-promo{display:none!important}
 @media (max-width:980px){
   .showcase{grid-template-columns:1fr}
   .feat{display:none}
-  .phone{max-width:290px}
+  .phone{max-width:290px}.phone.wide{max-width:330px}
   .dots{display:flex}
   .mcap{display:block!important;text-align:center;margin:18px auto 0;max-width:420px}
 }
@@ -204,7 +229,7 @@ html.promo .no-promo{display:none!important}
 /* results */
 .res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .rcard{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);text-align:left;transition:transform .35s var(--ease),box-shadow .35s;display:flex;flex-direction:column}
-.rcard:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line2)}
+.rcard:hover{box-shadow:inset 0 0 0 1px var(--line2)}
 .rcard .pr{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000}
 .rcard .pr div{position:relative;aspect-ratio:3/4;overflow:hidden}
 .rcard .pr img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
@@ -406,6 +431,31 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+<!-- METHOD -->
+<section class="sec" id="method" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i="moEye">Не только тренировки</span>
+      <h2 class="rv" data-i="moH">Меняем не только тело.</h2>
+      <p class="lead rv" data-i="moLead">Тренировки, питание, сон и привычки. Всё вместе, потому что по отдельности это не работает. Можно иметь идеальный план и сливаться каждую неделю. Поэтому здесь мы перестраиваем и голову: режим, дисциплину, умение держать слово.</p>
+    </div>
+    <div class="pillars four">
+      <div class="pil rv"><span class="k">01</span><h3 data-i="mo1t">Тренировки</h3><p data-i="mo1p">План под тебя, разбор техники и корректировка каждую неделю.</p></div>
+      <div class="pil rv"><span class="k">02</span><h3 data-i="mo2t">Питание</h3><p data-i="mo2p">Твоя норма и рацион, который реально держать: дома, на работе, в поездке.</p></div>
+      <div class="pil rv"><span class="k">03</span><h3 data-i="mo3t">Сон и восстановление</h3><p data-i="mo3p">Отбой в одно время, нормальный сон и шаги. Без этого прогресс встаёт.</p></div>
+      <div class="pil rv"><span class="k">04</span><h3 data-i="mo4t">Голова</h3><p data-i="mo4p">Привычки, режим, умение держать слово. И то, на чём ты стоишь внутри. Для меня это вера, и в клубе я говорю об этом открыто.</p></div>
+    </div>
+    <div class="life rv">
+      <div>
+        <h3 data-i="lfH">Не только форма. Стиль жизни.</h3>
+        <p data-i="lfP1">Мы не просто меняем тело. Мы делаем из этого стиль жизни и меняем привычки, которые влияют не только на форму, но и на всю жизнь: режим, сон, дисциплину, отношение к себе.</p>
+        <p data-i="lfP2">И я прохожу всё это вместе с тобой. Я в том же чате, в той же движухе. Мы вместе в этой атмосфере.</p>
+      </div>
+      <div class="sign"><img src="img/coach-face.webp" alt=""><span data-i="lfSign">Тиберий · в чате вместе с тобой</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- INSIDE -->
 <section class="sec" id="inside" style="padding-top:0">
   <div class="wrap">
@@ -418,7 +468,7 @@ footer a:hover{color:var(--ink)}
       <div class="card rv"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 15l3-3 2 2 4-5"/></svg></div><h3 data-i="c2t">Отчёт каждую неделю</h3><p data-i="c2p">Вес, замеры, фото и самочувствие. Сразу видно, что работает.</p></div>
       <div class="card rv"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg></div><h3 data-i="c3t">Корректировка от меня</h3><p data-i="c3p">Смотрю твой отчёт и подправляю план: калории, нагрузку, упражнения.</p></div>
       <div class="card rv"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></div><h3 data-i="c4t">Групповые созвоны</h3><p data-i="c4p">Каждую неделю вживую со мной: вопросы, техника, срывы, прогресс.</p></div>
-      <div class="card rv"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3 data-i="c5t">Моя поддержка</h3><p data-i="c5p">Пишешь вопрос и получаешь ответ от меня, а не от бота.</p></div>
+      <div class="card rv"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3 data-i="c5t">Чат клуба</h3><p data-i="c5p">Все вопросы в общем чате. Я отвечаю там, и ответы полезны всем. Здесь же отмечаешь день и поддерживаешь других.</p></div>
       <div class="card rv"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M3 19c.8-3.3 3.2-5 6-5s5.2 1.7 6 5M15 14.6c2.6-.4 4.6.9 5.5 3.9"/></svg></div><h3 data-i="c6t">Комьюнити</h3><p data-i="c6p">Люди с той же целью. Сложно сливаться, когда рядом все пашут.</p></div>
       <div class="card rv"><span class="n">07</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div><h3 data-i="c7t">Техника и знания</h3><p data-i="c7p">Видео техники упражнений в приложении и материалы по питанию, восстановлению и режиму.</p></div>
       <div class="card rv"><span class="n">08</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div><h3 data-i="c8t">Два приложения</h3><p data-i="c8p">Sculpt Diary для тренировок и Sculpt Nutrition для питания. Всё в телефоне.</p></div>
@@ -451,7 +501,7 @@ footer a:hover{color:var(--ink)}
     <div class="sec-head" style="margin-inline:auto;text-align:center;justify-items:center">
       <span class="eyebrow rv" data-i="apEye">Приложения</span>
       <h2 class="rv" data-i="apH">Весь план в телефоне. На уровне, которого ты не ждёшь.</h2>
-      <p class="lead rv" data-i="apLead">Ты не теряешься между тетрадкой, таблицами и чатом. Тренировки, питание, прогресс и связь со мной в двух приложениях.</p>
+      <p class="lead rv" data-i="apLead">Ты не теряешься между тетрадкой, таблицами и чатом. Тренировки, прогресс и полноценная система питания с гибким режимом и базой из более чем 300 рецептов на каждый приём пищи.</p>
     </div>
     <div style="text-align:center" class="rv">
       <div class="tabs" role="tablist">
@@ -493,6 +543,7 @@ footer a:hover{color:var(--ink)}
       <span class="eyebrow rv" data-i="abEye">Кто ведёт</span>
       <h2 class="rv" style="margin:18px 0 26px" data-i="abH">Я прошёл этот путь сам.</h2>
       <p class="lead rv" data-i="abP1">Был и худым, и «залитым». Знаю, как выйти из каждой крайности, без лишних лет проб и ошибок.</p>
+      <p class="lead rv" data-i="abP2">Для меня основа всего это отношения с Богом. Порядок в теле начался с порядка внутри. Я не навязываю веру, но и не прячу её. Это то, на чём я стою.</p>
       <div class="stats rv">
         <div><b>~8</b><span data-i="st1">лет в тренировках</span></div>
       </div>
@@ -512,6 +563,7 @@ footer a:hover{color:var(--ink)}
         <li data-i="y1">Надоело начинать с понедельника и бросать через две недели</li>
         <li data-i="y2">Готов тренироваться и отчитываться каждую неделю</li>
         <li data-i="y3">Понял, что дело не в программе, а в системе и окружении</li>
+        <li data-i="y5">Хочешь поменять не только тело, но и режим, и привычки</li>
         <li data-i="y4">Хочешь вести дело со мной, но 1:1 пока не по карману</li>
       </ul></div>
       <div class="no rv"><h3 data-i="ftN">Не твоё, если</h3><ul>
@@ -539,10 +591,11 @@ footer a:hover{color:var(--ink)}
           <li data-i="p1">Индивидуальная система тренировок и питания</li>
           <li data-i="p2">Еженедельные отчёты и корректировки от меня</li>
           <li data-i="p3">Групповой созвон каждую неделю</li>
-          <li data-i="p4">Моя поддержка и ответы на вопросы</li>
-          <li data-i="p5">Комьюнити людей с той же целью</li>
+          <li data-i="p4">Ответы на вопросы в чате клуба</li>
+          <li data-i="p5">Работа над привычками и режимом</li>
+          <li data-i="p5b">Комьюнити людей с той же целью</li>
           <li data-i="p6">Видео техники и материалы</li>
-          <li data-i="p7">Доступ к Sculpt Diary и Sculpt Nutrition</li>
+          <li data-i="p7">Sculpt Diary и Sculpt Nutrition: больше 300 рецептов</li>
         </ul>
         <a class="btn apply" href="#" data-src="price"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaTg">Подать заявку в Telegram</span></a>
         <p class="after" data-i="prAfter">Отвечаю лично. Расскажу, как зайти в группу.</p>
@@ -571,7 +624,9 @@ footer a:hover{color:var(--ink)}
       <details><summary data-i="q1">Чем группа отличается от 1:1?</summary><p data-i="a1">В 1:1 я веду только тебя и на связи плотнее. В группе у тебя тоже своя система, еженедельные отчёты и корректировки, но созвоны общие и рядом люди с той же целью. Поэтому и цена ниже.</p></details>
       <details><summary data-i="q2">Подойдёт, если я новичок?</summary><p data-i="a2">Да. Система строится под твой уровень. Технику смотришь в приложении и разбираешь на созвонах.</p></details>
       <details><summary data-i="q3">Нужен зал?</summary><p data-i="a3">Система подстраивается под то, где ты тренируешься и какой инвентарь у тебя есть.</p></details>
-      <details><summary data-i="q4">Что входит в стоимость?</summary><p data-i="a4">Всё из списка выше: система, отчёты и корректировки, созвоны, поддержка, комьюнити, материалы и оба приложения.</p></details>
+      <details><summary data-i="q6">Можно писать тебе в личку?</summary><p data-i="a6">Нет, все вопросы в общем чате клуба. Там я отвечаю, и ответ видят все, кому он тоже нужен. Раз в неделю я разбираю отчёты и технику, а на созвонах разбираем всё остальное.</p></details>
+      <details><summary data-i="q7">Это христианский клуб?</summary><p data-i="a7">Я христианин, и это часть того, кто я. Иногда я делюсь этим в чате и на созвонах. Но в клуб приходят за телом и привычками, и верить для этого не обязательно.</p></details>
+      <details><summary data-i="q4">Что входит в стоимость?</summary><p data-i="a4">Всё из списка выше: система, отчёты и корректировки, созвоны, чат клуба, работа над привычками, комьюнити, материалы и оба приложения.</p></details>
       <details><summary data-i="q5">Как попасть в группу?</summary><p data-i="a5">Нажми «Подать заявку» и напиши мне в Telegram. Я отвечу лично и расскажу следующие шаги.</p></details>
     </div>
   </div>
@@ -594,7 +649,7 @@ footer a:hover{color:var(--ink)}
       <a href="../" data-i="ftMain">Наставничество 1:1</a>
       <a href="../privacy.html" data-i="ftPriv">Конфиденциальность</a>
       <a href="../terms.html" data-i="ftTerms">Условия</a>
-      <a href="https://t.me/t1beriy" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://t.me/tiberiyy" target="_blank" rel="noopener">Telegram</a>
     </nav>
   </div>
 </footer>
@@ -618,7 +673,7 @@ footer a:hover{color:var(--ink)}
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-var TG='t1beriy';
+var TG='tiberiyy';
 var LANG='ru';
 try{LANG=localStorage.getItem('sc_lang')||(/^uk/.test(navigator.language)?'uk':'ru')}catch(e){}
 
@@ -642,7 +697,7 @@ var UK={
  c2t:'Звіт щотижня',c2p:'Вага, заміри, фото і самопочуття. Одразу видно, що працює.',
  c3t:'Корекція від мене',c3p:'Дивлюся твій звіт і підправляю план: калорії, навантаження, вправи.',
  c4t:'Групові дзвінки',c4p:'Щотижня наживо зі мною: питання, техніка, зриви, прогрес.',
- c5t:'Моя підтримка',c5p:'Пишеш питання і отримуєш відповідь від мене, а не від бота.',
+ c5t:'Чат клубу',c5p:'Усі питання в загальному чаті. Я відповідаю там, і відповіді корисні всім. Тут же відмічаєш день і підтримуєш інших.',
  c6t:'Ком’юніті',c6p:'Люди з тією ж ціллю. Важко злитися, коли поруч усі пашуть.',
  c7t:'Техніка і знання',c7p:'Відео техніки вправ у застосунку і матеріали про харчування, відновлення і режим.',
  c8t:'Два застосунки',c8p:'Sculpt Diary для тренувань і Sculpt Nutrition для харчування. Усе в телефоні.',
@@ -654,18 +709,31 @@ var UK={
  w5d:'Далі',w5t:'Корекція',w5p:'Я дивлюся звіт і підправляю план на наступний тиждень.',
  wkLoop:'І так щотижня, поки не дійдеш до цілі.',
  apEye:'Застосунки',apH:'Увесь план у телефоні. На рівні, якого ти не чекаєш.',
- apLead:'Ти не губишся між зошитом, таблицями і чатом. Тренування, харчування, прогрес і зв’язок зі мною у двох застосунках.',
+ apLead:'Ти не губишся між зошитом, таблицями і чатом. Тренування, прогрес і повноцінна система харчування з гнучким режимом і базою з понад 300 рецептів на кожен прийом їжі.',
  apNote:'Доступ до обох застосунків входить у групове наставництво.',
  rsEye:'Результати',rsH:'Люди, які вже взялися до роботи.',rsLead:'Натисни на картку, щоб відкрити фото та історію повністю.',
  rsNote:'Це результати моїх підопічних з наставництва. У групі та сама система, ті самі звіти й корекції.',
  abName:'Тиберій',abRole:'Наставник, автор Sculpt Diary і Sculpt Nutrition',abEye:'Хто веде',abH:'Я пройшов цей шлях сам.',
  abP1:'Був і худим, і «залитим». Знаю, як вийти з кожної крайності, без зайвих років спроб і помилок.',
+ abP2:'Для мене основа всього це стосунки з Богом. Порядок у тілі почався з порядку всередині. Я не нав’язую віру, але й не ховаю її. Це те, на чому я стою.',
  st1:'років у тренуваннях',
+ moEye:'Не тільки тренування',moH:'Змінюємо не тільки тіло.',
+ moLead:'Тренування, харчування, сон і звички. Усе разом, бо окремо це не працює. Можна мати ідеальний план і зливатися щотижня. Тому тут ми перебудовуємо й голову: режим, дисципліну, вміння тримати слово.',
+ mo1t:'Тренування',mo1p:'План під тебе, розбір техніки і корекція щотижня.',
+ mo2t:'Харчування',mo2p:'Твоя норма і раціон, який реально тримати: вдома, на роботі, в поїздці.',
+ mo3t:'Сон і відновлення',mo3p:'Відбій в один час, нормальний сон і кроки. Без цього прогрес стоїть.',
+ mo4t:'Голова',mo4p:'Звички, режим, уміння тримати слово. І те, на чому ти стоїш усередині. Для мене це віра, і в клубі я говорю про це відкрито.',
+ lfH:'Не тільки форма. Стиль життя.',
+ lfP1:'Ми не просто змінюємо тіло. Ми робимо з цього стиль життя і змінюємо звички, які впливають не тільки на форму, а й на все життя: режим, сон, дисципліну, ставлення до себе.',
+ lfP2:'І я проходжу все це разом із тобою. Я в тому ж чаті, у тій же движусі. Ми разом у цій атмосфері.',
+ lfSign:'Тиберій · у чаті разом із тобою',
+ q6:'Можна писати тобі в особисті?',a6:'Ні, усі питання в загальному чаті клубу. Там я відповідаю, і відповідь бачать усі, кому вона теж потрібна. Раз на тиждень я розбираю звіти й техніку, а на дзвінках розбираємо все інше.',
+ q7:'Це християнський клуб?',a7:'Я християнин, і це частина того, хто я. Іноді я ділюся цим у чаті й на дзвінках. Але в клуб приходять за тілом і звичками, і вірити для цього не обов’язково.',
  ftEye:'Для кого',ftH:'Група для тих, хто готовий працювати.',ftY:'Тобі сюди, якщо',ftN:'Не твоє, якщо',
- y1:'Набридло починати з понеділка і кидати через два тижні',y2:'Готовий тренуватися і звітувати щотижня',y3:'Зрозумів, що справа не в програмі, а в системі й оточенні',y4:'Хочеш працювати зі мною, але 1:1 поки не по кишені',
+ y1:'Набридло починати з понеділка і кидати через два тижні',y2:'Готовий тренуватися і звітувати щотижня',y3:'Зрозумів, що справа не в програмі, а в системі й оточенні',y5:'Хочеш змінити не тільки тіло, а й режим і звички',y4:'Хочеш працювати зі мною, але 1:1 поки не по кишені',
  n1:'Чекаєш чарівну пігулку і результат за тиждень',n2:'Не готовий надсилати звіти і робити роботу',n3:'Хочеш, щоб усе зробили за тебе',
  prEye:'Ціна',prH:'Одна ціна. Усе включено.',prTag:'Групове наставництво',
- p1:'Індивідуальна система тренувань і харчування',p2:'Щотижневі звіти і корекції від мене',p3:'Груповий дзвінок щотижня',p4:'Моя підтримка і відповіді на питання',p5:'Ком’юніті людей з тією ж ціллю',p6:'Відео техніки і матеріали',p7:'Доступ до Sculpt Diary і Sculpt Nutrition',
+ p1:'Індивідуальна система тренувань і харчування',p2:'Щотижневі звіти і корекції від мене',p3:'Груповий дзвінок щотижня',p4:'Відповіді на питання в чаті клубу',p5:'Робота над звичками і режимом',p5b:'Ком’юніті людей з тією ж ціллю',p6:'Відео техніки і матеріали',p7:'Sculpt Diary і Sculpt Nutrition: понад 300 рецептів',
  ctaTg:'Подати заявку в Telegram',prAfter:'Відповідаю особисто. Розповім, як зайти в групу.',
  hwH:'Як потрапити в групу',hw1:'Натискаєш «Подати заявку» і пишеш мені в Telegram',hw2:'Я відповідаю і ставлю кілька питань про твою ціль',hw3:'Отримуєш доступ до групи і застосунків, і ми починаємо',
  ooH:'Потрібен повний 1:1?',ooP:'Якщо хочеш, щоб я вів тільки тебе особисто, є персональне наставництво.',ooL:'Дізнатися про 1:1 →',
@@ -673,7 +741,7 @@ var UK={
  q1:'Чим група відрізняється від 1:1?',a1:'В 1:1 я веду тільки тебе і на зв’язку щільніше. У групі в тебе теж своя система, щотижневі звіти й корекції, але дзвінки спільні і поруч люди з тією ж ціллю. Тому й ціна нижча.',
  q2:'Підійде, якщо я новачок?',a2:'Так. Система будується під твій рівень. Техніку дивишся в застосунку і розбираєш на дзвінках.',
  q3:'Потрібен зал?',a3:'Система підлаштовується під те, де ти тренуєшся і який інвентар у тебе є.',
- q4:'Що входить у вартість?',a4:'Усе зі списку вище: система, звіти й корекції, дзвінки, підтримка, ком’юніті, матеріали і обидва застосунки.',
+ q4:'Що входить у вартість?',a4:'Усе зі списку вище: система, звіти й корекції, дзвінки, чат клубу, робота над звичками, ком’юніті, матеріали і обидва застосунки.',
  q5:'Як потрапити в групу?',a5:'Натисни «Подати заявку» і напиши мені в Telegram. Я відповім особисто і розповім наступні кроки.',
  whyEye:'Чому раніше не виходило',whyH:'Справа була не в плані.',
  whyLead:'Ти шукав ідеальну програму. Новий план, новий понеділок, і за пару тижнів усе знову сходило нанівець. Не тому що план був поганий. Ти був сам: без системи, без відповідальності, без людей поруч.',
@@ -696,22 +764,25 @@ var TX={ru:{before:'до',after:'после',more:'Открыть историю
 /* ---------- приложения ---------- */
 var APPS={
  diary:[
-  {img:{ru:'../img/app/diary-home.webp'},ru:['План уже ждёт','Открываешь приложение: сегодняшняя тренировка сверху. Одно касание, и начали.'],uk:['План уже чекає','Відкриваєш застосунок: сьогоднішнє тренування зверху. Один дотик, і почали.']},
-  {img:{ru:'../img/app/diary-exercise.webp'},ru:['Видео техники','Каждое упражнение с анимацией и мышцами. Смотришь, как двигаться, прямо в зале.'],uk:['Відео техніки','Кожна вправа з анімацією і м’язами. Дивишся, як рухатися, просто в залі.']},
+  {img:{ru:'img/app-plan-ru.webp',uk:'img/app-plan-uk.webp'},ru:['План уже ждёт','Открываешь приложение: сегодняшняя тренировка сверху. Одно касание, и начали.'],uk:['План уже чекає','Відкриваєш застосунок: сьогоднішнє тренування зверху. Один дотик, і почали.']},
+  {img:{ru:'img/app-movement-ru.webp',uk:'img/app-movement-uk.webp'},ru:['Техника упражнений','Каждое упражнение с анимацией и мышцами. Смотришь, как двигаться, прямо в зале.'],uk:['Техніка вправ','Кожна вправа з анімацією і м’язами. Дивишся, як рухатися, просто в залі.']},
   {img:{ru:'img/app-sets-ru.webp',uk:'img/app-sets-uk.webp'},ru:['Отметь подход','Цифры с прошлого раза уже вписаны. Отметил подход, и пошёл таймер отдыха.'],uk:['Відміть підхід','Цифри з минулого разу вже вписані. Відмітив підхід, і пішов таймер відпочинку.']},
   {img:{ru:'img/app-records-ru.webp',uk:'img/app-records-uk.webp'},ru:['Личные рекорды','Каждый рекорд на виду. Видно, как ты становишься сильнее.'],uk:['Особисті рекорди','Кожен рекорд на виду. Видно, як ти стаєш сильнішим.']},
-  {img:{ru:'img/app-muscles-ru.webp',uk:'img/app-muscles-uk.webp'},ru:['Карта тела','Тридцать дней подходов на теле. Что осталось серым, то следующее.'],uk:['Карта тіла','Тридцять днів підходів на тілі. Що лишилося сірим, те наступне.']}
+  {img:{ru:'img/app-muscles-ru.webp',uk:'img/app-muscles-uk.webp'},ru:['Карта тела','Тридцать дней подходов на теле. Что осталось серым, то следующее.'],uk:['Карта тіла','Тридцять днів підходів на тілі. Що лишилося сірим, те наступне.']},
+  {img:{ru:'img/app-habits-ru.webp',uk:'img/app-habits-uk.webp'},ru:['Привычки','Шаги, сон, белок и всё, над чем работаешь. Отмечаешь каждый день и видишь серию.'],uk:['Звички','Кроки, сон, білок і все, над чим працюєш. Відмічаєш щодня і бачиш серію.']},
+  {img:{ru:'img/app-checkins-ru.webp',uk:'img/app-checkins-uk.webp'},ru:['Отчёт за неделю','Заполняешь чек-ин прямо в приложении, и я вижу твою неделю целиком.'],uk:['Звіт за тиждень','Заповнюєш чек-ін просто в застосунку, і я бачу твій тиждень повністю.']}
  ],
  nutri:[
-  {img:{ru:'../img/app/nutrition-day.webp'},ru:['Твоя норма на день','Калории, белки, жиры и углеводы под тебя. Видно, сколько уже съел.'],uk:['Твоя норма на день','Калорії, білки, жири і вуглеводи під тебе. Видно, скільки вже з’їв.']},
-  {img:{ru:'../img/app/nutrition-meal.webp'},ru:['Готовые приёмы пищи','Рецепты с граммовками уже под твою норму. Не нравится блюдо, меняешь в одно касание.'],uk:['Готові прийоми їжі','Рецепти з грамовками вже під твою норму. Не подобається страва, міняєш одним дотиком.']},
-  {img:{ru:'../img/app/nutrition-week.webp'},ru:['Меню на неделю','План еды на несколько дней вперёд, список покупок и заготовки.'],uk:['Меню на тиждень','План їжі на кілька днів уперед, список покупок і заготовки.']}
+  {img:{ru:'img/nutri-home-ru.webp'},ru:['Полноценная система питания','Твоя норма калорий и БЖУ на каждый день. Вес и замеры здесь же, прогресс видно сразу.'],uk:['Повноцінна система харчування','Твоя норма калорій і БЖВ на кожен день. Вага і заміри тут же, прогрес видно одразу.']},
+  {img:{ru:'img/nutri-ration-ru.webp'},ru:['Гибкий рацион','Весь день расписан по приёмам пищи под твою норму. Гибкий режим подстраивает его под твой день, а не наоборот.'],uk:['Гнучкий раціон','Увесь день розписаний за прийомами їжі під твою норму. Гнучкий режим підлаштовує його під твій день, а не навпаки.']},
+  {img:{ru:'img/nutri-meal-ru.webp'},ru:['Больше 300 рецептов','Полноценная база на каждый приём пищи, граммовки уже подобраны под тебя. Реально вкусные блюда. Не хочешь это, берёшь другое в одно касание.'],uk:['Понад 300 рецептів','Повноцінна база на кожен прийом їжі, грамовки вже підібрані під тебе. Реально смачні страви. Не хочеш цю, береш іншу одним дотиком.']}
  ]
 };
 var app='diary',idx=0,timer=null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function drawApp(){
   var L=APPS[app],scr=$('scr');
+  document.querySelector('.phone').classList.toggle('wide',app==='nutri');
   scr.innerHTML=L.map(function(s,i){return '<img src="'+(s.img[LANG]||s.img.ru)+'" alt="'+esc(s[LANG][0])+'"'+(i===idx?' class="on"':'')+(i?' loading="lazy"':'')+'>'}).join('');
   var half=Math.ceil(L.length/2),btn=function(s,i){return '<button type="button" data-k="'+i+'"'+(i===idx?' class="on"':'')+'><b>'+esc(s[LANG][0])+'</b><span>'+esc(s[LANG][1])+'</span></button>'};
   $('featL').innerHTML=L.slice(0,half).map(function(s,i){return btn(s,i)}).join('');
@@ -816,11 +887,20 @@ var top=$('top'),mcta=$('mcta'),fin=document.querySelector('.final'),pc=document
 function onScroll(){top.classList.toggle('sc',scrollY>20);paintMani();
   var hide=[fin,pc].some(function(el){var r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
   mcta.classList.toggle('show',scrollY>innerHeight*.7&&!hide);
-  ['inside','apps','results','price'].forEach(function(id){if(seen[id])return;var r=$(id).getBoundingClientRect();if(r.top<innerHeight*.5){seen[id]=1;track('group_view_'+id)}});
+  ['method','inside','apps','results','price'].forEach(function(id){if(seen[id])return;var r=$(id).getBoundingClientRect();if(r.top<innerHeight*.5){seen[id]=1;track('group_view_'+id)}});
 }
 addEventListener('scroll',onScroll,{passive:true});
 
-applyLang();restart();onScroll();
+/* ---------- живые карточки ---------- */
+var LT='.pil,.day,.card,.fit>div,.vs>div,.rcard,.stats>div,.pside>div,.life';
+function bindLt(){[].forEach.call(document.querySelectorAll(LT),function(el){if(el.dataset.lt)return;el.dataset.lt=1;el.classList.add('lt');
+  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  el.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
+    [].forEach.call(document.querySelectorAll('.lt.lit'),function(x){if(x!==el)x.classList.remove('lit')});el.classList.add('lit')});
+})}
+var _dc=drawCases;drawCases=function(){_dc();bindLt()};
+
+applyLang();restart();onScroll();bindLt();
 })();
 </script>
 </body>
