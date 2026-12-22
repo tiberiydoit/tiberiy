@@ -186,7 +186,7 @@ input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px;borde
 <button type="submit" class="btn b1" id="go">Готово</button>
 <div class="msg" id="msg" role="status"></div>
 <div class="out" id="out">
-<a class="btn b1" id="tg" href="https://t.me/t1beriy" target="_blank" rel="noopener">Отправить ответы в Telegram</a>
+<a class="btn b1" id="tg" href="https://t.me/tiberiyy" target="_blank" rel="noopener">Отправить ответы в Telegram</a>
 <p class="how">Откроется чат с Тиберием, ответы уже будут вставлены. Просто нажми «Отправить», затем пришли фото.</p>
 <button type="button" class="btn b2" id="cp">Скопировать ответы</button>
 <p class="how">Если чат открылся пустым, нажми «Скопировать», открой чат и вставь. Или выдели текст ниже вручную:</p>
@@ -228,7 +228,7 @@ f.addEventListener('submit',e=>{
   const txt='АНКЕТА НАСТАВНИЧЕСТВА\n\n'+fields().filter(n=>val(n)).map(n=>`▪️ ${n}: ${val(n)}`).join('\n');
   document.getElementById('res').value=txt;
   try{window.gtag&&gtag('event','anketa_done')}catch(_){}
-  document.getElementById('tg').href='https://t.me/t1beriy?text='+encodeURIComponent(txt);
+  document.getElementById('tg').href='https://t.me/tiberiyy?text='+encodeURIComponent(txt);
   const out=document.getElementById('out');out.style.display='block';
   msg.className='msg';msg.textContent='Анкета готова ✓ Отправь её кнопкой ниже.';
   out.scrollIntoView({behavior:'smooth',block:'start'});
