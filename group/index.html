@@ -288,6 +288,37 @@ html:not(.prestart) .if-pre{display:none!important}
 .about .ph.cut{background:radial-gradient(70% 55% at 50% 42%,rgba(59,130,246,.38),transparent 70%),linear-gradient(180deg,#101828 0%,#0b0d12 100%)}
 .about .ph.cut img{object-fit:contain;object-position:50% 100%;padding-top:8%}
 @media (max-width:860px){.about{grid-template-columns:1fr}.about .ph{max-width:460px}}
+.sys-btn{cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 0 0 1px rgba(106,163,255,.35)}
+.sys-btn:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.sys-btn .more{margin-top:24px;display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--blue2)}
+.sys-btn .more i{position:relative;width:30px;height:30px;border-radius:50%;background:rgba(59,130,246,.16);box-shadow:inset 0 0 0 1px rgba(106,163,255,.55);flex:none;animation:sysPulse 2.2s infinite}
+.sys-btn .more i::before,.sys-btn .more i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--blue2);transition:transform .35s var(--ease)}
+.sys-btn .more i::after{transform:rotate(90deg)}
+.sys-btn[aria-expanded="true"] .more i{animation:none}
+.sys-btn[aria-expanded="true"] .more i::after{transform:rotate(0)}
+.sys-btn[aria-expanded="true"]{box-shadow:inset 0 0 0 1px rgba(106,163,255,.6),0 26px 70px -30px rgba(59,130,246,.6)}
+@keyframes sysPulse{0%{box-shadow:inset 0 0 0 1px rgba(106,163,255,.55),0 0 0 0 rgba(59,130,246,.55)}70%{box-shadow:inset 0 0 0 1px rgba(106,163,255,.55),0 0 0 12px rgba(59,130,246,0)}100%{box-shadow:inset 0 0 0 1px rgba(106,163,255,.55),0 0 0 0 rgba(59,130,246,0)}}
+.sys-panel{grid-column:1/-1;order:9;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.sys-panel.open{grid-template-rows:1fr}
+.sys-in{overflow:hidden;min-height:0}
+.sys-box{border-radius:var(--r);padding:clamp(26px,3.4vw,44px);background:linear-gradient(180deg,#111a2a 0%,var(--card) 60%);box-shadow:inset 0 0 0 1px rgba(106,163,255,.25);opacity:0;transform:translateY(-10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.sys-panel.open .sys-box{opacity:1;transform:none}
+.sys-top h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em}
+.sys-top p{color:var(--mut);margin-top:10px;font-size:clamp(16px,1.4vw,18px);max-width:720px}
+.sg{display:block;margin:34px 0 14px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2)}
+.sgrid{display:grid;gap:10px}.sgrid.four{grid-template-columns:repeat(4,1fr)}.sgrid.two{grid-template-columns:1fr 1fr}
+.si{border-radius:16px;padding:22px 20px 24px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.si h3{font-size:19px;letter-spacing:-.02em}
+.si p{color:var(--mut);font-size:15px;margin-top:8px;line-height:1.45}
+.sys-box .life{margin-top:34px}
+@media (max-width:1100px){.sgrid.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.pillars .sys-btn{order:0}.pillars .sys-panel{order:1}.pillars .pil:not(.sys-btn){order:2}}
+@media (max-width:560px){.sgrid.four,.sgrid.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.sys-btn .more i{animation:none}.sys-panel,.sys-box{transition:none}}
+.about{grid-template-columns:1.05fr .95fr}
+.about .ph.cut img{object-fit:cover;object-position:50% 0;padding-top:0;aspect-ratio:637/920;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+@media (max-width:860px){.about{grid-template-columns:1fr}.about .ph{max-width:520px}}
+
 
 /* fit */
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -366,7 +397,7 @@ footer a:hover{color:var(--ink)}
       <small data-i="brandSub">Группа</small>
     </a>
     <nav class="nav">
-      <a href="#method" data-i="navInside">Как работаем</a>
+      <a href="#why" data-i="navInside">Как работаем</a>
       <a href="#apps" data-i="navApps">Приложения</a>
       <a href="#results" data-i="navRes">Результаты</a>
       <a href="#price" data-i="navPrice">Цена</a>
@@ -423,9 +454,28 @@ footer a:hover{color:var(--ink)}
       <p class="lead rv" data-i="whyLead">Ты искал идеальную программу. Новый план, новый понедельник, и через пару недель всё снова сходило на нет. Не потому что план был плохой. Ты был один: без системы, без ответственности, без людей рядом.</p>
     </div>
     <div class="pillars">
-      <div class="pil rv"><span class="k">01</span><h3 data-i="pl1t">Система</h3><p data-i="pl1p">Не план на бумаге, а цикл: план, работа, отчёт, корректировка. Каждую неделю. Он держит тебя, даже когда мотивация ушла.</p></div>
+      <div class="pil sys-btn rv" id="sysBtn" role="button" tabindex="0" aria-expanded="false" aria-controls="sysPanel"><span class="k">01</span><h3 data-i="pl1t">Система</h3><p data-i="pl1p">Не план на бумаге, а цикл: план, работа, отчёт, корректировка. Каждую неделю. Он держит тебя, даже когда мотивация ушла.</p><span class="more"><span data-i="sysMore">Нажми: что входит в систему</span><i aria-hidden="true"></i></span></div>
       <div class="pil rv"><span class="k">02</span><h3 data-i="pl2t">Ответственность</h3><p data-i="pl2p">Каждую неделю ты отчитываешься мне и группе. Пропустить тренировку становится сложнее, чем сходить на неё.</p></div>
       <div class="pil rv"><span class="k">03</span><h3 data-i="pl3t">Окружение</h3><p data-i="pl3p">Люди, которые пашут рядом с тобой. Созвоны, чат, общие цели. Когда работают все, работаешь и ты.</p></div>
+    <div class="sys-panel" id="sysPanel" aria-hidden="true" inert>
+     <div class="sys-in"><div class="sys-box">
+      <div class="sys-top"><h3 data-i="sysH">Что входит в систему</h3><p data-i="sysP">Тренировки, питание, сон и голова. Всё вместе, потому что по отдельности это не работает.</p></div>
+      <span class="sg" data-i="sg1">Тело и голова</span>
+      <div class="sgrid four"><div class="si"><h3 data-i="mo1t">Тренировки</h3><p data-i="mo1p">План под твою цель, график, опыт и место, где ты тренируешься. Видео техники, разбор и корректировка каждую неделю.</p></div><div class="si"><h3 data-i="mo2t">Питание</h3><p data-i="mo2p">Твоя норма и рацион, который реально держать: дома, на работе, в поездке.</p></div><div class="si"><h3 data-i="mo3t">Сон и восстановление</h3><p data-i="mo3p">Отбой в одно время, нормальный сон и шаги. Без этого прогресс встаёт.</p></div><div class="si"><h3 data-i="mo4t">Голова</h3><p data-i="mo4p">Привычки, режим, умение держать слово. И то, на чём ты стоишь внутри. Для меня это вера, и в клубе я говорю об этом открыто.</p></div></div>
+      <span class="sg" data-i="sg2">Приложения</span>
+      <div class="sgrid two"><div class="si"><h3>Sculpt Diary</h3><p data-i="sdP">План тренировок на неделю, техника упражнений и каждый подход у тебя в телефоне.</p></div><div class="si"><h3>Sculpt Nutrition</h3><p data-i="snP">Твой рацион в гибком режиме и больше 300 рецептов на каждый приём пищи.</p></div></div>
+      <span class="sg" data-i="sg3">Каждую неделю</span>
+      <div class="sgrid four"><div class="si"><h3 data-i="w3t">Созвон группы</h3><p data-i="w3p">Разбираем вопросы, технику и прогресс. Вживую, со мной.</p></div><div class="si"><h3 data-i="w4t">Отчёт</h3><p data-i="w4p">Вес, замеры, фото, самочувствие. Честно, как есть.</p></div><div class="si"><h3 data-i="w5t">Корректировка</h3><p data-i="w5p">Я смотрю отчёт и подправляю план на следующую неделю.</p></div><div class="si"><h3 data-i="chT">Чат и комьюнити</h3><p data-i="chP">Каждый день на связи: вопросы, заряд, результаты. Я отвечаю в чате, и ответ видят все.</p></div></div>
+      <div class="life">
+      <div>
+        <h3 data-i="lfH">Не только форма. Стиль жизни.</h3>
+        <p data-i="lfP1">Мы не просто меняем тело. Мы делаем из этого стиль жизни и меняем привычки, которые влияют не только на форму, но и на всю жизнь: режим, сон, дисциплину, отношение к себе.</p>
+        <p data-i="lfP2">И я прохожу всё это вместе с тобой. Я в том же чате, в той же движухе. Мы вместе в этой атмосфере.</p>
+      </div>
+      <div class="sign"><img src="img/coach-face.webp" alt=""><span data-i="lfSign">Тиберий · в чате вместе с тобой</span></div>
+    </div>
+     </div></div>
+    </div>
     </div>
     <div class="vs rv">
       <div class="alone"><h3 data-i="vsA">Один</h3><ul>
@@ -462,48 +512,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<!-- METHOD -->
-<section class="sec" id="method" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow rv" data-i="moEye">Не только тренировки</span>
-      <h2 class="rv" data-i="moH">Меняем не только тело.</h2>
-      <p class="lead rv" data-i="moLead">Тренировки, питание, сон и привычки. Всё вместе, потому что по отдельности это не работает. Можно иметь идеальный план и сливаться каждую неделю. Поэтому здесь мы перестраиваем и голову: режим, дисциплину, умение держать слово.</p>
-    </div>
-    <div class="pillars four">
-      <div class="pil rv"><span class="k">01</span><h3 data-i="mo1t">Тренировки</h3><p data-i="mo1p">План под твою цель, график, опыт и место, где ты тренируешься. Видео техники, разбор и корректировка каждую неделю.</p></div>
-      <div class="pil rv"><span class="k">02</span><h3 data-i="mo2t">Питание</h3><p data-i="mo2p">Твоя норма и рацион, который реально держать: дома, на работе, в поездке.</p></div>
-      <div class="pil rv"><span class="k">03</span><h3 data-i="mo3t">Сон и восстановление</h3><p data-i="mo3p">Отбой в одно время, нормальный сон и шаги. Без этого прогресс встаёт.</p></div>
-      <div class="pil rv"><span class="k">04</span><h3 data-i="mo4t">Голова</h3><p data-i="mo4p">Привычки, режим, умение держать слово. И то, на чём ты стоишь внутри. Для меня это вера, и в клубе я говорю об этом открыто.</p></div>
-    </div>
-    <div class="life rv">
-      <div>
-        <h3 data-i="lfH">Не только форма. Стиль жизни.</h3>
-        <p data-i="lfP1">Мы не просто меняем тело. Мы делаем из этого стиль жизни и меняем привычки, которые влияют не только на форму, но и на всю жизнь: режим, сон, дисциплину, отношение к себе.</p>
-        <p data-i="lfP2">И я прохожу всё это вместе с тобой. Я в том же чате, в той же движухе. Мы вместе в этой атмосфере.</p>
-      </div>
-      <div class="sign"><img src="img/coach-face.webp" alt=""><span data-i="lfSign">Тиберий · в чате вместе с тобой</span></div>
-    </div>
-  </div>
-</section>
 
-<!-- WEEK -->
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow rv" data-i="wkEye">Ритм</span>
-      <h2 class="rv" data-i="wkH">Так выглядит неделя в группе.</h2>
-    </div>
-    <div class="week rv">
-      <div class="day"><span class="k">01</span><span class="d" data-i="w1d">Старт недели</span><h3 data-i="w1t">План уже ждёт</h3><p data-i="w1p">Открываешь приложение: тренировки и питание на неделю уже там.</p></div>
-      <div class="day"><span class="k">02</span><span class="d" data-i="w2d">Каждый день</span><h3 data-i="w2t">Работа</h3><p data-i="w2p">Тренировка в Sculpt Diary, еда по Sculpt Nutrition. Каждый подход записан.</p></div>
-      <div class="day"><span class="k">03</span><span class="d" data-i="w3d">Раз в неделю</span><h3 data-i="w3t">Созвон группы</h3><p data-i="w3p">Разбираем вопросы, технику и прогресс. Вживую, со мной.</p></div>
-      <div class="day"><span class="k">04</span><span class="d" data-i="w4d">Конец недели</span><h3 data-i="w4t">Отчёт</h3><p data-i="w4p">Вес, замеры, фото, самочувствие. Честно, как есть.</p></div>
-      <div class="day"><span class="k">05</span><span class="d" data-i="w5d">Дальше</span><h3 data-i="w5t">Корректировка</h3><p data-i="w5p">Я смотрю отчёт и подправляю план на следующую неделю.</p></div>
-    </div>
-    <div class="loop rv"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span data-i="wkLoop">И так каждую неделю, пока не придёшь к цели.</span></div>
-  </div>
-</section>
 
 <!-- APPS -->
 <section class="sec apps" id="apps">
@@ -549,7 +558,7 @@ footer a:hover{color:var(--ink)}
 <!-- ABOUT -->
 <section class="sec" style="padding-top:0">
   <div class="wrap about">
-    <div class="ph cut rv"><img src="img/coach-cut.webp" alt="Тиберий" loading="lazy"><span><span data-i="abName">Тиберий</span></span></div>
+    <div class="ph cut rv"><img src="img/coach-waist.webp" alt="Тиберий" loading="lazy"><span><span data-i="abName">Тиберий</span></span></div>
     <div>
       <span class="eyebrow rv" data-i="abEye">Кто ведёт</span>
       <h2 class="rv" style="margin:18px 0 26px" data-i="abH">Я прошёл этот путь сам.</h2>
@@ -727,6 +736,7 @@ var UK={
  atOut:'Де б ти не був, ти не сам.',
  moEye:'Не тільки тренування',moH:'Змінюємо не тільки тіло.',
  moLead:'Тренування, харчування, сон і звички. Усе разом, бо окремо це не працює. Можна мати ідеальний план і зливатися щотижня. Тому тут ми перебудовуємо й голову: режим, дисципліну, вміння тримати слово.',
+ sysMore:'Натисни: що входить у систему',sysH:'Що входить у систему',sysP:'Тренування, харчування, сон і голова. Все разом, бо окремо це не працює.',sg1:'Тіло і голова',sg2:'Застосунки',sg3:'Щотижня',sdP:'План тренувань на тиждень, техніка вправ і кожен підхід у тебе в телефоні.',snP:'Твій раціон у гнучкому режимі і понад 300 рецептів на кожен прийом їжі.',chT:'Чат і ком\'юніті',chP:'Щодня на зв\'язку: питання, заряд, результати. Я відповідаю в чаті, і відповідь бачать усі.',
  mo1t:'Тренування',mo1p:'План під твою ціль, графік, досвід і місце, де ти тренуєшся. Відео техніки, розбір і корекція щотижня.',
  mo2t:'Харчування',mo2p:'Твоя норма і раціон, який реально тримати: вдома, на роботі, в поїздці.',
  mo3t:'Сон і відновлення',mo3p:'Відбій в один час, нормальний сон і кроки. Без цього прогрес стоїть.',
@@ -896,12 +906,12 @@ var top=$('top'),mcta=$('mcta'),fin=document.querySelector('.final'),pc=document
 function onScroll(){top.classList.toggle('sc',scrollY>20);paintMani();
   var hide=[fin,pc].some(function(el){var r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
   mcta.classList.toggle('show',scrollY>innerHeight*.7&&!hide);
-  ['atmosphere','method','apps','results','price'].forEach(function(id){if(seen[id])return;var r=$(id).getBoundingClientRect();if(r.top<innerHeight*.5){seen[id]=1;track('group_view_'+id)}});
+  ['why','atmosphere','apps','results','price'].forEach(function(id){if(seen[id])return;var r=$(id).getBoundingClientRect();if(r.top<innerHeight*.5){seen[id]=1;track('group_view_'+id)}});
 }
 addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- живые карточки ---------- */
-var LT='.atm-in,.pil,.day,.card,.fit>div,.vs>div,.rcard,.stats>div,.pside>div,.life';
+var LT='.atm-in,.pil,.card,.fit>div,.vs>div,.rcard,.stats>div,.pside>div,.si';
 function bindLt(){[].forEach.call(document.querySelectorAll(LT),function(el){if(el.dataset.lt)return;el.dataset.lt=1;el.classList.add('lt');
   el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')});
   el.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
@@ -909,6 +919,13 @@ function bindLt(){[].forEach.call(document.querySelectorAll(LT),function(el){if(
 })}
 var _dc=drawCases;drawCases=function(){_dc();bindLt()};
 
+
+/* ---------- система: раскрытие ---------- */
+(function(){var b=$('sysBtn'),pn=$('sysPanel');
+  function tg(){var o=!pn.classList.contains('open');pn.classList.toggle('open',o);b.setAttribute('aria-expanded',o);pn.setAttribute('aria-hidden',!o);
+    if(o){pn.removeAttribute('inert');track('group_system_open');setTimeout(function(){var r=pn.getBoundingClientRect();if(r.top>innerHeight*.75||r.top<0)scrollBy({top:r.top-innerHeight*.18,behavior:'smooth'})},120)}else pn.setAttribute('inert','')}
+  b.addEventListener('click',tg);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}});
+})();
 applyLang();restart();onScroll();bindLt();
 })();
 </script>
