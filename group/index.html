@@ -164,6 +164,12 @@ html.promo .no-promo{display:none!important}
 .lt:hover .ic,.lt.lit .ic{box-shadow:0 0 0 1px rgba(106,163,255,.5),0 0 30px -4px rgba(59,130,246,.7)}
 .vs .team.lt::before{background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(59,130,246,.14),transparent 70%)}
 @media (prefers-reduced-motion:reduce){.lt:hover,.lt.lit{translate:none}}
+.atm-in{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,80px);padding:clamp(34px,5vw,64px);border-radius:var(--r);background:radial-gradient(120% 90% at 0% 0%,rgba(59,130,246,.16),transparent 55%),var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.atm-in h2{margin-top:18px;font-size:clamp(32px,3.8vw,54px)}
+.atm-tx p{color:#c9ccd4;font-size:clamp(16.5px,1.45vw,19px);line-height:1.55}
+.atm-tx p+p{margin-top:16px}
+.atm-tx .atm-out{margin-top:28px;font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--ink);background:linear-gradient(90deg,#fff,#9cc2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media (max-width:860px){.atm-in{grid-template-columns:1fr;gap:18px}}
 .why-out{margin-top:40px;font-size:clamp(22px,2.8vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.2;max-width:860px}
 @media (max-width:860px){.pillars,.vs{grid-template-columns:1fr}.pil .k{font-size:48px;margin-bottom:16px}}
 
@@ -299,6 +305,7 @@ html.promo .no-promo{display:none!important}
 .pcard li{display:flex;gap:12px;color:#dcdce2;font-size:16px}
 .pcard li::before{content:"";flex:0 0 20px;height:20px;margin-top:2px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
 .pcard .btn{width:100%}
+.fin-note{margin-top:18px;color:var(--mut);font-size:15px}
 .pcard .after{margin-top:16px;color:var(--mut);font-size:14px;text-align:center}
 .pside{display:grid;gap:14px}
 .pside > div{border-radius:24px;padding:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
@@ -352,7 +359,7 @@ footer a:hover{color:var(--ink)}
       <small data-i="brandSub">Группа</small>
     </a>
     <nav class="nav">
-      <a href="#inside" data-i="navInside">Что внутри</a>
+      <a href="#method" data-i="navInside">Как работаем</a>
       <a href="#apps" data-i="navApps">Приложения</a>
       <a href="#results" data-i="navRes">Результаты</a>
       <a href="#price" data-i="navPrice">Цена</a>
@@ -431,6 +438,23 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+<!-- ATMOSPHERE -->
+<section class="sec atm" id="atmosphere" style="padding-top:0">
+  <div class="wrap">
+    <div class="atm-in">
+      <div>
+        <span class="eyebrow rv" data-i="atEye">Атмосфера</span>
+        <h2 class="rv" data-i="atH">Тебе не хватало не информации. Тебе не хватало своих.</h2>
+      </div>
+      <div class="atm-tx">
+        <p class="rv" data-i="atP1">Сегодня у мужчин информации больше, чем когда-либо. Ты и так всё знаешь: сколько есть белка, как тренироваться, сколько спать. Ты десятки раз пытался привести себя в порядок. И каждый раз оставался с этим один.</p>
+        <p class="rv" data-i="atP2">А теперь представь: у тебя не только полноценная система, но и атмосфера клуба. Где бы ты ни был: в другом городе, в другой стране, в командировке. Мы постоянно на связи в чате клуба, делимся зарядом, движухой и результатами. И работаем над жизнью каждого.</p>
+        <p class="atm-out rv" data-i="atOut">Где бы ты ни был, ты не один.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- METHOD -->
 <section class="sec" id="method" style="padding-top:0">
   <div class="wrap">
@@ -440,7 +464,7 @@ footer a:hover{color:var(--ink)}
       <p class="lead rv" data-i="moLead">Тренировки, питание, сон и привычки. Всё вместе, потому что по отдельности это не работает. Можно иметь идеальный план и сливаться каждую неделю. Поэтому здесь мы перестраиваем и голову: режим, дисциплину, умение держать слово.</p>
     </div>
     <div class="pillars four">
-      <div class="pil rv"><span class="k">01</span><h3 data-i="mo1t">Тренировки</h3><p data-i="mo1p">План под тебя, разбор техники и корректировка каждую неделю.</p></div>
+      <div class="pil rv"><span class="k">01</span><h3 data-i="mo1t">Тренировки</h3><p data-i="mo1p">План под твою цель, график, опыт и место, где ты тренируешься. Видео техники, разбор и корректировка каждую неделю.</p></div>
       <div class="pil rv"><span class="k">02</span><h3 data-i="mo2t">Питание</h3><p data-i="mo2p">Твоя норма и рацион, который реально держать: дома, на работе, в поездке.</p></div>
       <div class="pil rv"><span class="k">03</span><h3 data-i="mo3t">Сон и восстановление</h3><p data-i="mo3p">Отбой в одно время, нормальный сон и шаги. Без этого прогресс встаёт.</p></div>
       <div class="pil rv"><span class="k">04</span><h3 data-i="mo4t">Голова</h3><p data-i="mo4p">Привычки, режим, умение держать слово. И то, на чём ты стоишь внутри. Для меня это вера, и в клубе я говорю об этом открыто.</p></div>
@@ -452,26 +476,6 @@ footer a:hover{color:var(--ink)}
         <p data-i="lfP2">И я прохожу всё это вместе с тобой. Я в том же чате, в той же движухе. Мы вместе в этой атмосфере.</p>
       </div>
       <div class="sign"><img src="img/coach-face.webp" alt=""><span data-i="lfSign">Тиберий · в чате вместе с тобой</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- INSIDE -->
-<section class="sec" id="inside" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow rv" data-i="inEye">Что внутри</span>
-      <h2 class="rv" data-i="inH">Что держит тебя в работе.</h2>
-    </div>
-    <div class="grid">
-      <div class="card big rv"><span class="n">01</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 12 3 7M12 12l9-5M12 12v10"/></svg></div><h3 data-i="c1t">Система под тебя</h3><p data-i="c1p">Тренировки и питание под твою цель, график, опыт и место, где ты тренируешься. Не шаблон из интернета, а план, который подходит именно тебе.</p></div>
-      <div class="card rv"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 15l3-3 2 2 4-5"/></svg></div><h3 data-i="c2t">Отчёт каждую неделю</h3><p data-i="c2p">Вес, замеры, фото и самочувствие. Сразу видно, что работает.</p></div>
-      <div class="card rv"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg></div><h3 data-i="c3t">Корректировка от меня</h3><p data-i="c3p">Смотрю твой отчёт и подправляю план: калории, нагрузку, упражнения.</p></div>
-      <div class="card rv"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></div><h3 data-i="c4t">Групповые созвоны</h3><p data-i="c4p">Каждую неделю вживую со мной: вопросы, техника, срывы, прогресс.</p></div>
-      <div class="card rv"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3 data-i="c5t">Чат клуба</h3><p data-i="c5p">Все вопросы в общем чате. Я отвечаю там, и ответы полезны всем. Здесь же отмечаешь день и поддерживаешь других.</p></div>
-      <div class="card rv"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M3 19c.8-3.3 3.2-5 6-5s5.2 1.7 6 5M15 14.6c2.6-.4 4.6.9 5.5 3.9"/></svg></div><h3 data-i="c6t">Комьюнити</h3><p data-i="c6p">Люди с той же целью. Сложно сливаться, когда рядом все пашут.</p></div>
-      <div class="card rv"><span class="n">07</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div><h3 data-i="c7t">Техника и знания</h3><p data-i="c7p">Видео техники упражнений в приложении и материалы по питанию, восстановлению и режиму.</p></div>
-      <div class="card rv"><span class="n">08</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div><h3 data-i="c8t">Два приложения</h3><p data-i="c8p">Sculpt Diary для тренировок и Sculpt Nutrition для питания. Всё в телефоне.</p></div>
     </div>
   </div>
 </section>
@@ -598,11 +602,11 @@ footer a:hover{color:var(--ink)}
           <li data-i="p7">Sculpt Diary и Sculpt Nutrition: больше 300 рецептов</li>
         </ul>
         <a class="btn apply" href="#" data-src="price"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaTg">Подать заявку в Telegram</span></a>
-        <p class="after" data-i="prAfter">Отвечаю лично. Расскажу, как зайти в группу.</p>
+        <p class="after" data-i="prAfter">Просто напиши мне «Старт» в Telegram. Отвечаю лично и расскажу, как зайти в группу.</p>
       </div>
       <div class="pside">
         <div class="rv"><h3 data-i="hwH">Как попасть в группу</h3><ol class="steps">
-          <li data-i="hw1">Нажимаешь «Подать заявку» и пишешь мне в Telegram</li>
+          <li data-i="hw1">Нажимаешь «Подать заявку» и пишешь мне в Telegram одно слово: «Старт»</li>
           <li data-i="hw2">Я отвечаю и задаю пару вопросов о твоей цели</li>
           <li data-i="hw3">Получаешь доступ к группе и приложениям, и мы начинаем</li>
         </ol></div>
@@ -627,7 +631,7 @@ footer a:hover{color:var(--ink)}
       <details><summary data-i="q6">Можно писать тебе в личку?</summary><p data-i="a6">Нет, все вопросы в общем чате клуба. Там я отвечаю, и ответ видят все, кому он тоже нужен. Раз в неделю я разбираю отчёты и технику, а на созвонах разбираем всё остальное.</p></details>
       <details><summary data-i="q7">Это христианский клуб?</summary><p data-i="a7">Я христианин, и это часть того, кто я. Иногда я делюсь этим в чате и на созвонах. Но в клуб приходят за телом и привычками, и верить для этого не обязательно.</p></details>
       <details><summary data-i="q4">Что входит в стоимость?</summary><p data-i="a4">Всё из списка выше: система, отчёты и корректировки, созвоны, чат клуба, работа над привычками, комьюнити, материалы и оба приложения.</p></details>
-      <details><summary data-i="q5">Как попасть в группу?</summary><p data-i="a5">Нажми «Подать заявку» и напиши мне в Telegram. Я отвечу лично и расскажу следующие шаги.</p></details>
+      <details><summary data-i="q5">Как попасть в группу?</summary><p data-i="a5">Нажми «Подать заявку» и напиши мне в Telegram «Старт». Я отвечу лично и расскажу следующие шаги.</p></details>
     </div>
   </div>
 </section>
@@ -638,6 +642,7 @@ footer a:hover{color:var(--ink)}
     <h2 class="rv"><span data-i="fnH1">Пора</span><br><span data-i="fnH2">пахать.</span></h2>
     <p class="lead rv" data-i="fnLead">План у тебя уже был. Не хватало системы, ответственности и людей рядом. Теперь у тебя будет всё.</p>
     <a class="btn apply rv" href="#" data-src="final"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaTg">Подать заявку в Telegram</span></a>
+    <p class="fin-note rv" data-i="fnNote">Напиши мне «Старт». Дальше я сам.</p>
   </div>
 </section>
 </main>
@@ -685,22 +690,13 @@ function track(name,params){try{
 
 /* ---------- тексты UA (RU лежат прямо в HTML) ---------- */
 var UK={
- brandSub:'Група',navInside:'Що всередині',navApps:'Застосунки',navRes:'Результати',navPrice:'Ціна',hdrCta:'Заявка',
+ brandSub:'Група',navInside:'Як працюємо',navApps:'Застосунки',navRes:'Результати',navPrice:'Ціна',hdrCta:'Заявка',
  heroEye:'Групове наставництво · Тиберій',heroH1a:'Досить',heroH1b:'готуватися.',heroH1c:'Час пахати.',
  heroLead:'Справа ніколи не була в плані. Тобі бракувало системи, відповідальності й людей поруч. Тут у тебе буде все це.',
  ctaApply:'Подати заявку',perMonth:'на місяць',
  f1:'Система, а не чергова програма',f2:'Відповідальність щотижня',f3:'Ком’юніті і дзвінки',f4:'Sculpt Diary + Sculpt Nutrition',
  maniEye:'Що це',maniText:'Це не чергова програма і не чат із мотивашками. Це система, відповідальність і люди поруч. Ти робиш роботу. Група не дає злитися. Я стежу, щоб робота давала результат.',
  maniSign:'Тиберій · майже 8 років у тренуваннях, наставник',
- inEye:'Що всередині',inH:'Що тримає тебе в роботі.',
- c1t:'Система під тебе',c1p:'Тренування і харчування під твою ціль, графік, досвід і місце, де ти тренуєшся. Не шаблон з інтернету, а план, який підходить саме тобі.',
- c2t:'Звіт щотижня',c2p:'Вага, заміри, фото і самопочуття. Одразу видно, що працює.',
- c3t:'Корекція від мене',c3p:'Дивлюся твій звіт і підправляю план: калорії, навантаження, вправи.',
- c4t:'Групові дзвінки',c4p:'Щотижня наживо зі мною: питання, техніка, зриви, прогрес.',
- c5t:'Чат клубу',c5p:'Усі питання в загальному чаті. Я відповідаю там, і відповіді корисні всім. Тут же відмічаєш день і підтримуєш інших.',
- c6t:'Ком’юніті',c6p:'Люди з тією ж ціллю. Важко злитися, коли поруч усі пашуть.',
- c7t:'Техніка і знання',c7p:'Відео техніки вправ у застосунку і матеріали про харчування, відновлення і режим.',
- c8t:'Два застосунки',c8p:'Sculpt Diary для тренувань і Sculpt Nutrition для харчування. Усе в телефоні.',
  wkEye:'Ритм',wkH:'Так виглядає тиждень у групі.',
  w1d:'Старт тижня',w1t:'План уже чекає',w1p:'Відкриваєш застосунок: тренування і харчування на тиждень уже там.',
  w2d:'Щодня',w2t:'Робота',w2p:'Тренування в Sculpt Diary, їжа за Sculpt Nutrition. Кожен підхід записаний.',
@@ -717,9 +713,13 @@ var UK={
  abP1:'Був і худим, і «залитим». Знаю, як вийти з кожної крайності, без зайвих років спроб і помилок.',
  abP2:'Для мене основа всього це стосунки з Богом. Порядок у тілі почався з порядку всередині. Я не нав’язую віру, але й не ховаю її. Це те, на чому я стою.',
  st1:'років у тренуваннях',
+ atEye:'Атмосфера',atH:'Тобі бракувало не інформації. Тобі бракувало своїх.',
+ atP1:'Сьогодні в чоловіків інформації більше, ніж будь-коли. Ти й так усе знаєш: скільки їсти білка, як тренуватися, скільки спати. Ти десятки разів пробував привести себе до ладу. І щоразу залишався з цим сам.',
+ atP2:'А тепер уяви: у тебе не тільки повноцінна система, а й атмосфера клубу. Де б ти не був: в іншому місті, в іншій країні, у відрядженні. Ми постійно на зв’язку в чаті клубу, ділимося зарядом, движухою і результатами. І працюємо над життям кожного.',
+ atOut:'Де б ти не був, ти не сам.',
  moEye:'Не тільки тренування',moH:'Змінюємо не тільки тіло.',
  moLead:'Тренування, харчування, сон і звички. Усе разом, бо окремо це не працює. Можна мати ідеальний план і зливатися щотижня. Тому тут ми перебудовуємо й голову: режим, дисципліну, вміння тримати слово.',
- mo1t:'Тренування',mo1p:'План під тебе, розбір техніки і корекція щотижня.',
+ mo1t:'Тренування',mo1p:'План під твою ціль, графік, досвід і місце, де ти тренуєшся. Відео техніки, розбір і корекція щотижня.',
  mo2t:'Харчування',mo2p:'Твоя норма і раціон, який реально тримати: вдома, на роботі, в поїздці.',
  mo3t:'Сон і відновлення',mo3p:'Відбій в один час, нормальний сон і кроки. Без цього прогрес стоїть.',
  mo4t:'Голова',mo4p:'Звички, режим, уміння тримати слово. І те, на чому ти стоїш усередині. Для мене це віра, і в клубі я говорю про це відкрито.',
@@ -734,15 +734,15 @@ var UK={
  n1:'Чекаєш чарівну пігулку і результат за тиждень',n2:'Не готовий надсилати звіти і робити роботу',n3:'Хочеш, щоб усе зробили за тебе',
  prEye:'Ціна',prH:'Одна ціна. Усе включено.',prTag:'Групове наставництво',
  p1:'Індивідуальна система тренувань і харчування',p2:'Щотижневі звіти і корекції від мене',p3:'Груповий дзвінок щотижня',p4:'Відповіді на питання в чаті клубу',p5:'Робота над звичками і режимом',p5b:'Ком’юніті людей з тією ж ціллю',p6:'Відео техніки і матеріали',p7:'Sculpt Diary і Sculpt Nutrition: понад 300 рецептів',
- ctaTg:'Подати заявку в Telegram',prAfter:'Відповідаю особисто. Розповім, як зайти в групу.',
- hwH:'Як потрапити в групу',hw1:'Натискаєш «Подати заявку» і пишеш мені в Telegram',hw2:'Я відповідаю і ставлю кілька питань про твою ціль',hw3:'Отримуєш доступ до групи і застосунків, і ми починаємо',
+ ctaTg:'Подати заявку в Telegram',prAfter:'Просто напиши мені «Старт» у Telegram. Відповідаю особисто і розповім, як зайти в групу.',
+ hwH:'Як потрапити в групу',hw1:'Натискаєш «Подати заявку» і пишеш мені в Telegram одне слово: «Старт»',hw2:'Я відповідаю і ставлю кілька питань про твою ціль',hw3:'Отримуєш доступ до групи і застосунків, і ми починаємо',
  ooH:'Потрібен повний 1:1?',ooP:'Якщо хочеш, щоб я вів тільки тебе особисто, є персональне наставництво.',ooL:'Дізнатися про 1:1 →',
  fqEye:'Питання',fqH:'Коротко про головне.',
  q1:'Чим група відрізняється від 1:1?',a1:'В 1:1 я веду тільки тебе і на зв’язку щільніше. У групі в тебе теж своя система, щотижневі звіти й корекції, але дзвінки спільні і поруч люди з тією ж ціллю. Тому й ціна нижча.',
  q2:'Підійде, якщо я новачок?',a2:'Так. Система будується під твій рівень. Техніку дивишся в застосунку і розбираєш на дзвінках.',
  q3:'Потрібен зал?',a3:'Система підлаштовується під те, де ти тренуєшся і який інвентар у тебе є.',
  q4:'Що входить у вартість?',a4:'Усе зі списку вище: система, звіти й корекції, дзвінки, чат клубу, робота над звичками, ком’юніті, матеріали і обидва застосунки.',
- q5:'Як потрапити в групу?',a5:'Натисни «Подати заявку» і напиши мені в Telegram. Я відповім особисто і розповім наступні кроки.',
+ q5:'Як потрапити в групу?',a5:'Натисни «Подати заявку» і напиши мені в Telegram «Старт». Я відповім особисто і розповім наступні кроки.',
  whyEye:'Чому раніше не виходило',whyH:'Справа була не в плані.',
  whyLead:'Ти шукав ідеальну програму. Новий план, новий понеділок, і за пару тижнів усе знову сходило нанівець. Не тому що план був поганий. Ти був сам: без системи, без відповідальності, без людей поруч.',
  pl1t:'Система',pl1p:'Не план на папері, а цикл: план, робота, звіт, корекція. Щотижня. Він тримає тебе, навіть коли мотивація пішла.',
@@ -752,11 +752,11 @@ var UK={
  vsB:'У групі',vb1:'Працюєш за системою, яка підлаштовується під тебе',vb2:'Пропустив звіт, і це одразу видно мені й групі',vb3:'Поганий тиждень, але поруч люди, які тягнуть уперед',vb4:'Питання розбираємо на дзвінку, і ти знаєш, що робити',
  whyOut:'У групі ти працюватимеш більше, ніж будь-коли працював сам. У цьому й різниця.',
  q0:'Я вже пробував програми. Чим це відрізняється?',a0:'Програма каже, що робити. Але ти й так це приблизно знав. Бракувало того, що змушує робити: системи зі звітами й корекціями щотижня, відповідальності переді мною і групою та людей поруч, які теж пашуть. Оце і є група.',
+ fnNote:'Напиши мені «Старт». Далі я сам.',
  fnH1:'Час',fnH2:'пахати.',fnLead:'План у тебе вже був. Бракувало системи, відповідальності й людей поруч. Тепер у тебе буде все.',
  ftBy:'by Тиберій',ftMain:'Наставництво 1:1',ftPriv:'Конфіденційність',ftTerms:'Умови',ctaSticky:'Подати заявку · 99 €/міс',ctaStickyP:'Подати заявку · 79 €/міс',promo:'Знижка 20% до 25 грудня'
 };
-var MSG={ru:'Привет, Тиберий! Хочу в групповое наставничество 💪',uk:'Привіт, Тиберію! Хочу в групове наставництво 💪'};
-if(document.documentElement.classList.contains('promo'))MSG={ru:'Привет, Тиберий! Хочу в групповое наставничество по скидке 💪',uk:'Привіт, Тиберію! Хочу в групове наставництво за знижкою 💪'};
+var MSG={ru:'Старт',uk:'Старт'};
 var MARQ={ru:['Система','Ответственность','Комьюнити','Отчёты','Корректировки','Созвоны','Работа'],
           uk:['Система','Відповідальність','Ком’юніті','Звіти','Корекції','Дзвінки','Робота']};
 var TX={ru:{before:'до',after:'после',more:'Открыть историю →'},uk:{before:'до',after:'після',more:'Відкрити історію →'}};
@@ -887,12 +887,12 @@ var top=$('top'),mcta=$('mcta'),fin=document.querySelector('.final'),pc=document
 function onScroll(){top.classList.toggle('sc',scrollY>20);paintMani();
   var hide=[fin,pc].some(function(el){var r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
   mcta.classList.toggle('show',scrollY>innerHeight*.7&&!hide);
-  ['method','inside','apps','results','price'].forEach(function(id){if(seen[id])return;var r=$(id).getBoundingClientRect();if(r.top<innerHeight*.5){seen[id]=1;track('group_view_'+id)}});
+  ['atmosphere','method','apps','results','price'].forEach(function(id){if(seen[id])return;var r=$(id).getBoundingClientRect();if(r.top<innerHeight*.5){seen[id]=1;track('group_view_'+id)}});
 }
 addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- живые карточки ---------- */
-var LT='.pil,.day,.card,.fit>div,.vs>div,.rcard,.stats>div,.pside>div,.life';
+var LT='.atm-in,.pil,.day,.card,.fit>div,.vs>div,.rcard,.stats>div,.pside>div,.life';
 function bindLt(){[].forEach.call(document.querySelectorAll(LT),function(el){if(el.dataset.lt)return;el.dataset.lt=1;el.classList.add('lt');
   el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')});
   el.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
