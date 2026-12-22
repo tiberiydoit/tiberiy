@@ -18,7 +18,7 @@
 <script>window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
 <!-- Microsoft Clarity -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu7v4zmphs");</script>
-<script>if(Date.now()<Date.parse('2026-12-26T00:00:00+02:00'))document.documentElement.classList.add('promo')</script>
+<script>if(Date.now()<Date.parse('2026-12-26T00:00:00+02:00'))document.documentElement.classList.add('promo');if(Date.now()<Date.parse('2027-01-03T00:00:00+02:00'))document.documentElement.classList.add('prestart')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Michroma&display=swap" rel="stylesheet">
@@ -114,6 +114,11 @@ h3{font-size:clamp(19px,1.8vw,23px);letter-spacing:-.02em;line-height:1.15}
 /* promo */
 html:not(.promo) .if-promo{display:none!important}
 html.promo .no-promo{display:none!important}
+html:not(.prestart) .if-pre{display:none!important}
+.start-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.02em}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.hero .badges{margin-top:16px}.hero .badges .promo-badge{margin-top:0}
+.pcard .badges{margin-bottom:22px}.pcard .badges .promo-badge{margin-bottom:0}
 .price-chip s{color:var(--mut2);font-size:16px;font-weight:500}
 .promo-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em}
 .promo-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pl 1.6s infinite}
@@ -280,6 +285,8 @@ html.promo .no-promo{display:none!important}
 .stats b{display:block;font-size:30px;font-weight:700;letter-spacing:-.04em}
 .stats span{color:var(--mut);font-size:13.5px;line-height:1.35;display:block;margin-top:4px}
 .about p+p{margin-top:16px}
+.about .ph.cut{background:radial-gradient(70% 55% at 50% 42%,rgba(59,130,246,.38),transparent 70%),linear-gradient(180deg,#101828 0%,#0b0d12 100%)}
+.about .ph.cut img{object-fit:contain;object-position:50% 100%;padding-top:8%}
 @media (max-width:860px){.about{grid-template-columns:1fr}.about .ph{max-width:460px}}
 
 /* fit */
@@ -386,7 +393,7 @@ footer a:hover{color:var(--ink)}
       <a class="btn apply" href="#" data-src="hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaApply">Подать заявку</span></a>
       <span class="price-chip"><s class="if-promo">99 €</s><b class="if-promo">79 €</b><b class="no-promo">99 €</b><span data-i="perMonth">в месяц</span></span>
     </div>
-    <div class="if-promo"><span class="promo-badge" data-i="promo">Скидка 20% до 25 декабря</span></div>
+    <div class="badges"><span class="promo-badge if-promo" data-i="promo">Скидка 20% до 25 декабря</span><span class="start-badge if-pre" data-i="startB">Старт 3 января · идёт набор</span></div>
     <div class="facts">
       <div><i></i><span data-i="f1">Система, а не очередная программа</span></div>
       <div><i></i><span data-i="f2">Ответственность каждую неделю</span></div>
@@ -542,7 +549,7 @@ footer a:hover{color:var(--ink)}
 <!-- ABOUT -->
 <section class="sec" style="padding-top:0">
   <div class="wrap about">
-    <div class="ph rv"><img src="img/coach.webp" alt="Тиберий" loading="lazy"><span><span data-i="abName">Тиберий</span><small data-i="abRole">Наставник, автор Sculpt Diary и Sculpt Nutrition</small></span></div>
+    <div class="ph cut rv"><img src="img/coach-cut.webp" alt="Тиберий" loading="lazy"><span><span data-i="abName">Тиберий</span></span></div>
     <div>
       <span class="eyebrow rv" data-i="abEye">Кто ведёт</span>
       <h2 class="rv" style="margin:18px 0 26px" data-i="abH">Я прошёл этот путь сам.</h2>
@@ -589,7 +596,7 @@ footer a:hover{color:var(--ink)}
     <div class="price">
       <div class="pcard rv">
         <span class="tag" data-i="prTag">Групповое наставничество</span>
-        <div class="if-promo"><span class="promo-badge" data-i="promo">Скидка 20% до 25 декабря</span></div>
+        <div class="badges"><span class="promo-badge if-promo" data-i="promo">Скидка 20% до 25 декабря</span><span class="start-badge if-pre" data-i="startB">Старт 3 января · идёт набор</span></div>
         <div class="num"><s class="if-promo">99 €</s><b class="if-promo">79 €</b><b class="no-promo">99 €</b><span data-i="perMonth">в месяц</span></div>
         <ul>
           <li data-i="p1">Индивидуальная система тренировок и питания</li>
@@ -624,6 +631,7 @@ footer a:hover{color:var(--ink)}
       <h2 class="rv" data-i="fqH">Коротко о главном.</h2>
     </div>
     <div class="faq rv">
+      <details class="if-pre"><summary data-i="q8">Когда старт?</summary><p data-i="a8">Стартуем 3 января. До этого набираем людей в группу. Скидка 20% действует до 25 декабря, потом цена 99 € в месяц.</p></details>
       <details><summary data-i="q0">Я уже пробовал программы. Чем это отличается?</summary><p data-i="a0">Программа говорит, что делать. Но ты и так это примерно знал. Не хватало того, что заставляет делать: системы с отчётами и корректировками каждую неделю, ответственности передо мной и группой и людей рядом, которые тоже пашут. Вот это и есть группа.</p></details>
       <details><summary data-i="q1">Чем группа отличается от 1:1?</summary><p data-i="a1">В 1:1 я веду только тебя и на связи плотнее. В группе у тебя тоже своя система, еженедельные отчёты и корректировки, но созвоны общие и рядом люди с той же целью. Поэтому и цена ниже.</p></details>
       <details><summary data-i="q2">Подойдёт, если я новичок?</summary><p data-i="a2">Да. Система строится под твой уровень. Технику смотришь в приложении и разбираешь на созвонах.</p></details>
@@ -709,7 +717,7 @@ var UK={
  apNote:'Доступ до обох застосунків входить у групове наставництво.',
  rsEye:'Результати',rsH:'Люди, які вже взялися до роботи.',rsLead:'Натисни на картку, щоб відкрити фото та історію повністю.',
  rsNote:'Це результати моїх підопічних з наставництва. У групі та сама система, ті самі звіти й корекції.',
- abName:'Тиберій',abRole:'Наставник, автор Sculpt Diary і Sculpt Nutrition',abEye:'Хто веде',abH:'Я пройшов цей шлях сам.',
+ abName:'Тиберій',abEye:'Хто веде',abH:'Я пройшов цей шлях сам.',
  abP1:'Був і худим, і «залитим». Знаю, як вийти з кожної крайності, без зайвих років спроб і помилок.',
  abP2:'Для мене основа всього це стосунки з Богом. Порядок у тілі почався з порядку всередині. Я не нав’язую віру, але й не ховаю її. Це те, на чому я стою.',
  st1:'років у тренуваннях',
@@ -754,7 +762,8 @@ var UK={
  q0:'Я вже пробував програми. Чим це відрізняється?',a0:'Програма каже, що робити. Але ти й так це приблизно знав. Бракувало того, що змушує робити: системи зі звітами й корекціями щотижня, відповідальності переді мною і групою та людей поруч, які теж пашуть. Оце і є група.',
  fnNote:'Напиши мені «Старт». Далі я сам.',
  fnH1:'Час',fnH2:'пахати.',fnLead:'План у тебе вже був. Бракувало системи, відповідальності й людей поруч. Тепер у тебе буде все.',
- ftBy:'by Тиберій',ftMain:'Наставництво 1:1',ftPriv:'Конфіденційність',ftTerms:'Умови',ctaSticky:'Подати заявку · 99 €/міс',ctaStickyP:'Подати заявку · 79 €/міс',promo:'Знижка 20% до 25 грудня'
+ ftBy:'by Тиберій',ftMain:'Наставництво 1:1',ftPriv:'Конфіденційність',ftTerms:'Умови',ctaSticky:'Подати заявку · 99 €/міс',ctaStickyP:'Подати заявку · 79 €/міс',promo:'Знижка 20% до 25 грудня',startB:'Старт 3 січня · триває набір',
+ q8:'Коли старт?',a8:'Стартуємо 3 січня. До цього набираємо людей у групу. Знижка 20% діє до 25 грудня, потім ціна 99 € на місяць.'
 };
 var MSG={ru:'Старт',uk:'Старт'};
 var MARQ={ru:['Система','Ответственность','Комьюнити','Отчёты','Корректировки','Созвоны','Работа'],
