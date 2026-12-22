@@ -55,6 +55,13 @@ h3{font-size:clamp(19px,1.8vw,23px);letter-spacing:-.02em;line-height:1.15}
 .btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
 .btn.ghost:hover{background:rgba(255,255,255,.1)}
 .btn.sm{height:42px;padding:0 18px;font-size:15px}
+.btn .bp{display:inline-flex;align-items:baseline;gap:7px;padding-left:14px;margin-left:2px;border-left:1px solid rgba(8,8,10,.16);font-weight:600}
+.btn .bp s{color:#8b9099;font-weight:500;font-size:.88em}
+.btn .bp b span[data-i]{color:#5d6470;font-weight:500;font-size:.88em}
+.btn .bp,.btn .bp *,.btn>span{white-space:nowrap}
+@media (max-width:420px){.btn{padding:0 20px;gap:10px;font-size:16px}.btn .bp{padding-left:10px;gap:5px}}
+@media (max-width:420px){.pcard .btn{padding:0 14px;gap:8px;font-size:15px}.pcard .btn svg{width:17px;height:17px}.pcard .btn .bp{padding-left:8px;gap:4px}}
+
 
 /* header */
 .top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,box-shadow .3s}
@@ -407,7 +414,7 @@ footer a:hover{color:var(--ink)}
         <button type="button" data-lang="ru" class="on">RU</button>
         <button type="button" data-lang="uk">UA</button>
       </div>
-      <a class="btn sm apply" href="#" data-src="header" data-i="hdrCta">Заявка</a>
+      <a class="btn sm apply" href="#" data-src="header" data-i="hdrCta">Присоединиться</a>
     </div>
   </div>
 </header>
@@ -421,8 +428,7 @@ footer a:hover{color:var(--ink)}
     <h1><span data-i="heroH1a">Хватит</span><span data-i="heroH1b">готовиться.</span><span class="o" data-i="heroH1c">Пора пахать.</span></h1>
     <p class="lead" data-i="heroLead">Дело никогда не было в плане. Тебе не хватало системы, ответственности и людей рядом. Здесь у тебя будет всё это.</p>
     <div class="hero-cta">
-      <a class="btn apply" href="#" data-src="hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaApply">Подать заявку</span></a>
-      <span class="price-chip"><s class="if-promo">99 €</s><b class="if-promo">79 €</b><b class="no-promo">99 €</b><span data-i="perMonth">в месяц</span></span>
+      <a class="btn apply" href="#" data-src="hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaJoin">Присоединиться</span><span class="bp"><s class="if-promo">99 €</s><b><span class="if-promo">79 €</span><span class="no-promo">99 €</span><span data-i="perM">/мес</span></b></span></a>
     </div>
     <div class="badges"><span class="promo-badge if-promo" data-i="promo">Скидка 20% до 25 декабря</span><span class="start-badge if-pre" data-i="startB">Старт 3 января · идёт набор</span></div>
     <div class="facts">
@@ -617,12 +623,12 @@ footer a:hover{color:var(--ink)}
           <li data-i="p6">Видео техники и материалы</li>
           <li data-i="p7">Sculpt Diary и Sculpt Nutrition: больше 300 рецептов</li>
         </ul>
-        <a class="btn apply" href="#" data-src="price"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaTg">Подать заявку в Telegram</span></a>
+        <a class="btn apply" href="#" data-src="price"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaJoin">Присоединиться</span><span class="bp"><s class="if-promo">99 €</s><b><span class="if-promo">79 €</span><span class="no-promo">99 €</span><span data-i="perM">/мес</span></b></span></a>
         <p class="after" data-i="prAfter">Просто напиши мне «Старт» в Telegram. Отвечаю лично и расскажу, как зайти в группу.</p>
       </div>
       <div class="pside">
         <div class="rv"><h3 data-i="hwH">Как попасть в группу</h3><ol class="steps">
-          <li data-i="hw1">Нажимаешь «Подать заявку» и пишешь мне в Telegram одно слово: «Старт»</li>
+          <li data-i="hw1">Нажимаешь «Присоединиться» и пишешь мне в Telegram одно слово: «Старт»</li>
           <li data-i="hw2">Я отвечаю и задаю пару вопросов о твоей цели</li>
           <li data-i="hw3">Получаешь доступ к группе и приложениям, и мы начинаем</li>
         </ol></div>
@@ -648,7 +654,7 @@ footer a:hover{color:var(--ink)}
       <details><summary data-i="q6">Можно писать тебе в личку?</summary><p data-i="a6">Нет, все вопросы в общем чате клуба. Там я отвечаю, и ответ видят все, кому он тоже нужен. Раз в неделю я разбираю отчёты и технику, а на созвонах разбираем всё остальное.</p></details>
       <details><summary data-i="q7">Это христианский клуб?</summary><p data-i="a7">Я христианин, и это часть того, кто я. Иногда я делюсь этим в чате и на созвонах. Но в клуб приходят за телом и привычками, и верить для этого не обязательно.</p></details>
       <details><summary data-i="q4">Что входит в стоимость?</summary><p data-i="a4">Всё из списка выше: система, отчёты и корректировки, созвоны, чат клуба, работа над привычками, комьюнити, материалы и оба приложения.</p></details>
-      <details><summary data-i="q5">Как попасть в группу?</summary><p data-i="a5">Нажми «Подать заявку» и напиши мне в Telegram «Старт». Я отвечу лично и расскажу следующие шаги.</p></details>
+      <details><summary data-i="q5">Как попасть в группу?</summary><p data-i="a5">Нажми «Присоединиться» и напиши мне в Telegram «Старт». Я отвечу лично и расскажу следующие шаги.</p></details>
     </div>
   </div>
 </section>
@@ -658,7 +664,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <h2 class="rv"><span data-i="fnH1">Пора</span><br><span data-i="fnH2">пахать.</span></h2>
     <p class="lead rv" data-i="fnLead">План у тебя уже был. Не хватало системы, ответственности и людей рядом. Теперь у тебя будет всё.</p>
-    <a class="btn apply rv" href="#" data-src="final"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaTg">Подать заявку в Telegram</span></a>
+    <a class="btn apply rv" href="#" data-src="final"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg><span data-i="ctaJoin">Присоединиться</span><span class="bp"><s class="if-promo">99 €</s><b><span class="if-promo">79 €</span><span class="no-promo">99 €</span><span data-i="perM">/мес</span></b></span></a>
     <p class="fin-note rv" data-i="fnNote">Напиши мне «Старт». Дальше я сам.</p>
   </div>
 </section>
@@ -676,7 +682,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </footer>
 
-<div class="mcta" id="mcta"><a class="btn apply" href="#" data-src="sticky"><span class="if-promo" data-i="ctaStickyP">Подать заявку · 79 €/мес</span><span class="no-promo" data-i="ctaSticky">Подать заявку · 99 €/мес</span></a></div>
+<div class="mcta" id="mcta"><a class="btn apply" href="#" data-src="sticky"><span data-i="ctaJoin">Присоединиться</span><span class="bp"><s class="if-promo">99 €</s><b><span class="if-promo">79 €</span><span class="no-promo">99 €</span><span data-i="perM">/мес</span></b></span></a></div>
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="mbox" role="dialog" aria-modal="true">
@@ -707,10 +713,10 @@ function track(name,params){try{
 
 /* ---------- тексты UA (RU лежат прямо в HTML) ---------- */
 var UK={
- brandSub:'Група',navInside:'Як працюємо',navApps:'Застосунки',navRes:'Результати',navPrice:'Ціна',hdrCta:'Заявка',
+ brandSub:'Група',navInside:'Як працюємо',navApps:'Застосунки',navRes:'Результати',navPrice:'Ціна',hdrCta:'Приєднатися',
  heroEye:'Групове наставництво · Тиберій',heroH1a:'Досить',heroH1b:'готуватися.',heroH1c:'Час пахати.',
  heroLead:'Справа ніколи не була в плані. Тобі бракувало системи, відповідальності й людей поруч. Тут у тебе буде все це.',
- ctaApply:'Подати заявку',perMonth:'на місяць',
+ ctaJoin:'Приєднатися',perM:'/міс',perMonth:'на місяць',
  f1:'Система, а не чергова програма',f2:'Відповідальність щотижня',f3:'Ком’юніті і дзвінки',f4:'Sculpt Diary + Sculpt Nutrition',
  maniEye:'Що це',maniText:'Це не чергова програма і не чат із мотивашками. Це система, відповідальність і люди поруч. Ти робиш роботу. Група не дає злитися. Я стежу, щоб робота давала результат.',
  maniSign:'Тиберій · майже 8 років у тренуваннях, наставник',
@@ -752,15 +758,15 @@ var UK={
  n1:'Чекаєш чарівну пігулку і результат за тиждень',n2:'Не готовий надсилати звіти і робити роботу',n3:'Хочеш, щоб усе зробили за тебе',
  prEye:'Ціна',prH:'Одна ціна. Усе включено.',prTag:'Групове наставництво',
  p1:'Індивідуальна система тренувань і харчування',p2:'Щотижневі звіти і корекції від мене',p3:'Груповий дзвінок щотижня',p4:'Відповіді на питання в чаті клубу',p5:'Робота над звичками і режимом',p5b:'Ком’юніті людей з тією ж ціллю',p6:'Відео техніки і матеріали',p7:'Sculpt Diary і Sculpt Nutrition: понад 300 рецептів',
- ctaTg:'Подати заявку в Telegram',prAfter:'Просто напиши мені «Старт» у Telegram. Відповідаю особисто і розповім, як зайти в групу.',
- hwH:'Як потрапити в групу',hw1:'Натискаєш «Подати заявку» і пишеш мені в Telegram одне слово: «Старт»',hw2:'Я відповідаю і ставлю кілька питань про твою ціль',hw3:'Отримуєш доступ до групи і застосунків, і ми починаємо',
+ prAfter:'Просто напиши мені «Старт» у Telegram. Відповідаю особисто і розповім, як зайти в групу.',
+ hwH:'Як потрапити в групу',hw1:'Натискаєш «Приєднатися» і пишеш мені в Telegram одне слово: «Старт»',hw2:'Я відповідаю і ставлю кілька питань про твою ціль',hw3:'Отримуєш доступ до групи і застосунків, і ми починаємо',
  ooH:'Потрібен повний 1:1?',ooP:'Якщо хочеш, щоб я вів тільки тебе особисто, є персональне наставництво.',ooL:'Дізнатися про 1:1 →',
  fqEye:'Питання',fqH:'Коротко про головне.',
  q1:'Чим група відрізняється від 1:1?',a1:'В 1:1 я веду тільки тебе і на зв’язку щільніше. У групі в тебе теж своя система, щотижневі звіти й корекції, але дзвінки спільні і поруч люди з тією ж ціллю. Тому й ціна нижча.',
  q2:'Підійде, якщо я новачок?',a2:'Так. Система будується під твій рівень. Техніку дивишся в застосунку і розбираєш на дзвінках.',
  q3:'Потрібен зал?',a3:'Система підлаштовується під те, де ти тренуєшся і який інвентар у тебе є.',
  q4:'Що входить у вартість?',a4:'Усе зі списку вище: система, звіти й корекції, дзвінки, чат клубу, робота над звичками, ком’юніті, матеріали і обидва застосунки.',
- q5:'Як потрапити в групу?',a5:'Натисни «Подати заявку» і напиши мені в Telegram «Старт». Я відповім особисто і розповім наступні кроки.',
+ q5:'Як потрапити в групу?',a5:'Натисни «Приєднатися» і напиши мені в Telegram «Старт». Я відповім особисто і розповім наступні кроки.',
  whyEye:'Чому раніше не виходило',whyH:'Справа була не в плані.',
  whyLead:'Ти шукав ідеальну програму. Новий план, новий понеділок, і за пару тижнів усе знову сходило нанівець. Не тому що план був поганий. Ти був сам: без системи, без відповідальності, без людей поруч.',
  pl1t:'Система',pl1p:'Не план на папері, а цикл: план, робота, звіт, корекція. Щотижня. Він тримає тебе, навіть коли мотивація пішла.',
@@ -772,7 +778,7 @@ var UK={
  q0:'Я вже пробував програми. Чим це відрізняється?',a0:'Програма каже, що робити. Але ти й так це приблизно знав. Бракувало того, що змушує робити: системи зі звітами й корекціями щотижня, відповідальності переді мною і групою та людей поруч, які теж пашуть. Оце і є група.',
  fnNote:'Напиши мені «Старт». Далі я сам.',
  fnH1:'Час',fnH2:'пахати.',fnLead:'План у тебе вже був. Бракувало системи, відповідальності й людей поруч. Тепер у тебе буде все.',
- ftBy:'by Тиберій',ftMain:'Наставництво 1:1',ftPriv:'Конфіденційність',ftTerms:'Умови',ctaSticky:'Подати заявку · 99 €/міс',ctaStickyP:'Подати заявку · 79 €/міс',promo:'Знижка 20% до 25 грудня',startB:'Старт 3 січня · триває набір',
+ ftBy:'by Тиберій',ftMain:'Наставництво 1:1',ftPriv:'Конфіденційність',ftTerms:'Умови',promo:'Знижка 20% до 25 грудня',startB:'Старт 3 січня · триває набір',
  q8:'Коли старт?',a8:'Стартуємо 3 січня. До цього набираємо людей у групу. Знижка 20% діє до 25 грудня, потім ціна 99 € на місяць.'
 };
 var MSG={ru:'Старт',uk:'Старт'};
